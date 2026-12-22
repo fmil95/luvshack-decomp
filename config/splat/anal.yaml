@@ -1,0 +1,43 @@
+name: ANAL overlay
+sha1: 3963bb3215f0c52d1c2388bca69e9f0cac0bcd33
+options:
+  basename: anal
+  target_path: orig/OVERLAY/ANAL.OVL
+  base_path: ../..
+  platform: psx
+  compiler: GCC
+  asm_path: asm/anal
+  asset_path: assets/anal
+  src_path: src/anal
+  build_path: build
+  ld_script_path: build/anal.ld
+  cache_path: build/anal.splache
+  symbol_addrs_path:
+    - config/symbols/anal.txt
+  undefined_funcs_auto_path: build/anal.undefined_funcs.txt
+  undefined_syms_auto_path: build/anal.undefined_syms.txt
+  find_file_boundaries: false
+  migrate_rodata_to_functions: false
+  make_full_disasm_for_code: true
+  subalign: 4
+  ld_align_section_vram_end: false
+  ld_align_segment_vram_end: false
+  o_as_suffix: true
+  section_order: [".text", ".data", ".rodata", ".bss"]
+  ld_bss_is_noload: true
+segments:
+  - name: anal
+    type: code
+    start: 0x0
+    vram: 0x800C04B0
+    subsegments:
+      - { start: 0x0, type: data, linker_section_order: .text }  # overlay ID
+      - [0x4, asm]
+      - [0x5458, data]
+      - { start: 0x7238, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x724C, data]
+      - { start: 0x7250, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x7278, data]
+      - { start: 0x7300, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x7330, data]
+  - [0x7334]

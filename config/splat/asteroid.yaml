@@ -1,0 +1,41 @@
+name: ASTEROID overlay
+sha1: 8f0501942e1b31c802a57686db8af209d4b6d1bb
+options:
+  basename: asteroid
+  target_path: orig/OVERLAY/ASTEROID.OVL
+  base_path: ../..
+  platform: psx
+  compiler: GCC
+  asm_path: asm/asteroid
+  asset_path: assets/asteroid
+  src_path: src/asteroid
+  build_path: build
+  ld_script_path: build/asteroid.ld
+  cache_path: build/asteroid.splache
+  symbol_addrs_path:
+    - config/symbols/asteroid.txt
+  undefined_funcs_auto_path: build/asteroid.undefined_funcs.txt
+  undefined_syms_auto_path: build/asteroid.undefined_syms.txt
+  find_file_boundaries: false
+  migrate_rodata_to_functions: false
+  make_full_disasm_for_code: true
+  subalign: 4
+  ld_align_section_vram_end: false
+  ld_align_segment_vram_end: false
+  o_as_suffix: true
+  section_order: [".text", ".data", ".rodata", ".bss"]
+  ld_bss_is_noload: true
+segments:
+  - name: asteroid
+    type: code
+    start: 0x0
+    vram: 0x800C04B0
+    subsegments:
+      - { start: 0x0, type: data, linker_section_order: .text }  # overlay ID
+      - [0x4, asm]
+      - [0xB4F4, data]
+      - { start: 0xB634, type: rodata, linker_section_order: .data }  # jump tables
+      - [0xB690, data]
+      - { start: 0xB6A8, type: rodata, linker_section_order: .data }  # jump tables
+      - [0xB6C8, data]
+  - [0xB760]

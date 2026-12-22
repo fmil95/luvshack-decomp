@@ -1,0 +1,27 @@
+# Original game data: never commit
+*.bin
+*.cue
+*.gdi
+*.iso
+*.img
+*.z64
+*.n64
+*.v64
+*.OVL
+SLUS_*
+/orig/
+# Generated
+/asm/
+/assets/
+/build/
+/expected/
+/nonmatchings/
+/.venv/
+__pycache__/
+*.o
+*.elf
+*.map
+.splache
+/tools/compilers/
+/build.ninja
+.ninja_*

@@ -1,0 +1,93 @@
+name: Chef's Luv Shack main executable
+sha1: de5742fe0972d0e04905c662691f2585053846d5
+options:
+  basename: slus_009.97
+  target_path: orig/SLUS_009.97
+  base_path: ../..
+  platform: psx
+  compiler: GCC
+  asm_path: asm/slus_009.97
+  asset_path: assets/slus_009.97
+  src_path: src/slus_009.97
+  build_path: build
+  ld_script_path: build/slus_009.97.ld
+  cache_path: build/slus_009.97.splache
+  symbol_addrs_path:
+    - config/symbols/slus_009.97.txt
+  undefined_funcs_auto_path: build/slus_009.97.undefined_funcs.txt
+  undefined_syms_auto_path: build/slus_009.97.undefined_syms.txt
+  find_file_boundaries: false
+  migrate_rodata_to_functions: false
+  make_full_disasm_for_code: true
+  subalign: 4
+  ld_align_section_vram_end: false
+  ld_align_segment_vram_end: false
+  o_as_suffix: true
+  section_order: [".text", ".data", ".rodata", ".bss"]
+segments:
+  - name: header
+    type: header
+    start: 0x0
+  - name: main
+    type: code
+    start: 0x800
+    vram: 0x80010000
+    subsegments:
+      - [0x800, asm]
+      - { start: 0x695A4, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x695B8, data]
+      - { start: 0x6E1C0, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x6E1E4, data]
+      - { start: 0x6E268, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x6E27C, data]
+      - { start: 0x6E280, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x6E294, data]
+      - { start: 0x6E298, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x6E2CC, data]
+      - { start: 0x6E2D0, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x6E300, data]
+      - { start: 0x6E338, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x6E37C, data]
+      - { start: 0x6E380, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x6E3C4, data]
+      - { start: 0x6E3CC, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x6E3E8, data]
+      - { start: 0x6E3EC, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x6E418, data]
+      - { start: 0x6E41C, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x6E460, data]
+      - { start: 0x6E464, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x6E50C, data]
+      - { start: 0x6E528, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x6E53C, data]
+      - { start: 0x6E54C, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x6E564, data]
+      - { start: 0x6E56C, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x6E59C, data]
+      - { start: 0x6E9D8, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x6E9FC, data]
+      - { start: 0x6F04C, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x6F100, data]
+      - { start: 0x6F454, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x6F470, data]
+      - { start: 0x6F474, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x6F490, data]
+      - { start: 0x6F494, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x6F4D4, data]
+      - { start: 0x6F768, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x6F8CC, data]
+      - { start: 0x6F8EC, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x6F970, data]
+      - { start: 0x6FB80, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x6FB94, data]
+      - { start: 0x6FDC0, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x6FDD8, data]
+      - { start: 0x6FF10, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x6FF28, data]
+      - { start: 0x70030, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x70050, data]
+      - { start: 0x70058, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x70198, data]
+      - { start: 0x701A4, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x701D4, data]
+  - [0xB1000]

@@ -1,0 +1,199 @@
+# Decompilation plan: South Park: Chef's Luv Shack (PlayStation, USA)
+
+Replaces the earlier Dreamcast plan. PS1 is the target because its matching tools
+are mature and its game code is already divided into named overlays.
+
+## Goal
+
+C source that compiles to the same machine code as the retail disc: the main
+executable plus 34 overlays, each checked by SHA-1.
+
+The repo holds only our own source, symbol names, configs and tools. Disc images,
+executables, assets, disassembly and SDK files stay out. Contributors supply their
+own disc.
+
+## What the disc shows
+
+| Fact | Value |
+|---|---|
+| Executable | `SLUS_009.97`, 724,992 bytes |
+| SHA-1 | `de5742fe0972d0e04905c662691f2585053846d5` |
+| Loads at / entry | 0x80010000 / 0x8004C6F0 |
+| Code span | About 0x80010090 to 0x80078D9C, then data |
+| Overlays | 34 `.OVL` files, 1,129,586 bytes including their data |
+| Overlay load address | **0x800C04B0** (proven: all 34 rebuild there) |
+| Overlay layout | First word is an ID (`ASTEROID` 4, `AVALANCH` 5, ...) |
+| Returns (`jr ra`) | 1,620 in the executable, 1,518 in overlays |
+| Sony libraries | Present; version strings include `sys.c` 1.140 (1998-01-12) |
+| Small-data use | Only 39 `$gp`-relative accesses, suggesting mostly `-G0` |
+| Symbols | None found |
+| Assets | 44 `SONYPSX.EXP` files, uncompressed-looking header `54 00 00 00` |
+
+splat finds 3,019 functions: 1,588 in the executable and 1,431 in overlays. That
+includes Sony library code that does not need decompiling.
+
+The sparse 0x80020000-0x80030000 region is code, not data. It holds a few huge
+functions; the largest, `func_80023D60`, is about 9,500 instructions.
+
+Every overlay also carries the same 8-entry table pointing at 6 executable
+functions (`func_80042A30` and others), probably a shared engine interface.
+
+### `30MEG.DAT`: a dead end for symbols
+
+It occupies CD track 2, which the cue sheet labels audio but which holds data.
+Searches found no project paths, PsyQ tool names, overlay names, `PS-X EXE` headers
+or Sony object files. The source-like names it contains look like unrelated Windows
+software. Track 3 is silence.
+
+### Dreamcast cross-reference
+
+`QDATA.DAT` is byte-identical on both versions, so the trivia format is shared.
+From the Dreamcast executable examined earlier:
+
+- Its function table gave 2,801 exact function sizes.
+- Assertion strings name `sdcsound.c`, `SDCVRam.c` and `S_WaveLd.c`, and an engine
+  called "quagmire". Those are Dreamcast-specific files, but the engine is
+  probably shared.
+
+Keep that disc image somewhere safe as an optional second reference.
+
+### N64 ROM (research only)
+
+The idea was that source files padded to 16 bytes would reveal file splits. The
+main program is RNC-packed at ROM 0xF5BD20 and unpacks to 810,064 bytes (CRC
+verified). Of its 1,052 returns, 71 are followed by padding, and 51 of those fall in two
+clusters (0xA000-0xD200 and 0x20000-0x24000) that look like library code. The
+other 20 are scattered over 250 KB and end on 8-byte, not consistently 16-byte,
+boundaries.
+
+So padding does not give game file splits. Treat the 20 as weak hints. The PS1
+main program shows the same pattern: no padding from 0x80010000 to 0x80044000, and
+83 padded returns after it, probably Sony libraries. That helps separate library
+code from game code. Better split evidence: rodata order, data locality, and
+function order compared across versions.
+
+Most N64 minigame code has not been located yet.
+
+## Phase 0: Project setup (done, except the emulator)
+
+- Git repo, ignore rules, `tools/extract.py`, `config/checksums.sha1`.
+- `tools/setup.sh`: splat 0.50.1, maspsx, asm-differ, decomp-permuter, and five
+  candidate compilers (2.7.2-psx, 2.7.2-cdk, 2.8.0-psx, 2.8.1-psx, 2.91.66-psx).
+- Smoke tests passed: each compiler through maspsx, asm-differ on two objects, the
+  permuter to a zero score on a toy function, and a trial splat of `SCORE.OVL`.
+- **Left:** install an emulator with a debugger (PCSX-Redux or DuckStation).
+
+## Phase 1: Byte-exact rebuild from assembly (done)
+
+All 35 binaries rebuild from assembly and match their SHA-1.
+
+- `configure.py` runs splat for every target, or only those named, and writes
+  `build.ninja`. `ninja` builds and checks the hashes.
+- `config/splat/`: one config per binary. Layout is code from 0x80010000 to
+  0x80078DA4 then data in the executable; ID word, code, data in overlays.
+- Jump tables are typed `rodata` but linked in place among the data. Where they sit
+  is evidence for source file boundaries.
+- Pointers in data are symbolic except 4 of about 8,700 words: 2 in the executable
+  and 2 in `LUVMETER`. Those may be plain numbers that look like addresses.
+- Overlays still link to executable functions by fixed address, so moving code in
+  the executable is not safe yet. That belongs to Phase 6.
+
+## Phase 2: Identify the compiler (done: GO)
+
+**GCC 2.95.x, `-O2 -G0 -fstrict-aliasing`, soft float.** The `gcc-2.95.2-psx` build matches 13 of 14
+test functions exactly: loops, a jump-table switch, soft float, signed modulo,
+8/16-bit counters, globals and calls. The best score for any older compiler is well
+below that. `tools/cc.sh` holds the full command.
+
+- Telltale signs: 16-bit counters stepped by `0x10000`, and two zero checks around
+  each division.
+- **Division:** the original assembler expanded `div $0,a,b`, which maspsx leaves
+  alone. `tools/aspsx_div.py` does it before maspsx runs.
+- **One miss:** `func_800C3724` in `RODEO`, an empty loop that GCC turns into a
+  countdown. The original source probably had something in the loop that was
+  optimized away.
+- **Release:** probably 2.95.0 or 2.95.1. `SCORE.OVL` only matches with strict
+  aliasing, which 2.95.2 turned off by default. The 2.95.2 build with
+  `-fstrict-aliasing` has matched everything so far.
+- **Not settled:** the ASPSX version. 2.56 to 2.86 score the same; 2.77 is a placeholder.
+- The 14 functions come from the executable and 7 overlays. Sony libraries were
+  not tested and were likely built with other compilers.
+
+Re-run with `.venv/bin/python tests/compiler/compare.py`.
+
+## Phase 3: Workflow (done)
+
+The build mixes C and assembly in one binary.
+
+To work on a function:
+
+1. If its binary is not in C yet, change `asm` to `c, NAME` in `config/splat/NAME.yaml`
+   and run `configure.py NAME`. That creates `src/NAME/NAME.c` full of `INCLUDE_ASM`.
+2. Replace one `INCLUDE_ASM` line with C, then run `ninja`.
+3. If it does not match, run `tools/fdiff.py src/NAME/NAME.c FUNC`, which ignores shifts
+   caused by other functions. asm-differ and `tools/permute.py` are the next steps.
+4. If it is still stuck, keep the attempt under `#ifdef NON_MATCHING` with the
+   `INCLUDE_ASM` in the `#else`, and move on.
+
+Lessons so far:
+
+- A zero stored through a register, not `$zero`, suggests a `0.0f`: the variable is a float.
+- A constant kept in a register that GCC could have folded suggests a variable in the
+  source, such as an array size.
+- `ninja` is the only real test. Comparisons that ignore addresses can hide two
+  swapped symbols.
+- Strings, jump tables and constant tables of one C file sit together in the data.
+  Give that range to the C file in the splat config:
+  `{ start: 0x1968, type: .rodata, name: score, linker_section_order: .data }`.
+- A global pointer re-read for no clear reason suggests several branches that each made
+  the same call, merged by the compiler.
+- `do { } while` and `for` compile differently when the first test is known to pass.
+- `x += a + 5` and `x = x + 5 + a` differ. Try the variants.
+- Calls to 0x8004Axxx-0x8004Cxxx can be GCC float helpers. Those identified so far are in
+  `config/overlay_imports.ld`; write ordinary float math instead.
+
+No CI: the build needs the original binaries, which must not be uploaded.
+
+## Phase 4: Decompile (in progress)
+
+**Done:** the code in `SCORE.OVL`, all 10 functions. Its data tables are still assembly.
+
+| Order | Target | Why |
+|---|---|---|
+| 1 | `SCORE` (6.8 KB), `HOWTO` (6.5 KB), `NUMPLAY` (7.3 KB) | Smallest overlays, about 10-20 returns each |
+| 2 | Overlay loader and file loading in the executable | Path strings make them easy to find |
+| 3 | Engine functions called by many overlays | Their types unlock all the game code |
+| 4 | `WHACK` (13.6 KB), then `RODEO` (17.6 KB) | First complete minigames; set the pattern |
+| 5 | Remaining minigames, one owner each | Independent, so easy to do in parallel |
+| 6 | Trivia, menus, sound, rest of the executable | Builds on the engine work |
+| 7 | `INTRO`, `CREDITS`, `SPANK`, `ROUNDUP` | Largest files; the first three are mostly data |
+
+`ROUNDUP` has the most code of any overlay, at 139 returns.
+
+## Phase 5: Data and assets
+
+1. Move data into typed C, file by file.
+2. Document `SONYPSX.EXP`, `SOUNDS.PSX`, `QDATA.DAT` and the `0000_DIR.BIN` index.
+3. Write extractors that run on the user's own disc.
+
+## Phase 6: Finish
+
+1. All 35 binaries match from C.
+2. Insert code, rebuild, and confirm the game still runs (no hidden fixed addresses).
+3. Play through every mode in an emulator, then on hardware if available.
+4. Optional, separate project: a PC port.
+
+## Risks
+
+| Risk | Effect | Response |
+|---|---|---|
+| Compiler or assembler variant is unusual | Slow or no matching | Phase 2 gate |
+| Overlays share addresses | Wrong symbol names | Separate namespaces per overlay |
+| Modules built with different flags | Confusing mismatches | Per-file flags |
+| Handwritten assembly (some GTE use seen) | Cannot match in C | Keep as assembly |
+| Copyright | Takedown or legal exposure | Derived code may infringe even without assets; get advice before publishing |
+
+## Next step
+
+`HOWTO.OVL`, then `NUMPLAY.OVL`. First move the shared types and function declarations
+from `src/score/score.c` into a header in `include/`.

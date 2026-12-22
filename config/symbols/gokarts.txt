@@ -1,0 +1,6 @@
+func_80042A30 = 0x80042A30; // type:func absolute:True
+func_80042CD8 = 0x80042CD8; // type:func absolute:True
+func_80042F60 = 0x80042F60; // type:func absolute:True
+func_800430C4 = 0x800430C4; // type:func absolute:True
+func_800431F0 = 0x800431F0; // type:func absolute:True
+func_800437F8 = 0x800437F8; // type:func absolute:True

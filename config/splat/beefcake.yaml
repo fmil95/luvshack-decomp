@@ -1,0 +1,47 @@
+name: BEEFCAKE overlay
+sha1: 44df8e83cfb333caf59ee5e63b7835b996af1515
+options:
+  basename: beefcake
+  target_path: orig/OVERLAY/BEEFCAKE.OVL
+  base_path: ../..
+  platform: psx
+  compiler: GCC
+  asm_path: asm/beefcake
+  asset_path: assets/beefcake
+  src_path: src/beefcake
+  build_path: build
+  ld_script_path: build/beefcake.ld
+  cache_path: build/beefcake.splache
+  symbol_addrs_path:
+    - config/symbols/beefcake.txt
+  undefined_funcs_auto_path: build/beefcake.undefined_funcs.txt
+  undefined_syms_auto_path: build/beefcake.undefined_syms.txt
+  find_file_boundaries: false
+  migrate_rodata_to_functions: false
+  make_full_disasm_for_code: true
+  subalign: 4
+  ld_align_section_vram_end: false
+  ld_align_segment_vram_end: false
+  o_as_suffix: true
+  section_order: [".text", ".data", ".rodata", ".bss"]
+  ld_bss_is_noload: true
+segments:
+  - name: beefcake
+    type: code
+    start: 0x0
+    vram: 0x800C04B0
+    subsegments:
+      - { start: 0x0, type: data, linker_section_order: .text }  # overlay ID
+      - [0x4, asm]
+      - [0x550C, data]
+      - { start: 0x59FC, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x5A2C, data]
+      - { start: 0x5A74, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x5A98, data]
+      - { start: 0x5A9C, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x5AD0, data]
+      - { start: 0x5AD4, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x5B48, data]
+      - { start: 0x5B74, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x5B90, data]
+  - [0x5D2C]

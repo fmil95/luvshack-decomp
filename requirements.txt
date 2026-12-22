@@ -1,0 +1,9 @@
+splat64[mips]==0.50.1
+# asm-differ
+watchdog
+levenshtein
+cxxfilt
+# decomp-permuter
+pycparser
+pynacl
+toml

@@ -1,0 +1,40 @@
+name: SODA overlay
+sha1: 7d528d14b21332ccf68f0e2397afa59dd6a0d470
+options:
+  basename: soda
+  target_path: orig/OVERLAY/SODA.OVL
+  base_path: ../..
+  platform: psx
+  compiler: GCC
+  asm_path: asm/soda
+  asset_path: assets/soda
+  src_path: src/soda
+  build_path: build
+  ld_script_path: build/soda.ld
+  cache_path: build/soda.splache
+  symbol_addrs_path:
+    - config/symbols/soda.txt
+  undefined_funcs_auto_path: build/soda.undefined_funcs.txt
+  undefined_syms_auto_path: build/soda.undefined_syms.txt
+  find_file_boundaries: false
+  migrate_rodata_to_functions: false
+  make_full_disasm_for_code: true
+  subalign: 4
+  ld_align_section_vram_end: false
+  ld_align_segment_vram_end: false
+  o_as_suffix: true
+  section_order: [".text", ".data", ".rodata", ".bss"]
+  ld_bss_is_noload: true
+segments:
+  - name: soda
+    type: code
+    start: 0x0
+    vram: 0x800C04B0
+    subsegments:
+      - { start: 0x0, type: data, linker_section_order: .text }  # overlay ID
+      - [0x4, asm]
+      - [0x45E8, data]
+      - { start: 0x4AE4, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x4B74, data]
+      - [0x4B7C, databin]  # odd halfword at end of file
+  - [0x4B7E]

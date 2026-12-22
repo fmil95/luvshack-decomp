@@ -1,0 +1,43 @@
+name: SPANK overlay
+sha1: 870ac2bdb4702354335389af3f0c3283034bea4d
+options:
+  basename: spank
+  target_path: orig/OVERLAY/SPANK.OVL
+  base_path: ../..
+  platform: psx
+  compiler: GCC
+  asm_path: asm/spank
+  asset_path: assets/spank
+  src_path: src/spank
+  build_path: build
+  ld_script_path: build/spank.ld
+  cache_path: build/spank.splache
+  symbol_addrs_path:
+    - config/symbols/spank.txt
+  undefined_funcs_auto_path: build/spank.undefined_funcs.txt
+  undefined_syms_auto_path: build/spank.undefined_syms.txt
+  find_file_boundaries: false
+  migrate_rodata_to_functions: false
+  make_full_disasm_for_code: true
+  subalign: 4
+  ld_align_section_vram_end: false
+  ld_align_segment_vram_end: false
+  o_as_suffix: true
+  section_order: [".text", ".data", ".rodata", ".bss"]
+  ld_bss_is_noload: true
+segments:
+  - name: spank
+    type: code
+    start: 0x0
+    vram: 0x800C04B0
+    subsegments:
+      - { start: 0x0, type: data, linker_section_order: .text }  # overlay ID
+      - [0x4, asm]
+      - [0xA190, data]
+      - { start: 0xA568, type: rodata, linker_section_order: .data }  # jump tables
+      - [0xA57C, data]
+      - { start: 0xA5A0, type: rodata, linker_section_order: .data }  # jump tables
+      - [0xA5DC, data]
+      - { start: 0xA5E0, type: rodata, linker_section_order: .data }  # jump tables
+      - [0xA5F8, data]
+  - [0x13004]

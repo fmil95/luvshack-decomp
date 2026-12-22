@@ -1,0 +1,39 @@
+name: LUVMETER overlay
+sha1: e0167ad0544f3e0842fa5ab7ebf4227a20f3eaf3
+options:
+  basename: luvmeter
+  target_path: orig/OVERLAY/LUVMETER.OVL
+  base_path: ../..
+  platform: psx
+  compiler: GCC
+  asm_path: asm/luvmeter
+  asset_path: assets/luvmeter
+  src_path: src/luvmeter
+  build_path: build
+  ld_script_path: build/luvmeter.ld
+  cache_path: build/luvmeter.splache
+  symbol_addrs_path:
+    - config/symbols/luvmeter.txt
+  undefined_funcs_auto_path: build/luvmeter.undefined_funcs.txt
+  undefined_syms_auto_path: build/luvmeter.undefined_syms.txt
+  find_file_boundaries: false
+  migrate_rodata_to_functions: false
+  make_full_disasm_for_code: true
+  subalign: 4
+  ld_align_section_vram_end: false
+  ld_align_segment_vram_end: false
+  o_as_suffix: true
+  section_order: [".text", ".data", ".rodata", ".bss"]
+  ld_bss_is_noload: true
+segments:
+  - name: luvmeter
+    type: code
+    start: 0x0
+    vram: 0x800C04B0
+    subsegments:
+      - { start: 0x0, type: data, linker_section_order: .text }  # overlay ID
+      - [0x4, asm]
+      - [0x256C, data]
+      - { start: 0x29D8, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x2A08, data]
+  - [0x2A34]

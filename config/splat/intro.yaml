@@ -1,0 +1,38 @@
+name: INTRO overlay
+sha1: 72338c482ea2fdb774028a88b474ffda48d04f45
+options:
+  basename: intro
+  target_path: orig/OVERLAY/INTRO.OVL
+  base_path: ../..
+  platform: psx
+  compiler: GCC
+  asm_path: asm/intro
+  asset_path: assets/intro
+  src_path: src/intro
+  build_path: build
+  ld_script_path: build/intro.ld
+  cache_path: build/intro.splache
+  symbol_addrs_path:
+    - config/symbols/intro.txt
+  undefined_funcs_auto_path: build/intro.undefined_funcs.txt
+  undefined_syms_auto_path: build/intro.undefined_syms.txt
+  find_file_boundaries: false
+  migrate_rodata_to_functions: false
+  make_full_disasm_for_code: true
+  subalign: 4
+  ld_align_section_vram_end: false
+  ld_align_segment_vram_end: false
+  o_as_suffix: true
+  section_order: [".text", ".data", ".rodata", ".bss"]
+  ld_bss_is_noload: true
+segments:
+  - name: intro
+    type: code
+    start: 0x0
+    vram: 0x800C04B0
+    subsegments:
+      - { start: 0x0, type: data, linker_section_order: .text }  # overlay ID
+      - [0x4, asm]
+      - [0x644, data]
+      - [0x20188, databin]  # odd halfword at end of file
+  - [0x2018A]

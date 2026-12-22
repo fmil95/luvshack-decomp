@@ -1,0 +1,43 @@
+name: AVALANCH overlay
+sha1: 58539d97ad4b92963145c04d293fef87ccb57cf9
+options:
+  basename: avalanch
+  target_path: orig/OVERLAY/AVALANCH.OVL
+  base_path: ../..
+  platform: psx
+  compiler: GCC
+  asm_path: asm/avalanch
+  asset_path: assets/avalanch
+  src_path: src/avalanch
+  build_path: build
+  ld_script_path: build/avalanch.ld
+  cache_path: build/avalanch.splache
+  symbol_addrs_path:
+    - config/symbols/avalanch.txt
+  undefined_funcs_auto_path: build/avalanch.undefined_funcs.txt
+  undefined_syms_auto_path: build/avalanch.undefined_syms.txt
+  find_file_boundaries: false
+  migrate_rodata_to_functions: false
+  make_full_disasm_for_code: true
+  subalign: 4
+  ld_align_section_vram_end: false
+  ld_align_segment_vram_end: false
+  o_as_suffix: true
+  section_order: [".text", ".data", ".rodata", ".bss"]
+  ld_bss_is_noload: true
+segments:
+  - name: avalanch
+    type: code
+    start: 0x0
+    vram: 0x800C04B0
+    subsegments:
+      - { start: 0x0, type: data, linker_section_order: .text }  # overlay ID
+      - [0x4, asm]
+      - [0x98B8, data]
+      - { start: 0xB3E4, type: rodata, linker_section_order: .data }  # jump tables
+      - [0xB408, data]
+      - { start: 0xB40C, type: rodata, linker_section_order: .data }  # jump tables
+      - [0xB460, data]
+      - { start: 0xB464, type: rodata, linker_section_order: .data }  # jump tables
+      - [0xB4E0, data]
+  - [0xB714]

@@ -1,0 +1,47 @@
+name: TUGOWAR overlay
+sha1: 5b5555668b50f7e0093b6e277702e4b17c323590
+options:
+  basename: tugowar
+  target_path: orig/OVERLAY/TUGOWAR.OVL
+  base_path: ../..
+  platform: psx
+  compiler: GCC
+  asm_path: asm/tugowar
+  asset_path: assets/tugowar
+  src_path: src/tugowar
+  build_path: build
+  ld_script_path: build/tugowar.ld
+  cache_path: build/tugowar.splache
+  symbol_addrs_path:
+    - config/symbols/tugowar.txt
+  undefined_funcs_auto_path: build/tugowar.undefined_funcs.txt
+  undefined_syms_auto_path: build/tugowar.undefined_syms.txt
+  find_file_boundaries: false
+  migrate_rodata_to_functions: false
+  make_full_disasm_for_code: true
+  subalign: 4
+  ld_align_section_vram_end: false
+  ld_align_segment_vram_end: false
+  o_as_suffix: true
+  section_order: [".text", ".data", ".rodata", ".bss"]
+  ld_bss_is_noload: true
+segments:
+  - name: tugowar
+    type: code
+    start: 0x0
+    vram: 0x800C04B0
+    subsegments:
+      - { start: 0x0, type: data, linker_section_order: .text }  # overlay ID
+      - [0x4, asm]
+      - [0x6004, data]
+      - { start: 0x6580, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x6594, data]
+      - { start: 0x6648, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x665C, data]
+      - { start: 0x6660, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x66F0, data]
+      - { start: 0x67D8, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x67EC, data]
+      - { start: 0x67F0, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x6820, data]
+  - [0x6824]

@@ -1,0 +1,41 @@
+name: WHACK overlay
+sha1: a53ead12d70486a73b8f774a4ee6c4b55214bbca
+options:
+  basename: whack
+  target_path: orig/OVERLAY/WHACK.OVL
+  base_path: ../..
+  platform: psx
+  compiler: GCC
+  asm_path: asm/whack
+  asset_path: assets/whack
+  src_path: src/whack
+  build_path: build
+  ld_script_path: build/whack.ld
+  cache_path: build/whack.splache
+  symbol_addrs_path:
+    - config/symbols/whack.txt
+  undefined_funcs_auto_path: build/whack.undefined_funcs.txt
+  undefined_syms_auto_path: build/whack.undefined_syms.txt
+  find_file_boundaries: false
+  migrate_rodata_to_functions: false
+  make_full_disasm_for_code: true
+  subalign: 4
+  ld_align_section_vram_end: false
+  ld_align_segment_vram_end: false
+  o_as_suffix: true
+  section_order: [".text", ".data", ".rodata", ".bss"]
+  ld_bss_is_noload: true
+segments:
+  - name: whack
+    type: code
+    start: 0x0
+    vram: 0x800C04B0
+    subsegments:
+      - { start: 0x0, type: data, linker_section_order: .text }  # overlay ID
+      - [0x4, asm]
+      - [0x2FB4, data]
+      - { start: 0x34B4, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x34D4, data]
+      - { start: 0x34EC, type: rodata, linker_section_order: .data }  # jump tables
+      - [0x3518, data]
+  - [0x3520]

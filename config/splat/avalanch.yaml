@@ -14,6 +14,7 @@ options:
   cache_path: build/avalanch.splache
   symbol_addrs_path:
     - config/symbols/avalanch.txt
+    - config/symbols/psyq.txt
   undefined_funcs_auto_path: build/avalanch.undefined_funcs.txt
   undefined_syms_auto_path: build/avalanch.undefined_syms.txt
   find_file_boundaries: false

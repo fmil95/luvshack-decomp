@@ -14,6 +14,7 @@ options:
   cache_path: build/theend.splache
   symbol_addrs_path:
     - config/symbols/theend.txt
+    - config/symbols/psyq.txt
   undefined_funcs_auto_path: build/theend.undefined_funcs.txt
   undefined_syms_auto_path: build/theend.undefined_syms.txt
   find_file_boundaries: false

@@ -14,6 +14,7 @@ options:
   cache_path: build/intro.splache
   symbol_addrs_path:
     - config/symbols/intro.txt
+    - config/symbols/psyq.txt
   undefined_funcs_auto_path: build/intro.undefined_funcs.txt
   undefined_syms_auto_path: build/intro.undefined_syms.txt
   find_file_boundaries: false

@@ -36,3 +36,9 @@ Compare one function with the original:
 | `.venv/bin/python tests/compiler/compare.py` | Re-run the compiler test |
 
 See [PLAN.md](PLAN.md) for the roadmap.
+
+## Sony library code
+
+The executable contains PsyQ 4.6 library code. It is split into
+`asm/slus_009.97/psyq/`, stays as assembly, and does not count towards progress. Do not
+decompile anything in there.

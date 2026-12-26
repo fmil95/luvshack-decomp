@@ -14,6 +14,7 @@ options:
   cache_path: build/chicklov.splache
   symbol_addrs_path:
     - config/symbols/chicklov.txt
+    - config/symbols/psyq.txt
   undefined_funcs_auto_path: build/chicklov.undefined_funcs.txt
   undefined_syms_auto_path: build/chicklov.undefined_syms.txt
   find_file_boundaries: false

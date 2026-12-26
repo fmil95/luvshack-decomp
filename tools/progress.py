@@ -2,7 +2,7 @@
 """Report how much code has been decompiled. Usage: tools/progress.py [-a]
 
 A function counts once it is written in C with no INCLUDE_ASM left for it. That is
-only meaningful while `ninja` reports every binary OK.
+only meaningful while `ninja` reports every binary OK. Sony library code is left out.
 """
 import re
 import sys
@@ -17,7 +17,7 @@ def main():
     for folder in sorted(p for p in (ROOT / "asm").iterdir() if p.is_dir()):
         sizes, split = {}, set()
         for s in folder.rglob("*.s"):
-            if {"matchings", "nonmatchings"} & set(s.parts):
+            if {"matchings", "nonmatchings", "psyq"} & set(s.parts):  # psyq: Sony code, not ours to match
                 continue
             found = {n: int(v, 16) for n, v in SIZE.findall(s.read_text())}
             sizes.update(found)

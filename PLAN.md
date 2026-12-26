@@ -24,13 +24,41 @@ own disc.
 | Overlay load address | **0x800C04B0** (proven: all 34 rebuild there) |
 | Overlay layout | First word is an ID (`ASTEROID` 4, `AVALANCH` 5, ...) |
 | Returns (`jr ra`) | 1,620 in the executable, 1,518 in overlays |
-| Sony libraries | Present; version strings include `sys.c` 1.140 (1998-01-12) |
+| Sony libraries | PsyQ 4.6, split out by object file (see below) |
 | Small-data use | Only 39 `$gp`-relative accesses, suggesting mostly `-G0` |
 | Symbols | None found |
 | Assets | 44 `SONYPSX.EXP` files, uncompressed-looking header `54 00 00 00` |
 
-splat finds 3,019 functions: 1,588 in the executable and 1,431 in overlays. That
-includes Sony library code that does not need decompiling.
+splat finds about 3,000 functions. 314 of them are Sony library code, which stays as
+assembly and is left out of the progress count.
+
+### Sony library code (do not decompile)
+
+The executable links 141 object files from PsyQ 4.6. They were identified with public
+signatures (lab313ru/psx_psyq_signatures), which fit back to back with no gaps. Version
+4.6 matched more objects than the other 15 versions tried, and Sony's own version stamps in the
+file agree. No library objects were found in the overlays.
+
+| Address range | Contents |
+|---|---|
+| 0x80046450-0x800502F0 | LIBC, LIBETC, LIBAPI, LIBGPU, LIBMATH, LIBSN startup, LIBSPU |
+| 0x80057F40-0x800586E0 | LIBGTE, LIBMATH |
+| 0x8005E88C-0x8005F8EC | LIBGPU (debug font, primitives), LIBGTE |
+| 0x80064B44-0x800669D4 | LIBCD |
+| 0x80068700-0x80068A30 | LIBGPU, LIBGTE |
+| 0x800694C4-0x8006C6B4 | LIBPAD |
+| 0x8006C9D0-0x8006C9E0 | LIBAPI `GetSr` |
+| 0x8006D6AC-0x8006DCDC | LIBSN 64-bit division |
+
+- Each object is `asm/slus_009.97/psyq/LIB/OBJECT.s`. Its data blocks are in
+  `asm/slus_009.97/data/psyq/`. Zeroed variables past the end of the file are not split.
+- Names are in `config/symbols/psyq.txt`, shared by all targets. Internal functions
+  without a public name keep `func_XXXXXXXX`.
+- Code between these ranges belongs to the game. Library blocks appear where game files
+  first needed them, so their edges are also game file boundaries.
+- 0x80051B10-0x80057E00 holds maths functions that only loosely resemble Sony's. They may
+  come from another library. The game also has its own `rand` (0x8005B230), `strlen`
+  (0x8005B3C0) and `sprintf` (0x8005BD0C).
 
 The sparse 0x80020000-0x80030000 region is code, not data. It holds a few huge
 functions; the largest, `func_80023D60`, is about 9,500 instructions.
@@ -66,11 +94,8 @@ clusters (0xA000-0xD200 and 0x20000-0x24000) that look like library code. The
 other 20 are scattered over 250 KB and end on 8-byte, not consistently 16-byte,
 boundaries.
 
-So padding does not give game file splits. Treat the 20 as weak hints. The PS1
-main program shows the same pattern: no padding from 0x80010000 to 0x80044000, and
-83 padded returns after it, probably Sony libraries. That helps separate library
-code from game code. Better split evidence: rodata order, data locality, and
-function order compared across versions.
+So padding does not give game file splits. Treat the 20 as weak hints. Better split
+evidence: rodata order, data locality, and function order compared across versions.
 
 Most N64 minigame code has not been located yet.
 
@@ -149,8 +174,8 @@ Lessons so far:
   the same call, merged by the compiler.
 - `do { } while` and `for` compile differently when the first test is known to pass.
 - `x += a + 5` and `x = x + 5 + a` differ. Try the variants.
-- Calls to 0x8004Axxx-0x8004Cxxx can be GCC float helpers. Those identified so far are in
-  `config/overlay_imports.ld`; write ordinary float math instead.
+- Calls to `__addsf3`, `__mulsf3` and similar are GCC float helpers. Write ordinary
+  float math instead.
 
 No CI: the build needs the original binaries, which must not be uploaded.
 

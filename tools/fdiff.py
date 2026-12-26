@@ -16,11 +16,6 @@ AS = ["mipsel-linux-gnu-as", "-EL", "-march=r3000", "-mtune=r3000", "-no-pad-sec
       "-I", str(ROOT / "include"), "-I", str(ROOT)]
 
 
-def linker_names():
-    text = (ROOT / "config/overlay_imports.ld").read_text()
-    return {m[1]: f"func_{m[2]}" for m in re.finditer(r"(__\w+) = 0x(\w+);", text)}
-
-
 def rodata_symbol(ref):
     """Return a test for symbols that the splat config places in this C file's .rodata."""
     config = (ROOT / "config/splat" / f"{ref.parent.name}.yaml").read_text()
@@ -31,7 +26,7 @@ def rodata_symbol(ref):
     return lambda sym: (m := re.fullmatch(r"D_(\w{8})", sym)) and any(a <= int(m[1], 16) < b for a, b in spans)
 
 
-def functions(obj, names, is_rodata):
+def functions(obj, is_rodata):
     dump = subprocess.run(["mipsel-linux-gnu-objdump", "-drz", "--no-show-raw-insn", str(obj)],
                           check=True, capture_output=True, text=True).stdout
     funcs, cur, base = {}, None, 0
@@ -50,7 +45,6 @@ def functions(obj, names, is_rodata):
                 start = int(list(funcs)[-1][5:], 16)
                 cur[-1] = re.sub(r"\+-?[0-9a-f]+$", f"+{int(m[1], 16) - start:x}", cur[-1])
                 continue
-            sym = names.get(sym, sym)
             if sym.startswith((".rodata", "jtbl_")) or is_rodata(sym):
                 sym, cur[-1] = "RODATA", re.sub(r"[,]-?\w+$", ",", cur[-1])
             cur[-1] = re.sub(r" \+-?[0-9a-f]+$", "", cur[-1]) + f" [{sym}]"
@@ -62,7 +56,6 @@ def main():
         sys.exit(__doc__)
     src = Path(sys.argv[1]).resolve()
     ref = (ROOT / "asm" / src.relative_to(ROOT / "src")).with_suffix(".s")
-    names = linker_names()
     with tempfile.TemporaryDirectory() as tmp:
         mine, orig = Path(tmp) / "c.o", Path(tmp) / "ref.o"
         r = subprocess.run([str(ROOT / "tools/cc.sh"), str(src), str(mine)], capture_output=True, text=True)
@@ -70,7 +63,7 @@ def main():
             sys.exit(r.stderr)
         subprocess.run([*AS, "-o", str(orig), str(ref)], check=True, capture_output=True)
         ro = rodata_symbol(ref)
-        a, b = functions(orig, names, ro), functions(mine, names, ro)
+        a, b = functions(orig, ro), functions(mine, ro)
     wanted = sys.argv[2:]
     for f in wanted or a:
         if f not in b:

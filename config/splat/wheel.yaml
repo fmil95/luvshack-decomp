@@ -14,6 +14,7 @@ options:
   cache_path: build/wheel.splache
   symbol_addrs_path:
     - config/symbols/wheel.txt
+    - config/symbols/psyq.txt
   undefined_funcs_auto_path: build/wheel.undefined_funcs.txt
   undefined_syms_auto_path: build/wheel.undefined_syms.txt
   find_file_boundaries: false

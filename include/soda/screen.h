@@ -3,8 +3,6 @@
 
 #include "engine.h"
 
-#define MAX(a, b) ((a) < (b) ? (b) : (a))
-
 /* Steps of the game */
 enum
 {

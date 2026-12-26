@@ -690,8 +690,8 @@ void func_800C1EA0(ChicklovScreen *screen)
 }
 
 /*
- * Not matching yet: the compiler turns every "if (hit) a else b" into "b, then a if hit",
- * and the original does not. Build with -DNON_MATCHING to use the C version.
+ * Not matching yet. This C does the same as the original; only the instructions of the first
+ * "if" and the delay slots of the switch differ. Build with -DNON_MATCHING to use it.
  */
 #ifdef NON_MATCHING
 /* Show the name and picture of the player */
@@ -1466,7 +1466,7 @@ void func_800C4204(s16 *frames, s16 count, f32 seconds, Anim *anim)
     anim->next = NULL;
 }
 
-void func_800C4290(ChicklovScreen *screen, Actor *actor, s16 child, AnimFrame *frames, Vector *way, Anim *anim)
+void func_800C4290(ChicklovScreen *screen, Actor *actor, s16 child, AnimFrame *frames, Box *way, Anim *anim)
 {
     Node *node = func_80071748(screen->root, child);
 
@@ -1479,7 +1479,7 @@ void func_800C4290(ChicklovScreen *screen, Actor *actor, s16 child, AnimFrame *f
     }
 }
 
-void func_800C4328(ChicklovScreen *screen, Node *sheet, s16 from, s16 to, Vector *way)
+void func_800C4328(ChicklovScreen *screen, Node *sheet, s16 from, s16 to, Box *way)
 {
     Node *a = func_80071748(sheet, from);
     Node *b = func_80071748(sheet, to);

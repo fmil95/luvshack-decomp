@@ -356,7 +356,7 @@ void func_800C08BC(RodeoScreen *rodeo)
 /* Set up the chef, and the points that he and the bull move along */
 void func_800C099C(RodeoScreen *rodeo, Node *sheet, Node *places)
 {
-    Vector way;
+    Box way;
     char pad[STACK_PAD(way)];
     Node *steps;
     s16 number;
@@ -412,12 +412,12 @@ void func_800C099C(RodeoScreen *rodeo, Node *sheet, Node *places)
                 break;
             }
             func_800114F0(&way, func_80071748(steps, origin), func_80071748(steps, bull));
-            D_800C4860[step].bull.x = way.x;
-            D_800C4860[step].bull.y = way.z;
+            D_800C4860[step].bull.x = way.left;
+            D_800C4860[step].bull.y = way.top;
             func_800114F0(&way, func_80071748(steps, bull), func_80071748(steps, chef));
             i += 3;
-            D_800C4860[step].chef.x = way.x;
-            D_800C4860[step].chef.y = way.z;
+            D_800C4860[step].chef.x = way.left;
+            D_800C4860[step].chef.y = way.top;
             step++;
         }
         func_8007405C(number);

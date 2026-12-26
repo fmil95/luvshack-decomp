@@ -3,8 +3,6 @@
 
 #include "engine.h"
 
-#define MIN(a, b) ((a) < (b) ? (a) : (b))
-#define MAX(a, b) ((a) < (b) ? (b) : (a))
 #define PI 3.14159265f
 
 /* What the game is doing */
@@ -97,8 +95,7 @@ typedef struct
     /* 0x1104 */ AnimFrame coatFrames[10];
     /* 0x121C */ Anim coatAnims[5];
     /* 0x126C */ s16 coatLists[50];
-    /* 0x12D0 */ Vector coatWay;
-    /* 0x12DC */ char pad12DC[0x4];
+    /* 0x12D0 */ Box coatWay;
     /* 0x12E0 */ s16 count; /* coats in the circle */
     /* 0x12E2 */ char pad12E2[0x6];
     /* 0x12E8 */ s16 order[8];
@@ -118,8 +115,7 @@ typedef struct
     /* 0x203C */ AnimFrame sightFrames[1];
     /* 0x2058 */ Anim sightAnim;
     /* 0x2068 */ s16 sightList[1];
-    /* 0x206C */ Vector sightWay;
-    /* 0x2078 */ char pad2078[0x4];
+    /* 0x206C */ Box sightWay;
     /* 0x207C */ Timer timer;
     /* 0x2084 */ Timer clock;
     /* 0x208C */ Timer riseTimer;
@@ -206,8 +202,8 @@ void func_800C4030(ChicklovScreen *);
 void func_800C410C(ChicklovScreen *);
 void func_800C41D8(ChicklovScreen *);
 void func_800C4204(s16 *, s16, f32, Anim *);
-void func_800C4290(ChicklovScreen *, Actor *, s16, AnimFrame *, Vector *, Anim *);
-void func_800C4328(ChicklovScreen *, Node *, s16, s16, Vector *);
+void func_800C4290(ChicklovScreen *, Actor *, s16, AnimFrame *, Box *, Anim *);
+void func_800C4328(ChicklovScreen *, Node *, s16, s16, Box *);
 void func_800C4390(ChicklovScreen *);
 void func_800C4480(ChicklovScreen *);
 void func_800C44B8(ChicklovScreen *, u16, u32);

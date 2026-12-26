@@ -26,14 +26,17 @@ typedef struct Node
 {
     /* 0x00 */ struct Node *parent;
     /* 0x04 */ char pad4[0xA];
-    /* 0x0E */ s16 layer;
+    /* 0x0E */ u16 layer;
     /* 0x10 */ char pad10[2];
     /* 0x12 */ u16 flags;
     /* 0x14 */ s16 x;
     /* 0x16 */ s16 y;
     /* 0x18 */ s16 width;
     /* 0x1A */ s16 height;
-    /* 0x1C */ char pad1C[0x10];
+    /* 0x1C */ char pad1C[4];
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ char pad28[4];
     /* 0x2C */ s32 image;
     /* 0x30 */ char pad30[8];
     /* 0x38 */ char *text;
@@ -84,7 +87,9 @@ typedef struct Anim
 
 typedef struct
 {
-    /* 0x00 */ char pad0[0xC];
+    /* 0x00 */ f32 ticks; /* time since the last update */
+    /* 0x04 */ AnimFrame *frames;
+    /* 0x08 */ AnimFrame *image;
     /* 0x0C */ Anim *anim;
     /* 0x10 */ char pad10[4];
     /* 0x14 */ s16 frame;
@@ -94,14 +99,16 @@ typedef struct
     /* 0x28 */ Node *node;
     /* 0x2C */ char pad2C[0xC];
     /* 0x38 */ Point position;
-    /* 0x40 */ char pad40[8];
+    /* 0x40 */ f32 scaleX;
+    /* 0x44 */ f32 scaleY;
     /* 0x48 */ f32 speedLeft;
     /* 0x4C */ f32 speedRight;
     /* 0x50 */ f32 speedUp;
     /* 0x54 */ f32 speedDown;
     /* 0x58 */ char pad58[0x5C];
     /* 0xB4 */ s32 visible;
-    /* 0xB8 */ char padB8[0xC];
+    /* 0xB8 */ s32 unkB8;
+    /* 0xBC */ char padBC[8];
 } Actor; /* size 0xC4 */
 
 /* Solid object of the engine that goes with an actor */
@@ -187,12 +194,23 @@ typedef struct
     /* 0x8 */ f32 to;
 } Ramp; /* size 0xC */
 
+/* Value that grows and settles as time goes from 0 to 1 */
 typedef struct
 {
-    /* 0x0 */ f32 x;
-    /* 0x4 */ f32 y;
-    /* 0x8 */ f32 z;
-} Vector; /* size 0xC */
+    /* 0x0 */ f32 from;
+    /* 0x4 */ f32 peak;
+    /* 0x8 */ f32 to;
+    /* 0xC */ f32 time;
+} Swell; /* size 0x10 */
+
+/* Edges of a box, relative to some point */
+typedef struct
+{
+    /* 0x0 */ f32 left;
+    /* 0x4 */ f32 right;
+    /* 0x8 */ f32 top;
+    /* 0xC */ f32 bottom;
+} Box; /* size 0x10 */
 
 /* Counts up to a period, over and over */
 typedef struct
@@ -203,14 +221,18 @@ typedef struct
 
 typedef struct
 {
-    /* 0x00 */ char pad0[8];
-    /* 0x08 */ f32 scaleX;
-    /* 0x0C */ f32 scaleY;
+    /* 0x00 */ f32 width;
+    /* 0x04 */ f32 height;
+    /* 0x08 */ f32 scaleX; /* 1 / width */
+    /* 0x0C */ f32 scaleY; /* 1 / height */
 } View;
 
 /* The original compiler put every local array and struct on a 64-byte boundary, which GCC 2.95.2
  * does not. `char pad[STACK_PAD(x)];` after x fills the gap. */
 #define STACK_PAD(x) (-sizeof(x) & 56)
+
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+#define MAX(a, b) ((a) < (b) ? (b) : (a))
 
 #define ANY_ID 30000 /* event handler that takes every id */
 
@@ -233,13 +255,19 @@ void func_80010710(Path *, Point, Point); /* set the ends */
 s32 func_80010764(Path *, f32);          /* advance; 1 at either end */
 void func_800107D0(Point *, Path *);     /* current position */
 void func_800108CC(Point *, Path *);     /* current position, slower at the ends */
+void func_800109B8(Swell *, f32, f32, f32); /* set */
+s32 func_800109F8(Swell *, f32);         /* advance; 1 at either end */
+f32 func_80010A88(Swell *);              /* current value */
 void func_80010E88(Curve *, Point, Point, f32);
 void func_80010FF4(Point *, Curve *);    /* current position */
 s32 func_80011478(Curve *, f32);         /* advance; 1 at either end */
-void func_800114F0(Vector *, Node *, Node *); /* way from one node to another; y is 0 */
+void func_800114F0(Box *, Node *, Node *); /* box of the second node, as seen from the first */
+void func_80011624(Box *, f32, f32, f32, f32); /* set */
+void func_80011B48(Actor *, f32 *, f32 *); /* top left corner */
+s32 func_80011C5C(Actor *, Actor *, s32); /* 1 if they touch */
 void func_80011848(Timer *, f32);        /* set the period */
 s32 func_80011858(Timer *, f32);         /* advance; 1 when the period ends */
-void func_800118B4(Actor *, AnimFrame *, Vector *, s32);
+void func_800118B4(Actor *, AnimFrame *, Box *, s32);
 void func_80012FA4(Actor *, s32, s32);
 s32 func_80012FD4(Actor *, s32, f32);    /* advance the animation */
 void func_80013044(Actor *, Node *);
@@ -248,6 +276,7 @@ void func_8001317C(Actor *);
 void func_80013220(Actor *, Anim *, s32);
 void func_8001326C(Actor *, Anim *);     /* animation to play next */
 Anim *func_80013288(Actor *);            /* current animation */
+AnimFrame *func_800132F0(Actor *);       /* current image */
 void func_80013350(Actor *, s16);        /* layer */
 void func_80013364(Actor *, f32, f32);   /* move */
 void func_80013370(Actor *, Point);      /* move */
@@ -260,14 +289,23 @@ void func_800133E4(Actor *, f32, f32);   /* scale */
 void func_800133F0(Actor *, f32);        /* horizontal scale */
 void func_800133F8(Actor *, f32);        /* vertical scale */
 f32 func_80013400(Actor *);
+f32 func_80013418(Actor *);              /* width */
+f32 func_80013460(Actor *);              /* height */
 void func_800134A8(Actor *, s32);
+s32 func_800134B0(Actor *);
 void func_800134BC(Actor *, s32);
 s32 func_800134FC(Actor *);              /* 1 if visible */
+void func_80013514(Actor *, s16);        /* box of the actor to use */
 void func_80013528(Actor *, s32, s32);
+s32 func_80013630(Actor *, Actor *, s16); /* mark those of some actors that touch it */
+s32 func_800136D8(Actor *);              /* 1 if marked; clears the mark */
 s16 func_80013894(Actor *);              /* current frame */
+void func_800138A0(Actor *, Actor *, Box *); /* move next to another actor */
 void func_80013924(Actor *, s32);
 void func_80013950(Actor *, f32);        /* angle */
+s32 func_80013A14(Actor *);              /* advance the animation; 1 when it ends */
 Actor *func_80013BB0(Actor *, Actor *, s16); /* first of some actors that touches another */
+void func_80014810(Body *, s32);
 void func_80014818(Body *, f32, f32);    /* move, with its actor */
 void func_80014850(Body *, f32, f32);    /* move, with its actor */
 void func_80014998(Body *, f32);
@@ -276,16 +314,20 @@ void func_800149C0(Body *, f32);
 void func_800149D4(Body *, f32);
 void func_800149E8(Body *, f32);
 void func_800149FC(Body *, f32);
+void func_80014A10(Body *, f32);
 void func_80014A24(Body *, s32);
 void func_80014B20(Body *, f32);         /* horizontal scale of its actor */
 void func_80014B50(Body *, f32);         /* vertical scale of its actor */
 f32 func_80014B80(Body *);               /* horizontal scale */
 f32 func_80014BBC(Body *);               /* vertical scale */
+void func_80014BF8(Body *, f32);
+void func_80014C00(Body *, f32);
 void func_80014C20(Body *, s32);
 s32 func_80014C28(Body *);
 void func_80014C80(Body *, f32, f32);
 void func_80015404(World *, s32);
 Body *func_80015554(World *, Actor *);   /* new body for an actor */
+Body *func_800155BC(World *, Actor *, s32); /* body that touches an actor */
 Body *func_800156EC(World *, Actor *);   /* body of an actor */
 void func_8001572C(World *);             /* release the bodies */
 void func_80015B2C(View *, f32, f32);
@@ -341,6 +383,7 @@ void func_80045BA8(u16);                 /* set the number of rounds */
 u16 func_80045BB4(void);
 u16 func_80045BD0(void);
 void func_80045C34(s16, s32);            /* add to the points won */
+void func_80045C5C(s16, s32);            /* set the points won */
 s32 func_80045C78(s16);                  /* points won in the last minigame */
 void func_80045C98(s16, s32);            /* add to the score */
 void func_80045CE8(s16, s32);            /* set the score */
@@ -366,6 +409,7 @@ s32 func_800462F0(void);                 /* 1 when paused? */
 void func_80046338(s32);                 /* set the leader */
 f32 func_80056458(f32);                  /* square */
 f32 func_80056478(f32);                  /* square root */
+f32 func_800568B8(f32);                  /* absolute value */
 s32 func_800568F0(s32);                  /* absolute value */
 f32 func_800569F4(f32);                  /* cosine */
 void func_80059B40(void *);
@@ -387,6 +431,7 @@ void func_80071584(Node *, s32);         /* show or hide */
 Node *func_80071748(Node *, u16);        /* child by number */
 void func_80073FC0(s32);                 /* load a sheet */
 void func_8007405C(s32);                 /* release a sheet */
+void func_80074154(s32, s32);
 s32 func_80074170(s32);                  /* image width */
 s32 func_80074194(s32);                  /* image height */
 Node *func_800744A0(s32);                /* sheet by number */

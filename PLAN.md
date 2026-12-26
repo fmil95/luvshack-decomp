@@ -185,10 +185,11 @@ Instead, `ninja` writes `config/progress.json` once every binary matches. Commit
 ## Phase 4: Decompile (in progress)
 
 **Done, code and data:** `INTRO`, `NUMPLAY`, `HOWTO`, `SCORE`, `THEEND`, `CREDITS`, `MGOUT`,
-`LUVMETER`, `DOUBLE`, `WHACK`, `CHARSEL`, `RODEO`, `SODA` and `ROY`.
+`LUVMETER`, `DOUBLE`, `WHACK`, `CHARSEL`, `RODEO`, `SODA`, `ROY`, `PIZZA` and `BEEFCAKE`.
 
 **Done except for one function:** `CHICKLOV`. `func_800C1FBC` is still assembly, with a close C
-version next to it under `NON_MATCHING`.
+version next to it under `NON_MATCHING`. The C was checked against the assembly in a simulator:
+same calls, arguments and memory writes for every hit, character, line and player tried.
 
 Overlays are done from smallest to biggest. An overlay is finished when its `.data`, `.rodata`
 and `.bss` are in C as well as its code.
@@ -205,7 +206,7 @@ and `.bss` are in C as well as its code.
 
 ### Where one file ends and the next begins
 
-- Overlays usually have two C files: event callbacks, and the screen itself.
+- Overlays usually have two C files: event callbacks, and the screen itself. `BEEFCAKE` has one.
 - A gap before a multiple of 8 in `.bss` is a file boundary.
 - Gaps between files can hold junk left by the original linker. Mark them `junk` in the splat
   config (`tools/splat_ext/junk.py`), and the linker script restores them from the disc.
@@ -238,13 +239,23 @@ and `.bss` are in C as well as its code.
 - The original assembler puts a `nop` between a load and a division that uses the loaded value.
   `tools/aspsx_fixes.py` does it.
 - A loop that seems empty may store the same value on every pass; GCC moves the store out.
+- An empty `case 0: break;` still changes the order in which a `switch` compares its values.
+- The order of the cases in the source is the order of their code. Identical endings are merged into
+  the last copy, so a case can seem to be in the wrong place.
+- `rand() % 2` used directly as a condition becomes `& 1`. The full remainder means that it went
+  through a variable first.
+- m2c shows `(s16)` on an argument when the called function takes `s16`. Without `sll`/`sra` in the
+  assembly, the variable is an `s32`.
+- Float constants one bit off come from an expression, such as `0.018f / 60.0f * 2`.
+- The order of stack slots can depend on the number of instructions before optimization. In `PIZZA`,
+  a repeated store that leaves no code behind (`func_800C4414`) is enough to change it.
 
 Large movie shape tables listed in `config/shapes.txt` are extracted from the disc into
 `assets/`, and C files `#include` them.
 
 | Order | Target | Why |
 |---|---|---|
-| 1 | `PIZZA`, `BEEFCAKE`, then by size | Smallest overlays left |
+| 1 | `BALLDROP`, `EATTHIS`, `TUGOWAR`, then by size | Smallest overlays left |
 | 2 | Overlay loader and file loading in the executable | Path strings make them easy to find |
 | 3 | Engine functions called by many overlays | Their types unlock all the game code |
 | 4 | Remaining minigames, one owner each | Independent, so easy to do in parallel |
@@ -278,4 +289,4 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 ## Next step
 
-`PIZZA.OVL`, then `BEEFCAKE.OVL`. `func_800C1FBC` in `CHICKLOV` is also open.
+`BALLDROP.OVL`, then `EATTHIS.OVL` and `TUGOWAR.OVL`. `func_800C1FBC` in `CHICKLOV` is also open.

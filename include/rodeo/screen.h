@@ -3,8 +3,6 @@
 
 #include "engine.h"
 
-#define MAX(a, b) ((a) < (b) ? (b) : (a))
-
 /* Where the bull and the chef are in one frame, from the previous one of the two */
 typedef struct
 {

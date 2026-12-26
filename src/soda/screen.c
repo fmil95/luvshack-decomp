@@ -318,8 +318,8 @@ void func_800C1210(SodaScreen *soda, Node *sheet, Node *marks, Node *top)
 {
     Point position;
     char pad1[STACK_PAD(Point)];
-    Vector offset;
-    char pad2[STACK_PAD(Vector)];
+    Box offset;
+    char pad2[STACK_PAD(Box)];
     s32 i;
     Can *can;
 
@@ -365,14 +365,14 @@ void func_800C1210(SodaScreen *soda, Node *sheet, Node *marks, Node *top)
     func_800C447C(&soda->drink);
 
     func_800114F0(&offset, func_80071748(marks, 3), func_80071748(marks, 4));
-    soda->leftArm.x = offset.x;
-    soda->leftArm.y = offset.z;
+    soda->leftArm.x = offset.left;
+    soda->leftArm.y = offset.top;
     func_800114F0(&offset, func_80071748(marks, 5), func_80071748(marks, 6));
-    soda->rightArm.x = offset.x;
-    soda->rightArm.y = offset.z;
+    soda->rightArm.x = offset.left;
+    soda->rightArm.y = offset.top;
     func_800114F0(&offset, func_80071748(marks, 8), func_80071748(marks, 9));
-    soda->drinking.x = offset.x;
-    soda->drinking.y = offset.z;
+    soda->drinking.x = offset.left;
+    soda->drinking.y = offset.top;
     soda->pourSound = func_8001B7D4(0x313);
     soda->farSwapSound = func_8001B7D4(0x314);
     soda->middleSwapSound = func_8001B7D4(0x315);

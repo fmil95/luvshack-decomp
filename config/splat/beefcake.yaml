@@ -8,6 +8,7 @@ options:
   compiler: GCC
   asm_path: asm/beefcake
   asset_path: assets/beefcake
+  extensions_path: tools/splat_ext
   src_path: src/beefcake
   build_path: build
   ld_script_path: build/beefcake.ld
@@ -25,7 +26,7 @@ options:
   ld_align_segment_vram_end: false
   o_as_suffix: true
   section_order: [".text", ".data", ".rodata", ".bss"]
-  ld_bss_is_noload: true
+  ld_bss_is_noload: false
 segments:
   - name: beefcake
     type: code
@@ -33,16 +34,8 @@ segments:
     vram: 0x800C04B0
     subsegments:
       - { start: 0x0, type: data, linker_section_order: .text }  # overlay ID
-      - [0x4, asm]
-      - [0x550C, data]
-      - { start: 0x59FC, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x5A2C, data]
-      - { start: 0x5A74, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x5A98, data]
-      - { start: 0x5A9C, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x5AD0, data]
-      - { start: 0x5AD4, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x5B48, data]
-      - { start: 0x5B74, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x5B90, data]
+      - [0x4, c, beefcake]
+      - [0x550C, .data, beefcake]
+      - [0x59F4, .rodata, beefcake]
+      - [0x5B90, .bss, beefcake]
   - [0x5D2C]

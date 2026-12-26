@@ -8,6 +8,7 @@ options:
   compiler: GCC
   asm_path: asm/double
   asset_path: assets/double
+  extensions_path: tools/splat_ext
   src_path: src/double
   build_path: build
   ld_script_path: build/double.ld
@@ -25,7 +26,7 @@ options:
   ld_align_segment_vram_end: false
   o_as_suffix: true
   section_order: [".text", ".data", ".rodata", ".bss"]
-  ld_bss_is_noload: true
+  ld_bss_is_noload: false
 segments:
   - name: double
     type: code
@@ -33,8 +34,11 @@ segments:
     vram: 0x800C04B0
     subsegments:
       - { start: 0x0, type: data, linker_section_order: .text }  # overlay ID
-      - [0x4, asm]
-      - [0x2608, data]
-      - { start: 0x2918, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x2948, data]
+      - [0x4, c, double]
+      - [0x2BC, c, screen]
+      - [0x2608, .data, double]
+      - [0x2698, .data, screen]
+      - [0x2910, .rodata, double]
+      - [0x2948, .rodata, screen]
+      - [0x29D4, .bss, double]
   - [0x29D8]

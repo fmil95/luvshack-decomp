@@ -100,9 +100,9 @@ s16 D_800C1E14;
 void func_800C0854(Node *root)
 {
     s16 voices1[] = { 1911, 1912, 1913, 1914 };
-    char unused1[56];
+    char pad1[STACK_PAD(voices1)];
     s16 voices2[] = { 1908, 1909, 1910 };
-    char unused2[56];
+    char pad2[STACK_PAD(voices2)];
     s16 i;
     s16 j;
     s16 absent;

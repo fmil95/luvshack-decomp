@@ -184,7 +184,8 @@ Instead, `ninja` writes `config/progress.json` once every binary matches. Commit
 
 ## Phase 4: Decompile (in progress)
 
-**Done, code and data:** `INTRO`, `THEEND`, `CREDITS`, `HOWTO` and `SCORE`.
+**Done, code and data:** `INTRO`, `NUMPLAY`, `HOWTO`, `SCORE`, `THEEND`, `CREDITS`, `MGOUT`,
+`LUVMETER` and `DOUBLE`.
 
 Overlays are done from smallest to biggest. An overlay is finished when its `.data`, `.rodata`
 and `.bss` are in C as well as its code.
@@ -202,23 +203,33 @@ and `.bss` are in C as well as its code.
 ### Where one file ends and the next begins
 
 - Overlays usually have two C files: event callbacks, and the screen itself.
-- `.bss` of each file starts on a multiple of 8. A gap before that is a file boundary.
+- A gap before a multiple of 8 in `.bss` is a file boundary.
 - Gaps between files can hold junk left by the original linker. Mark them `junk` in the splat
   config (`tools/splat_ext/junk.py`), and the linker script restores them from the disc.
 - Uninitialized variables are laid out in the order they are first declared, headers included.
+
+### Things to know about the original compiler
+
+- Local arrays and structs are 64 bytes apart on the stack, which GCC 2.95.2 does not do.
+  `STACK_PAD` in `engine.h` fills the gaps. The exact 2.95 release may not need it; not found yet.
+- A function that is inlined where it is used but also appears at the end of its file was
+  declared plain `inline`, without `static`.
+- The empty string before the first jump table of the event files comes from a small
+  `static inline` allocation helper (`Alloc`): inline functions emit their strings first.
+- When only registers differ, check first for a missing return type in a prototype, `s16` against
+  `u16` parameters, and loops that share a counter or have one each.
 
 Large movie shape tables listed in `config/shapes.txt` are extracted from the disc into
 `assets/`, and C files `#include` them.
 
 | Order | Target | Why |
 |---|---|---|
-| 1 | `NUMPLAY`, `MGOUT`, `LUVMETER`, `DOUBLE`, then by size | Smallest overlays left |
+| 1 | `WHACK`, `CHARSEL`, `RODEO`, `CHICKLOV`, `SODA`, then by size | Smallest overlays left |
 | 2 | Overlay loader and file loading in the executable | Path strings make them easy to find |
 | 3 | Engine functions called by many overlays | Their types unlock all the game code |
-| 4 | `WHACK` (13.6 KB), then `RODEO` (17.6 KB) | First complete minigames; set the pattern |
-| 5 | Remaining minigames, one owner each | Independent, so easy to do in parallel |
-| 6 | Trivia, menus, sound, rest of the executable | Builds on the engine work |
-| 7 | `SPANK`, `ROUNDUP` | Largest files; `SPANK` is mostly data |
+| 4 | Remaining minigames, one owner each | Independent, so easy to do in parallel |
+| 5 | Trivia, menus, sound, rest of the executable | Builds on the engine work |
+| 6 | `SPANK`, `ROUNDUP` | Largest files; `SPANK` is mostly data |
 
 `ROUNDUP` has the most code of any overlay, at 139 returns.
 
@@ -247,4 +258,4 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 ## Next step
 
-`NUMPLAY.OVL`, then `MGOUT.OVL`.
+`WHACK.OVL`, the first minigame, then `CHARSEL.OVL`.

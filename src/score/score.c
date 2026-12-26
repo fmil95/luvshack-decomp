@@ -10,14 +10,14 @@ s16 D_800C1CA0[] = { 3, 3, 1, 2, 2, 0, 4, 4, 3 };
 s16 D_800C1CB4[] = { 4, 4, 0, 0, 0, 2, 1, 3, 3 };
 s16 D_800C1CC8[] = { 0, 1, 2, 3, 4, 5 };
 
-Anim D_800C1CD4 = { 9, 250.0f, D_800C1C70, 0 };
-Anim D_800C1CE4 = { 3, 200.0f, D_800C1C84, 0 };
-Anim D_800C1CF4 = { 2, 200.0f, D_800C1C68, 0 };
-Anim D_800C1D04 = { 2, 200.0f, D_800C1C6C, 0 };
-Anim D_800C1D14 = { 9, 200.0f, D_800C1C8C, 0 };
-Anim D_800C1D24 = { 9, 225.0f, D_800C1CA0, 0 };
-Anim D_800C1D34 = { 9, 235.0f, D_800C1CB4, 0 };
-Anim D_800C1D44 = { 6, 200.0f, D_800C1CC8, 0 };
+Anim D_800C1CD4 = { 9, 250.0f, D_800C1C70, NULL };
+Anim D_800C1CE4 = { 3, 200.0f, D_800C1C84, NULL };
+Anim D_800C1CF4 = { 2, 200.0f, D_800C1C68, NULL };
+Anim D_800C1D04 = { 2, 200.0f, D_800C1C6C, NULL };
+Anim D_800C1D14 = { 9, 200.0f, D_800C1C8C, NULL };
+Anim D_800C1D24 = { 9, 225.0f, D_800C1CA0, NULL };
+Anim D_800C1D34 = { 9, 235.0f, D_800C1CB4, NULL };
+Anim D_800C1D44 = { 6, 200.0f, D_800C1CC8, NULL };
 
 s32 D_800C1D54[4] = { NO_SCORE, NO_SCORE, NO_SCORE, NO_SCORE }; /* player numbers, sorted along with the scores */
 s32 D_800C1D64[4] = { NO_SCORE, NO_SCORE, NO_SCORE, NO_SCORE }; /* scores */

@@ -42,7 +42,7 @@ s32 func_800C0920(Node *root)
 {
     func_80042044();
     func_80043DE4(func_800C08F8);
-    func_80015B2C(D_800E08B0, root->width, root->height);
+    func_80015B2C(&D_800E08B0, root->width, root->height);
     func_800C04B4(root);
     D_800E0638 = 2;
     return 0;

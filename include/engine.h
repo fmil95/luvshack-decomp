@@ -41,7 +41,9 @@ typedef struct Node
 typedef struct
 {
     /* 0x00 */ Node *parent;
-    /* 0x04 */ char pad4[0xE];
+    /* 0x04 */ char pad4[0xC];
+    /* 0x10 */ u8 brightness;
+    /* 0x11 */ char pad11;
     /* 0x12 */ u16 flags;
     /* 0x14 */ s16 x;
     /* 0x16 */ s16 y;
@@ -55,22 +57,36 @@ typedef struct
 
 typedef struct
 {
-    /* 0x00 */ char pad0[0x1C];
-} AnimFrame; /* size 0x1C */
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+} Point; /* size 0x8 */
 
 typedef struct
+{
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ s16 image;
+    /* 0x08 */ f32 width;
+    /* 0x0C */ f32 height;
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ s32 unk18;
+} AnimFrame; /* size 0x1C */
+
+typedef struct Anim
 {
     /* 0x00 */ s32 frameCount;
     /* 0x04 */ f32 speed;
     /* 0x08 */ s16 *frames;
-    /* 0x0C */ s32 unkC;
+    /* 0x0C */ struct Anim *next;
 } Anim;
 
 typedef struct
 {
     /* 0x00 */ char pad0[0x28];
     /* 0x28 */ Node *node;
-    /* 0x2C */ char pad2C[0x98];
+    /* 0x2C */ char pad2C[0xC];
+    /* 0x38 */ Point position;
+    /* 0x40 */ char pad40[0x84];
 } Actor; /* size 0xC4 */
 
 typedef struct
@@ -98,22 +114,67 @@ typedef struct
     /* 0x04 */ s16 points[4][2];
 } Shape; /* size 0x14 */
 
+/* Straight path, travelled as time goes from 0 to 1 */
+typedef struct
+{
+    /* 0x00 */ f32 time;
+    /* 0x04 */ Point from;
+    /* 0x0C */ Point to;
+} Path; /* size 0x14 */
+
+/* Counts up to a period, over and over */
+typedef struct
+{
+    /* 0x0 */ f32 time;
+    /* 0x4 */ f32 period;
+} Timer; /* size 0x8 */
+
+typedef struct
+{
+    /* 0x00 */ char pad0[8];
+    /* 0x08 */ f32 scaleX;
+    /* 0x0C */ f32 scaleY;
+} View;
+
+/* The original compiler put every local array and struct on a 64-byte boundary, which GCC 2.95.2
+ * does not. `char pad[STACK_PAD(x)];` after x fills the gap. */
+#define STACK_PAD(x) ((64 - sizeof(x)) & ~7)
+
 #define ANY_ID 30000 /* event handler that takes every id */
 
-extern char D_800E08B0[];
+extern View D_800E08B0;
 extern u16 D_80105188;
+extern s32 D_80105228[4];
 
 void func_80010000(AnimFrame *, s32);
+void func_80010098(AnimFrame *, s32, s32, s32);
+void func_8001015C(AnimFrame *);         /* release */
 void func_8001019C(AnimFrame *, s32);
+void func_80010710(Path *, Point, Point); /* set the ends */
+s32 func_80010764(Path *, f32);          /* advance; 1 at either end */
+void func_800107D0(Point *, Path *);     /* current position */
+void func_80011848(Timer *, f32);        /* set the period */
+s32 func_80011858(Timer *, f32);         /* advance; 1 when the period ends */
 void func_800118B4(Actor *, AnimFrame *, s32, s32);
-void func_80012FD4(Actor *, s32, f32);
+void func_80012FA4(Actor *, s32, s32);
+s32 func_80012FD4(Actor *, s32, f32);    /* advance the animation */
 void func_80013044(Actor *, Node *);
 void func_800130D0(Actor *);
 void func_80013220(Actor *, Anim *, s32);
+void func_8001326C(Actor *, Anim *);     /* animation to play next */
+void func_80013370(Actor *, Point);      /* move */
+void func_80013394(Actor *, f32);
+void func_800133B4(Actor *, Point *);    /* position */
+void func_800133E4(Actor *, f32, f32);   /* scale */
 void func_800134A8(Actor *, s32);
 void func_800134BC(Actor *, s32);
+s32 func_800134FC(Actor *);              /* 1 if visible */
 void func_80013528(Actor *, s32, s32);
-void func_80015B2C(void *, f32, f32);
+s16 func_80013894(Actor *);              /* current frame */
+void func_80015B2C(View *, f32, f32);
+void func_80016EC4(Point *, f32, f32);   /* set */
+void func_80016ED0(Point *, Point *);    /* add */
+void func_80016F24(Point *, Point *);    /* subtract */
 void func_80018474(ShapeSet *);
 void func_800185A8(ShapeSet *);
 void func_800185EC(ShapeSet *, s32, s32 *); /* add images */
@@ -123,8 +184,11 @@ s32 func_8001B7D4(s32);
 void func_8001B814(void);
 s32 func_8001B838(s32, s32);
 void func_8001B8C0(s32, f32);
+void func_8001B8FC(s32);
+s32 func_8001B970(s32);
 void func_8001B9B4(void);
 s32 func_8001BA20(s32);
+void func_8001BA64(s32);                 /* stop a sound */
 s32 func_8001BAB4(s32);
 void func_8001BAF4(s32);
 void func_8001BB20(void);
@@ -132,8 +196,11 @@ void func_8003E9B4(Node *);
 void func_8003EB3C(void);
 void func_8003EC0C(f32);
 void func_8003F014(void);
+s32 func_80041FF0(void);
 void func_80042008(void);
+void func_8004201C(s32);
 void func_80042044(void);
+void func_800420BC(void);
 void func_800420E4(s32);
 s32 func_80042A30(Event *, s32, s32, s32, s32);
 s32 func_80042CD8(Event *, s32, s32, s32, s32);
@@ -142,19 +209,39 @@ s32 func_800430C4(Event *, s32, s32, s32, s32);
 s32 func_800431F0(Event *, s32, s32, s32, s32);
 s32 func_800437F8(Event *, s32, s32, s32, s32);
 void func_80043DE4(InputFunc);
+u8 func_80043E0C(void);                  /* number of controllers, 4 at most */
+void func_80043E68(void);
+s32 func_80043E90(s32);                  /* controller type */
+void func_80045A74(s32);
 void func_80045B8C(s32);
 s32 func_80045B98(void);        /* minigame */
+void func_80045BA8(u16);                 /* set the number of rounds */
+u16 func_80045BB4(void);
+u16 func_80045BD0(void);
+s32 func_80045C78(s16);                  /* points won in the last minigame */
+void func_80045C98(s16, s32);            /* add to the score */
+void func_80045CE8(s16, s32);            /* set the score */
 s32 func_80045D04(s32); /* player's score */
 s32 func_80045E08(s32); /* player's character, 1 to 4 */
 void func_80045E28(u16); /* players who are ready, one bit each */
 u16 func_80045E34(void);
 u16 func_80045E4C(void); /* number of players */
+void func_80045EA0(s16, s32);            /* put a player in or out of the game */
+void func_80045FCC(void);
 s32 func_80045EBC(s32); /* 1 if the player is in the game */
+s32 func_80046010(s16);                  /* 1 if the player takes part */
 void func_80046080(s32);
 void func_800460AC(s32);
+void func_800460D4(s32);                 /* set the bet */
+void func_800460F0(s32);
+s32 func_800460FC(void);
+s32 func_80046188(void);                 /* player whose turn it is */
+void func_80046338(s32);                 /* set the leader */
 void func_80059B40(void *);
 void *func_80059CE0(s32, char *, s32);
 s32 func_8005B230(void);                 /* rand */
+f32 func_8005B310(f32, f32);             /* random number in a range */
+void func_8005B888(void *, s32, s32);    /* memset */
 u32 func_8005B3C0(char *);               /* strlen */
 s32 func_8005BD0C(char *, char *, ...);  /* sprintf */
 void func_8005E788(s32, u32);
@@ -162,6 +249,7 @@ void func_8005E7DC(s32 *, s32 *);        /* screen width, height */
 void func_80071584(Node *, s32);         /* show or hide */
 Node *func_80071748(Node *, u16);        /* child by number */
 void func_80073FC0(s32);                 /* load a sheet */
+void func_8007405C(s32);                 /* release a sheet */
 s32 func_80074170(s32);                  /* image width */
 s32 func_80074194(s32);                  /* image height */
 Node *func_800744A0(s32);                /* sheet by number */

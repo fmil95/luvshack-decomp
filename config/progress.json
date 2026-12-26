@@ -15,12 +15,12 @@
   "roy": {"matched_functions": 28, "total_functions": 28, "matched_code": 11896, "total_code": 11896},
   "asteroid": {"matched_functions": 0, "total_functions": 62, "matched_code": 0, "total_code": 46320},
   "avalanch": {"matched_functions": 0, "total_functions": 59, "matched_code": 0, "total_code": 39092},
-  "balldrop": {"matched_functions": 0, "total_functions": 31, "matched_code": 0, "total_code": 25216},
+  "balldrop": {"matched_functions": 31, "total_functions": 31, "matched_code": 25216, "total_code": 25216},
   "beefcake": {"matched_functions": 80, "total_functions": 80, "matched_code": 21768, "total_code": 21768},
   "bees": {"matched_functions": 0, "total_functions": 63, "matched_code": 0, "total_code": 29676},
   "cartkong": {"matched_functions": 0, "total_functions": 56, "matched_code": 0, "total_code": 31540},
   "chicklov": {"matched_functions": 54, "total_functions": 55, "matched_code": 17812, "total_code": 18240},
-  "eatthis": {"matched_functions": 0, "total_functions": 60, "matched_code": 0, "total_code": 24596},
+  "eatthis": {"matched_functions": 60, "total_functions": 60, "matched_code": 24596, "total_code": 24596},
   "frogtoss": {"matched_functions": 0, "total_functions": 68, "matched_code": 0, "total_code": 34484},
   "gokarts": {"matched_functions": 0, "total_functions": 58, "matched_code": 0, "total_code": 38700},
   "parachut": {"matched_functions": 0, "total_functions": 32, "matched_code": 0, "total_code": 35904},
@@ -32,6 +32,6 @@
   "soda": {"matched_functions": 54, "total_functions": 54, "matched_code": 17892, "total_code": 17892},
   "spank": {"matched_functions": 0, "total_functions": 35, "matched_code": 0, "total_code": 41356},
   "stampede": {"matched_functions": 0, "total_functions": 65, "matched_code": 0, "total_code": 30388},
-  "tugowar": {"matched_functions": 0, "total_functions": 36, "matched_code": 0, "total_code": 24576},
+  "tugowar": {"matched_functions": 36, "total_functions": 36, "matched_code": 24576, "total_code": 24576},
   "whack": {"matched_functions": 25, "total_functions": 25, "matched_code": 12208, "total_code": 12208}
 }

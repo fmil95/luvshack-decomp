@@ -8,6 +8,7 @@ options:
   compiler: GCC
   asm_path: asm/balldrop
   asset_path: assets/balldrop
+  extensions_path: tools/splat_ext
   src_path: src/balldrop
   build_path: build
   ld_script_path: build/balldrop.ld
@@ -25,7 +26,7 @@ options:
   ld_align_segment_vram_end: false
   o_as_suffix: true
   section_order: [".text", ".data", ".rodata", ".bss"]
-  ld_bss_is_noload: true
+  ld_bss_is_noload: false
 segments:
   - name: balldrop
     type: code
@@ -33,19 +34,13 @@ segments:
     vram: 0x800C04B0
     subsegments:
       - { start: 0x0, type: data, linker_section_order: .text }  # overlay ID
-      - [0x4, asm]
-      - [0x6284, data]
-      - { start: 0x6564, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x6578, data]
-      - { start: 0x657C, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x65AC, data]
-      - { start: 0x65CC, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x65E4, data]
-      - { start: 0x6604, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x6618, data]
-      - { start: 0x669C, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x66F8, data]
-      - { start: 0x6724, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x674C, data]
-      - [0x67A8, databin]  # odd halfword at end of file
+      - [0x4, c, screen]
+      - [0x5A40, c, balldrop]
+      - [0x6284, .data, screen]
+      - [0x64C8, .data, balldrop]
+      - [0x6564, .rodata, screen]
+      - [0x671C, .rodata, balldrop]
+      - [0x674C, junk]
+      - [0x6750, .bss, screen]
+      - [0x67A8, .bss, balldrop]
   - [0x67AA]

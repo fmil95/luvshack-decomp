@@ -185,7 +185,8 @@ Instead, `ninja` writes `config/progress.json` once every binary matches. Commit
 ## Phase 4: Decompile (in progress)
 
 **Done, code and data:** `INTRO`, `NUMPLAY`, `HOWTO`, `SCORE`, `THEEND`, `CREDITS`, `MGOUT`,
-`LUVMETER`, `DOUBLE`, `WHACK`, `CHARSEL`, `RODEO`, `SODA`, `ROY`, `PIZZA` and `BEEFCAKE`.
+`LUVMETER`, `DOUBLE`, `WHACK`, `CHARSEL`, `RODEO`, `SODA`, `ROY`, `PIZZA`,
+`BEEFCAKE`, `BALLDROP`, `EATTHIS` and `TUGOWAR`.
 
 **Done except for one function:** `CHICKLOV`. `func_800C1FBC` is still assembly, with a close C
 version next to it under `NON_MATCHING`. The C was checked against the assembly in a simulator:
@@ -206,7 +207,8 @@ and `.bss` are in C as well as its code.
 
 ### Where one file ends and the next begins
 
-- Overlays usually have two C files: event callbacks, and the screen itself. `BEEFCAKE` has one.
+- Overlays usually have two C files: event callbacks, and the screen itself. `BEEFCAKE` and
+  `TUGOWAR` have one.
 - A gap before a multiple of 8 in `.bss` is a file boundary.
 - Gaps between files can hold junk left by the original linker. Mark them `junk` in the splat
   config (`tools/splat_ext/junk.py`), and the linker script restores them from the disc.
@@ -250,12 +252,26 @@ and `.bss` are in C as well as its code.
 - The order of stack slots can depend on the number of instructions before optimization. In `PIZZA`,
   a repeated store that leaves no code behind (`func_800C4414`) is enough to change it.
 
+- When only two registers are swapped, try the order of the declarations before anything else. In
+  `EATTHIS`, `func_800C2B88` only needed `pie` declared after `body`.
+- A flag that seems to be kept in a variable can be the same comparison written twice.
+- `kid = f(i); kid--;` on an `s16` gives other code than `kid = f(i) - 1;`.
+- A `rand()` whose value is never used can be `x = rand() % 4;`, with `x` set again later. The
+  assignment leaves no code but changes the registers.
+- Dividing a `u16` by a float constant needs `(f32)value` to get the original conversion.
+- An `if`/`else if` chain compares one value after the other; a `switch` makes a tree.
+- An empty function with a 16-byte frame has an unused local array.
+- Stores of constants are reordered by the compiler in groups of about 32. When a long list of them
+  does not match, compare with the scheduler dump (`cc1 -da`) and move whole groups.
+- `tools/permute.py` drops the bodies of `inline` functions. If the function being matched uses one,
+  put it back in `base.c` as `static inline`, or the starting score means nothing.
+
 Large movie shape tables listed in `config/shapes.txt` are extracted from the disc into
 `assets/`, and C files `#include` them.
 
 | Order | Target | Why |
 |---|---|---|
-| 1 | `BALLDROP`, `EATTHIS`, `TUGOWAR`, then by size | Smallest overlays left |
+| 1 | `ANAL`, `SCUZZLE`, `STAMPEDE`, then by size | Smallest overlays left |
 | 2 | Overlay loader and file loading in the executable | Path strings make them easy to find |
 | 3 | Engine functions called by many overlays | Their types unlock all the game code |
 | 4 | Remaining minigames, one owner each | Independent, so easy to do in parallel |
@@ -289,4 +305,4 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 ## Next step
 
-`BALLDROP.OVL`, then `EATTHIS.OVL` and `TUGOWAR.OVL`. `func_800C1FBC` in `CHICKLOV` is also open.
+`ANAL.OVL`, then `SCUZZLE.OVL` and `STAMPEDE.OVL`. `func_800C1FBC` in `CHICKLOV` is also open.

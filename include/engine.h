@@ -38,7 +38,8 @@ typedef struct Node
     /* 0x24 */ f32 unk24;
     /* 0x28 */ char pad28[4];
     /* 0x2C */ s32 image;
-    /* 0x30 */ char pad30[8];
+    /* 0x30 */ char pad30[4];
+    /* 0x34 */ s32 unk34;
     /* 0x38 */ char *text;
 } Node;
 
@@ -54,7 +55,8 @@ typedef struct
     /* 0x16 */ s16 y;
     /* 0x18 */ s16 width;
     /* 0x1A */ s16 height;
-    /* 0x1C */ char pad1C[0x11];
+    /* 0x1C */ char pad1C[0x10];
+    /* 0x2C */ u8 dimmed;
     /* 0x2D */ u8 font;
     /* 0x2E */ char pad2E[0xA];
     /* 0x38 */ char *text;
@@ -269,6 +271,7 @@ void func_80011848(Timer *, f32);        /* set the period */
 s32 func_80011858(Timer *, f32);         /* advance; 1 when the period ends */
 void func_800118B4(Actor *, AnimFrame *, Box *, s32);
 void func_80012FA4(Actor *, s32, s32);
+void func_80012FCC(Actor *, s32);
 s32 func_80012FD4(Actor *, s32, f32);    /* advance the animation */
 void func_80013044(Actor *, Node *);
 void func_800130D0(Actor *);
@@ -428,6 +431,7 @@ void func_8005E788(s32, u32);
 void func_8005E7DC(s32 *, s32 *);        /* screen width, height */
 void func_80071DB0(Node *, s32);         /* set the image */
 void func_80071584(Node *, s32);         /* show or hide */
+void func_800715E4(Node *, s32);         /* blinking or not */
 Node *func_80071748(Node *, u16);        /* child by number */
 void func_80073FC0(s32);                 /* load a sheet */
 void func_8007405C(s32);                 /* release a sheet */

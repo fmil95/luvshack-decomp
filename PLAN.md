@@ -154,7 +154,8 @@ To work on a function:
 
 1. If its binary is not in C yet, change `asm` to `c, NAME` in `config/splat/NAME.yaml`
    and run `configure.py NAME`. That creates `src/NAME/NAME.c` full of `INCLUDE_ASM`.
-2. Replace one `INCLUDE_ASM` line with C, then run `ninja`.
+2. Get a first draft with `tools/decompile.py src/NAME/NAME.c FUNC` (m2c). Replace the
+   `INCLUDE_ASM` line with cleaned-up C, then run `ninja`.
 3. If it does not match, run `tools/fdiff.py src/NAME/NAME.c FUNC`, which ignores shifts
    caused by other functions. asm-differ and `tools/permute.py` are the next steps.
 4. If it is still stuck, keep the attempt under `#ifdef NON_MATCHING` with the
@@ -177,7 +178,9 @@ Lessons so far:
 - Calls to `__addsf3`, `__mulsf3` and similar are GCC float helpers. Write ordinary
   float math instead.
 
-No CI: the build needs the original binaries, which must not be uploaded.
+GitHub never builds the game: that needs the original binaries, which must not be uploaded.
+Instead, `ninja` writes `config/progress.json` once every binary matches. Commit it, and
+`.github/workflows/progress.yml` publishes the progress page and README badges from it.
 
 ## Phase 4: Decompile (in progress)
 

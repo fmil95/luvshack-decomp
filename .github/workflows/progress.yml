@@ -1,0 +1,40 @@
+name: Publish Progress Report
+
+# Publishes the numbers in config/progress.json, which a matching local build writes.
+# Nothing is compiled here: that needs the game's own files, which are not in the repo.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: progress
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'fmil95/luvshack-decomp'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the chart is drawn from history
+      - name: Build page
+        run: |
+          python3 tools/progress_site.py site site --repo "$GITHUB_REPOSITORY"
+          python3 tools/progress_site.py summary >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

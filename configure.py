@@ -35,6 +35,9 @@ rule bin
 rule check
   command = python3 tools/check.py $in && touch $out
   description = CHECK $in
+rule progress
+  command = python3 tools/progress.py --write && touch $out
+  description = PROGRESS
 
 """
 
@@ -66,7 +69,7 @@ def main():
     if failed:
         sys.exit(1)
 
-    out = [RULES]
+    out, checks = [RULES], []
     for name in names:
         # Functions still in assembly are pulled in by INCLUDE_ASM, not built directly.
         every = sorted((ROOT / "asm" / name).rglob("*.s"))
@@ -88,6 +91,7 @@ def main():
             obj = f"build/{rel.with_suffix('.o')}"
             out.append(f"build {obj}: as {rel} | include/macro.inc\n")
             objs.append(obj)
+        checks.append(f"build/{name}.ok")
         image = f"build/{name}" if name == MAIN else f"build/{name}.ovl"
         mapfile = f"build/{name}.map"
         out.append(
@@ -99,6 +103,8 @@ def main():
             f"build {image}: bin build/{name}.elf\n"
             f"build build/{name}.ok: check {image} | config/checksums.sha1 tools/check.py\n"
         )
+    # Only runs once every binary matches, so the published numbers are verified.
+    out.append(f"build build/progress.ok: progress {' '.join(checks)} | tools/progress.py config/targets.json\n")
     (ROOT / "build.ninja").write_text("\n".join(out))
     print(f"Split {len(wanted)} target(s); now run ninja")
 

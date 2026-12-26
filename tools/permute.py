@@ -29,7 +29,7 @@ def main():
     work.mkdir(parents=True, exist_ok=True)
     base = work / "base.c"
     text = subprocess.run(
-        ["mipsel-linux-gnu-cpp", "-P", "-undef", "-DPERMUTER", "-I", str(ROOT / "include"), str(src)],
+        ["mipsel-linux-gnu-cpp", "-P", "-undef", "-DPERMUTER", "-I", str(ROOT / "include"), "-I", str(ROOT / "assets"), str(src)],
         check=True, capture_output=True, text=True).stdout
     base.write_text("\n".join(l for l in text.splitlines() if l.strip() != ";") + "\n")
     subprocess.run([sys.executable, str(PERMUTER / "strip_other_fns.py"), str(base), func], check=True)

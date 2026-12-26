@@ -25,7 +25,7 @@ options:
   ld_align_segment_vram_end: false
   o_as_suffix: true
   section_order: [".text", ".data", ".rodata", ".bss"]
-  ld_bss_is_noload: true
+  ld_bss_is_noload: false
 segments:
   - name: score
     type: code
@@ -34,7 +34,7 @@ segments:
     subsegments:
       - { start: 0x0, type: data, linker_section_order: .text }  # overlay ID
       - [0x4, c, score]
-      - [0x17B8, data]
-      - { start: 0x1968, type: .rodata, name: score, linker_section_order: .data }
-      - [0x19DC, data]  # zero-filled variables
+      - [0x17B8, .data, score]
+      - [0x1968, .rodata, score]
+      - [0x19DC, .bss, score]
   - [0x1A70]

@@ -51,6 +51,28 @@ def functions(obj, is_rodata):
     return funcs
 
 
+def resolve(line):
+    """Write D_800C1DD0+4 and D_800C1DD4 the same way."""
+    m = re.fullmatch(r"(.*,)(-?\w+)(\(\w+\))? \[D_(\w{8})\]", line)
+    if not m:
+        return line
+    if line.startswith("lui"):
+        return f"{m[1]}%hi"
+    return f"{m[1]}{m[3] or ''} [{int(m[4], 16) + int(m[2], 0):08X}]"
+
+
+def fill_symbols(orig, mine):
+    """splat leaves some %lo() as plain numbers; name them when they equal the symbol C uses there."""
+    if len(orig) != len(mine):
+        return
+    for i, (a, b) in enumerate(zip(orig, mine)):
+        m = re.fullmatch(r"(.*),0\((\w+)\) \[D_(\w{8})\]", b)
+        if m:
+            low = (int(m[3], 16) + 0x8000 & 0xFFFF) - 0x8000
+            if a == f"{m[1]},{low}({m[2]})":
+                orig[i] = b
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -68,6 +90,8 @@ def main():
     for f in wanted or a:
         if f not in b:
             continue
+        fill_symbols(a[f], b[f])
+        a[f], b[f] = [resolve(x) for x in a[f]], [resolve(x) for x in b[f]]
         same = a[f] == b[f]
         ops = [o for o in difflib.SequenceMatcher(None, a[f], b[f], False).get_opcodes() if o[0] != "equal"]
         print(f"{'OK  ' if same else 'DIFF'} {f}  original {len(a[f])}, mine {len(b[f])}, differing blocks {len(ops)}")

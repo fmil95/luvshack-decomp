@@ -27,7 +27,7 @@ def main():
 
     # PERMUTER makes INCLUDE_ASM expand to nothing, leaving plain C declarations.
     context = subprocess.run(
-        ["mipsel-linux-gnu-cpp", "-P", "-undef", "-DPERMUTER", "-I", str(ROOT / "include"), str(src)],
+        ["mipsel-linux-gnu-cpp", "-P", "-undef", "-DPERMUTER", "-I", str(ROOT / "include"), "-I", str(ROOT / "assets"), str(src)],
         check=True, capture_output=True, text=True).stdout
     data = sorted((ROOT / "asm" / rel.parts[0] / "data").glob("*.s"))
     with tempfile.TemporaryDirectory() as tmp:

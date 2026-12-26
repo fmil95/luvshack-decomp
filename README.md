@@ -67,7 +67,7 @@ Compare one function with the original:
 |---|---|
 | `config/` | Checksums, splat configs and symbols |
 | `src/`, `include/` | Decompiled C |
-| `orig/`, `asm/`, `build/` | Extracted or generated, never committed |
+| `orig/`, `asm/`, `assets/`, `build/` | Extracted or generated, never committed |
 | `tools/maspsx`, `tools/asm-differ`, `tools/decomp-permuter`, `tools/m2c` | Pinned submodules |
 | `tools/compilers/` | Candidate compilers, downloaded and hash-checked by setup |
 

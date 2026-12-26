@@ -7,6 +7,7 @@ config/checksums.sha1.
 """
 import os
 import shutil
+import struct
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -15,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 CONFIGS = ROOT / "config" / "splat"
 MAIN = "slus_009.97"
+OVERLAY_VRAM = 0x800C04B0
 CC_DEPS = "tools/cc.sh tools/aspsx_div.py include/include_asm.h include/labels.inc"
 
 RULES = """\
@@ -52,6 +54,22 @@ def split(name):
     return name, r.returncode, r.stdout + r.stderr
 
 
+def extract_shapes():
+    """Write movie shapes from the user's disc as C initializers. They stay out of Git."""
+    for line in (ROOT / "config/shapes.txt").read_text().splitlines():
+        if not line or line.startswith("#"):
+            continue
+        overlay, symbol, count = line.split()
+        data = (ROOT / f"orig/OVERLAY/{overlay.upper()}.OVL").read_bytes()
+        rows = struct.iter_unpack("<i8h", data[int(symbol[2:], 16) - OVERLAY_VRAM:][:int(count) * 20])
+        text = "".join(f"{{ {r[0]}, {{ {{ {r[1]}, {r[2]} }}, {{ {r[3]}, {r[4]} }}, {{ {r[5]}, {r[6]} }}, "
+                       f"{{ {r[7]}, {r[8]} }} }} }},\n" for r in rows)
+        out = ROOT / "assets" / overlay / f"{symbol}.inc"
+        if not out.exists() or out.read_text() != text:
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(text)
+
+
 def main():
     names = sorted(p.stem if p.suffix == ".yaml" else p.name for p in CONFIGS.glob("*.yaml"))
     wanted = sys.argv[1:] or names
@@ -59,6 +77,7 @@ def main():
     if unknown:
         sys.exit(f"Unknown target(s): {', '.join(sorted(unknown))}")
     (ROOT / "build").mkdir(exist_ok=True)
+    extract_shapes()
 
     failed = False
     with ThreadPoolExecutor(max(1, (os.cpu_count() or 2) // 2)) as pool:

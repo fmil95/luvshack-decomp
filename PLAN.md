@@ -184,17 +184,41 @@ Instead, `ninja` writes `config/progress.json` once every binary matches. Commit
 
 ## Phase 4: Decompile (in progress)
 
-**Done:** the code in `SCORE.OVL`, all 10 functions. Its data tables are still assembly.
+**Done, code and data:** `INTRO`, `THEEND`, `CREDITS`, `HOWTO` and `SCORE`.
+
+Overlays are done from smallest to biggest. An overlay is finished when its `.data`, `.rodata`
+and `.bss` are in C as well as its code.
+
+### Rules for matching C
+
+- Each C file has its own header, `include/OVERLAY/FILE.h`, with its structs, externs and
+  prototypes. What the executable shares with overlays goes in `include/engine.h`.
+- Allman braces.
+- Allowed tricks: `goto`, `static inline`, and `do { } while (0)` to change ordering.
+- No `register`, `volatile` or inline assembly, unless the original likely had it (CD-ROM code
+  for `volatile`; GTE macros and drawing primitives for assembly).
+- Include the PsyQ headers from a local SDK. Do not copy their contents, and do not commit them.
+
+### Where one file ends and the next begins
+
+- Overlays usually have two C files: event callbacks, and the screen itself.
+- `.bss` of each file starts on a multiple of 8. A gap before that is a file boundary.
+- Gaps between files can hold junk left by the original linker. Mark them `junk` in the splat
+  config (`tools/splat_ext/junk.py`), and the linker script restores them from the disc.
+- Uninitialized variables are laid out in the order they are first declared, headers included.
+
+Large movie shape tables listed in `config/shapes.txt` are extracted from the disc into
+`assets/`, and C files `#include` them.
 
 | Order | Target | Why |
 |---|---|---|
-| 1 | `SCORE` (6.8 KB), `HOWTO` (6.5 KB), `NUMPLAY` (7.3 KB) | Smallest overlays, about 10-20 returns each |
+| 1 | `NUMPLAY`, `MGOUT`, `LUVMETER`, `DOUBLE`, then by size | Smallest overlays left |
 | 2 | Overlay loader and file loading in the executable | Path strings make them easy to find |
 | 3 | Engine functions called by many overlays | Their types unlock all the game code |
 | 4 | `WHACK` (13.6 KB), then `RODEO` (17.6 KB) | First complete minigames; set the pattern |
 | 5 | Remaining minigames, one owner each | Independent, so easy to do in parallel |
 | 6 | Trivia, menus, sound, rest of the executable | Builds on the engine work |
-| 7 | `INTRO`, `CREDITS`, `SPANK`, `ROUNDUP` | Largest files; the first three are mostly data |
+| 7 | `SPANK`, `ROUNDUP` | Largest files; `SPANK` is mostly data |
 
 `ROUNDUP` has the most code of any overlay, at 139 returns.
 
@@ -223,5 +247,4 @@ Instead, `ninja` writes `config/progress.json` once every binary matches. Commit
 
 ## Next step
 
-`HOWTO.OVL`, then `NUMPLAY.OVL`. First move the shared types and function declarations
-from `src/score/score.c` into a header in `include/`.
+`NUMPLAY.OVL`, then `MGOUT.OVL`.

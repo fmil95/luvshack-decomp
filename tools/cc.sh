@@ -10,7 +10,7 @@ dep=${3:-}
 depflags=()
 [ -n "$dep" ] && depflags=(-MMD -MF "$dep" -MT "$out")
 
-mipsel-linux-gnu-cpp -P -undef -D__GNUC__=2 -Dmips -Dpsx -I "$root/include" ${depflags[@]+"${depflags[@]}"} "$in" \
+mipsel-linux-gnu-cpp -P -undef -D__GNUC__=2 -Dmips -Dpsx -I "$root/include" -I "$root/assets" ${depflags[@]+"${depflags[@]}"} "$in" \
   | "$root/tools/compilers/gcc-2.95.2-psx/cc1" -quiet -O2 -G0 -mips1 -mcpu=3000 -mgas -msoft-float -fstrict-aliasing -o - \
   | python3 "$root/tools/aspsx_div.py" \
   | python3 "$root/tools/maspsx/maspsx.py" --aspsx-version=2.77 --expand-div --run-assembler \

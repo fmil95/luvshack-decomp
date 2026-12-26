@@ -25,7 +25,7 @@ options:
   ld_align_segment_vram_end: false
   o_as_suffix: true
   section_order: [".text", ".data", ".rodata", ".bss"]
-  ld_bss_is_noload: true
+  ld_bss_is_noload: false
 segments:
   - name: anal
     type: code
@@ -33,12 +33,8 @@ segments:
     vram: 0x800C04B0
     subsegments:
       - { start: 0x0, type: data, linker_section_order: .text }  # overlay ID
-      - [0x4, asm]
-      - [0x5458, data]
-      - { start: 0x7238, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x724C, data]
-      - { start: 0x7250, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x7278, data]
-      - { start: 0x7300, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x7330, data]
+      - [0x4, c, anal]
+      - [0x5458, .data, anal]
+      - [0x7198, .rodata, anal]
+      - [0x7330, .bss, anal]
   - [0x7334]

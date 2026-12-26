@@ -380,6 +380,12 @@ void func_80043E68(void);
 s32 func_80043E90(s32);                  /* controller type */
 void func_80045A74(s32);
 u16 func_80045A80(void);                 /* difficulty, 1 to 3 */
+char *func_80045258(s16);                /* title of a topic */
+char *func_800453C4(s16);
+char *func_80045408(s16);                /* text of a question */
+char *func_80045474(s16, s16);           /* text of an answer */
+s32 func_800454C4(s16);                  /* right answer: 1 for left, 0 for right */
+s16 func_80045A9C(void);                 /* topic of the questions */
 void func_80045B8C(s32);
 s32 func_80045B98(void);        /* minigame */
 void func_80045BA8(u16);                 /* set the number of rounds */
@@ -424,6 +430,7 @@ char *func_8005B3E0(char *, char *);     /* strcpy */
 void *func_8005B860(void *, void *, s32); /* memmove */
 void *func_8005B888(void *, s32, s32);    /* memset */
 u32 func_8005B3C0(char *);               /* strlen */
+char *func_8005B400(char *, char *, s32); /* strncpy */
 s32 func_8005BD0C(char *, char *, ...);  /* sprintf */
 s32 func_8005CE28(char *, char *, void *); /* vsprintf */
 f64 func_8005E000(void);
@@ -432,6 +439,8 @@ void func_8005E7DC(s32 *, s32 *);        /* screen width, height */
 void func_80071DB0(Node *, s32);         /* set the image */
 void func_80071584(Node *, s32);         /* show or hide */
 void func_800715E4(Node *, s32);         /* blinking or not */
+s32 func_80071D40(s32, char *, s32); /* width of a text */
+void func_80071614(Node *, s32);         /* dark or not */
 Node *func_80071748(Node *, u16);        /* child by number */
 void func_80073FC0(s32);                 /* load a sheet */
 void func_8007405C(s32);                 /* release a sheet */

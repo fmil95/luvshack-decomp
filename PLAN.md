@@ -188,9 +188,15 @@ Instead, `ninja` writes `config/progress.json` once every binary matches. Commit
 `LUVMETER`, `DOUBLE`, `WHACK`, `CHARSEL`, `RODEO`, `SODA`, `ROY`, `PIZZA`,
 `BEEFCAKE`, `BALLDROP`, `EATTHIS` and `TUGOWAR`.
 
-**Done except for one function:** `CHICKLOV`. `func_800C1FBC` is still assembly, with a close C
+**Done except for one function each:**
+
+`CHICKLOV`. `func_800C1FBC` is still assembly, with a close C
 version next to it under `NON_MATCHING`. The C was checked against the assembly in a simulator:
 same calls, arguments and memory writes for every hit, character, line and player tried.
+
+`ANAL`, code and data, except for `func_800C3BAC`, which splits a text into lines. Its C is under
+`NON_MATCHING` too: only the registers of `start` and `space` are swapped. Adding `space++; space--;`
+after the last `else if` matches, so the original used `space` once more somewhere in the loop.
 
 Overlays are done from smallest to biggest. An overlay is finished when its `.data`, `.rodata`
 and `.bss` are in C as well as its code.
@@ -263,15 +269,20 @@ and `.bss` are in C as well as its code.
 - An empty function with a 16-byte frame has an unused local array.
 - Stores of constants are reordered by the compiler in groups of about 32. When a long list of them
   does not match, compare with the scheduler dump (`cc1 -da`) and move whole groups.
-- `tools/permute.py` drops the bodies of `inline` functions. If the function being matched uses one,
-  put it back in `base.c` as `static inline`, or the starting score means nothing.
+- `x = D->field = value;` and `D->field = value; x = D->field;` give other registers than
+  `D->field = x`. `func_800C35F4` in `ANAL` needed the second form.
+- `a += -b` becomes a subtraction. A call to `__negsf2` means that `-b` went through a variable.
+- `i = 0;` before or inside an `if` can matter only in some of the places where the function is
+  inlined, so check all of them.
+- `tools/permute.py` keeps the `inline` functions defined above the one being matched. A starting
+  score in the thousands for a register swap means that something is missing from `base.c`.
 
 Large movie shape tables listed in `config/shapes.txt` are extracted from the disc into
 `assets/`, and C files `#include` them.
 
 | Order | Target | Why |
 |---|---|---|
-| 1 | `ANAL`, `SCUZZLE`, `STAMPEDE`, then by size | Smallest overlays left |
+| 1 | `SCUZZLE`, `STAMPEDE`, `CARTKONG`, then by size | Smallest overlays left |
 | 2 | Overlay loader and file loading in the executable | Path strings make them easy to find |
 | 3 | Engine functions called by many overlays | Their types unlock all the game code |
 | 4 | Remaining minigames, one owner each | Independent, so easy to do in parallel |
@@ -305,4 +316,5 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 ## Next step
 
-`ANAL.OVL`, then `SCUZZLE.OVL` and `STAMPEDE.OVL`. `func_800C1FBC` in `CHICKLOV` is also open.
+`SCUZZLE.OVL`, then `STAMPEDE.OVL` and `CARTKONG.OVL`. Also open: `func_800C3BAC` in `ANAL` and
+`func_800C1FBC` in `CHICKLOV`.

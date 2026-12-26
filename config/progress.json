@@ -6,7 +6,7 @@
   "howto": {"matched_functions": 9, "total_functions": 9, "matched_code": 5340, "total_code": 5340},
   "wheel": {"matched_functions": 0, "total_functions": 34, "matched_code": 0, "total_code": 23780},
   "double": {"matched_functions": 19, "total_functions": 19, "matched_code": 9732, "total_code": 9732},
-  "anal": {"matched_functions": 0, "total_functions": 36, "matched_code": 0, "total_code": 21588},
+  "anal": {"matched_functions": 35, "total_functions": 36, "matched_code": 21048, "total_code": 21588},
   "mgout": {"matched_functions": 29, "total_functions": 29, "matched_code": 8884, "total_code": 8884},
   "luvmeter": {"matched_functions": 14, "total_functions": 14, "matched_code": 9576, "total_code": 9576},
   "score": {"matched_functions": 10, "total_functions": 10, "matched_code": 6068, "total_code": 6068},

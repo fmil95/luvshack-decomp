@@ -185,7 +185,10 @@ Instead, `ninja` writes `config/progress.json` once every binary matches. Commit
 ## Phase 4: Decompile (in progress)
 
 **Done, code and data:** `INTRO`, `NUMPLAY`, `HOWTO`, `SCORE`, `THEEND`, `CREDITS`, `MGOUT`,
-`LUVMETER`, `DOUBLE`, `WHACK`, `CHARSEL` and `RODEO`.
+`LUVMETER`, `DOUBLE`, `WHACK`, `CHARSEL`, `RODEO`, `SODA` and `ROY`.
+
+**Done except for one function:** `CHICKLOV`. `func_800C1FBC` is still assembly, with a close C
+version next to it under `NON_MATCHING`.
 
 Overlays are done from smallest to biggest. An overlay is finished when its `.data`, `.rodata`
 and `.bss` are in C as well as its code.
@@ -223,6 +226,17 @@ and `.bss` are in C as well as its code.
   above that function.
 - A compiler-made copy of a local array takes a 64-byte slot too. `func_800C1D3C` in `CHARSEL`
   pads one.
+- Sound ids and player numbers are `s16` parameters. A wrong prototype shows up as `lw` against
+  `lh`, or as a different register.
+- A jump table entry for every state, all going to one place, means the cases were listed; there
+  may be no `default` at all.
+- Values that the original computes and never uses can still leave a `lui` behind.
+- `fdiff.py` ignores the order of strings and tables. A `static inline` emits its strings where it
+  is defined, so its place in the file matters.
+- After `INCLUDE_ASM`, the compiler does not know the section has changed. Define the strings of
+  that function after the macro, not before.
+- The original assembler puts a `nop` between a load and a division that uses the loaded value.
+  `tools/aspsx_fixes.py` does it.
 - A loop that seems empty may store the same value on every pass; GCC moves the store out.
 
 Large movie shape tables listed in `config/shapes.txt` are extracted from the disc into
@@ -230,7 +244,7 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 | Order | Target | Why |
 |---|---|---|
-| 1 | `CHICKLOV`, `SODA`, `ROY`, `PIZZA`, `BEEFCAKE`, then by size | Smallest overlays left |
+| 1 | `PIZZA`, `BEEFCAKE`, then by size | Smallest overlays left |
 | 2 | Overlay loader and file loading in the executable | Path strings make them easy to find |
 | 3 | Engine functions called by many overlays | Their types unlock all the game code |
 | 4 | Remaining minigames, one owner each | Independent, so easy to do in parallel |
@@ -264,4 +278,4 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 ## Next step
 
-`CHICKLOV.OVL`, then `SODA.OVL`.
+`PIZZA.OVL`, then `BEEFCAKE.OVL`. `func_800C1FBC` in `CHICKLOV` is also open.

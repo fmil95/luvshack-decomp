@@ -8,6 +8,7 @@ options:
   compiler: GCC
   asm_path: asm/soda
   asset_path: assets/soda
+  extensions_path: tools/splat_ext
   src_path: src/soda
   build_path: build
   ld_script_path: build/soda.ld
@@ -25,7 +26,7 @@ options:
   ld_align_segment_vram_end: false
   o_as_suffix: true
   section_order: [".text", ".data", ".rodata", ".bss"]
-  ld_bss_is_noload: true
+  ld_bss_is_noload: false
 segments:
   - name: soda
     type: code
@@ -33,9 +34,11 @@ segments:
     vram: 0x800C04B0
     subsegments:
       - { start: 0x0, type: data, linker_section_order: .text }  # overlay ID
-      - [0x4, asm]
-      - [0x45E8, data]
-      - { start: 0x4AE4, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x4B74, data]
-      - [0x4B7C, databin]  # odd halfword at end of file
+      - [0x4, c, screen]
+      - [0x431C, c, soda]
+      - [0x45E8, .data, screen]
+      - [0x4A0C, .data, soda]
+      - [0x4A9C, .rodata, screen]
+      - [0x4B74, .rodata, soda]
+      - [0x4B78, .bss, soda]
   - [0x4B7E]

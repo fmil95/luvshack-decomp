@@ -25,7 +25,9 @@ typedef struct
 typedef struct Node
 {
     /* 0x00 */ struct Node *parent;
-    /* 0x04 */ char pad4[0xE];
+    /* 0x04 */ char pad4[0xA];
+    /* 0x0E */ s16 layer;
+    /* 0x10 */ char pad10[2];
     /* 0x12 */ u16 flags;
     /* 0x14 */ s16 x;
     /* 0x16 */ s16 y;
@@ -82,14 +84,45 @@ typedef struct Anim
 
 typedef struct
 {
-    /* 0x00 */ char pad0[0x14];
+    /* 0x00 */ char pad0[0xC];
+    /* 0x0C */ Anim *anim;
+    /* 0x10 */ char pad10[4];
     /* 0x14 */ s16 frame;
-    /* 0x16 */ char pad16[0x12];
+    /* 0x16 */ char pad16[6];
+    /* 0x1C */ s16 layer;
+    /* 0x1E */ char pad1E[0xA];
     /* 0x28 */ Node *node;
     /* 0x2C */ char pad2C[0xC];
     /* 0x38 */ Point position;
-    /* 0x40 */ char pad40[0x84];
+    /* 0x40 */ char pad40[8];
+    /* 0x48 */ f32 speedLeft;
+    /* 0x4C */ f32 speedRight;
+    /* 0x50 */ f32 speedUp;
+    /* 0x54 */ f32 speedDown;
+    /* 0x58 */ char pad58[0x5C];
+    /* 0xB4 */ s32 visible;
+    /* 0xB8 */ char padB8[0xC];
 } Actor; /* size 0xC4 */
+
+/* Solid object of the engine that goes with an actor */
+typedef struct
+{
+    /* 0x00 */ char pad0[4];
+    /* 0x04 */ Actor *actor;
+    /* 0x08 */ char pad8[4];
+    /* 0x0C */ Point position;
+    /* 0x14 */ char pad14[0x58];
+    /* 0x6C */ s32 unk6C;
+    /* 0x70 */ s32 unk70;
+} Body;
+
+/* All the bodies */
+typedef struct
+{
+    /* 0x0000 */ char pad0[0x3394];
+    /* 0x3394 */ Body *spare;
+    /* 0x3398 */ Body *used;
+} World;
 
 typedef struct
 {
@@ -105,7 +138,12 @@ typedef struct
 /* Plays a list of flat shapes, frame by frame. */
 typedef struct
 {
-    /* 0x00 */ char pad0[0x28];
+    /* 0x00 */ char pad0[0x14];
+    /* 0x14 */ s16 x;
+    /* 0x16 */ s16 y;
+    /* 0x18 */ s16 width;
+    /* 0x1A */ s16 height;
+    /* 0x1C */ char pad1C[0xC];
     /* 0x28 */ MovieState *state;
 } Movie;
 
@@ -116,6 +154,13 @@ typedef struct
     /* 0x04 */ s16 points[4][2];
 } Shape; /* size 0x14 */
 
+/* Image of a mouth and how long to show it; 0 at the end of a list */
+typedef struct
+{
+    /* 0x0 */ s32 image;
+    /* 0x4 */ s32 time;
+} Mouth; /* size 0x8 */
+
 /* Straight path, travelled as time goes from 0 to 1 */
 typedef struct
 {
@@ -123,6 +168,16 @@ typedef struct
     /* 0x04 */ Point from;
     /* 0x0C */ Point to;
 } Path; /* size 0x14 */
+
+/* Curved path, travelled as time goes from 0 to 1 */
+typedef struct
+{
+    /* 0x00 */ Point from;
+    /* 0x08 */ Point to;
+    /* 0x10 */ char pad10[8];
+    /* 0x18 */ f32 time;
+    /* 0x1C */ char pad1C[8];
+} Curve; /* size 0x24 */
 
 /* Value that goes from one number to another as time goes from 0 to 1 */
 typedef struct
@@ -162,6 +217,7 @@ typedef struct
 extern View D_800E08B0;
 extern u16 D_80105188;
 extern s32 D_80105228[4];
+extern s16 D_80106FC0[]; /* sine: 4096 steps, 32000 for 1.0 */
 
 void func_80010000(AnimFrame *, s32);
 void func_80010098(AnimFrame *, s32, s32, s32);
@@ -170,13 +226,20 @@ void func_8001019C(AnimFrame *, s32);
 void func_80010214(Ramp *, f32, f32);     /* set the ends */
 s32 func_80010250(Ramp *, f32);          /* advance; 1 at either end */
 f32 func_800102BC(Ramp *);               /* current value */
+f32 func_8001030C(Ramp *);               /* current value, slower at the ends */
+f32 func_800103C0(Ramp *);               /* current value, there and back */
+f32 func_80010474(Ramp *);               /* current value, slower at the ends */
 void func_80010710(Path *, Point, Point); /* set the ends */
 s32 func_80010764(Path *, f32);          /* advance; 1 at either end */
 void func_800107D0(Point *, Path *);     /* current position */
+void func_800108CC(Point *, Path *);     /* current position, slower at the ends */
+void func_80010E88(Curve *, Point, Point, f32);
+void func_80010FF4(Point *, Curve *);    /* current position */
+s32 func_80011478(Curve *, f32);         /* advance; 1 at either end */
 void func_800114F0(Vector *, Node *, Node *); /* way from one node to another; y is 0 */
 void func_80011848(Timer *, f32);        /* set the period */
 s32 func_80011858(Timer *, f32);         /* advance; 1 when the period ends */
-void func_800118B4(Actor *, AnimFrame *, s32, s32);
+void func_800118B4(Actor *, AnimFrame *, Vector *, s32);
 void func_80012FA4(Actor *, s32, s32);
 s32 func_80012FD4(Actor *, s32, f32);    /* advance the animation */
 void func_80013044(Actor *, Node *);
@@ -185,9 +248,11 @@ void func_8001317C(Actor *);
 void func_80013220(Actor *, Anim *, s32);
 void func_8001326C(Actor *, Anim *);     /* animation to play next */
 Anim *func_80013288(Actor *);            /* current animation */
+void func_80013350(Actor *, s16);        /* layer */
 void func_80013364(Actor *, f32, f32);   /* move */
 void func_80013370(Actor *, Point);      /* move */
-void func_80013394(Actor *, f32);
+void func_8001338C(Actor *, f32);        /* move to x */
+void func_80013394(Actor *, f32);        /* move to y */
 f32 func_8001339C(Actor *);              /* x */
 f32 func_800133A8(Actor *);              /* y */
 void func_800133B4(Actor *, Point *);    /* position */
@@ -202,6 +267,27 @@ void func_80013528(Actor *, s32, s32);
 s16 func_80013894(Actor *);              /* current frame */
 void func_80013924(Actor *, s32);
 void func_80013950(Actor *, f32);        /* angle */
+Actor *func_80013BB0(Actor *, Actor *, s16); /* first of some actors that touches another */
+void func_80014818(Body *, f32, f32);    /* move, with its actor */
+void func_80014850(Body *, f32, f32);    /* move, with its actor */
+void func_80014998(Body *, f32);
+void func_800149AC(Body *, f32);
+void func_800149C0(Body *, f32);
+void func_800149D4(Body *, f32);
+void func_800149E8(Body *, f32);
+void func_800149FC(Body *, f32);
+void func_80014A24(Body *, s32);
+void func_80014B20(Body *, f32);         /* horizontal scale of its actor */
+void func_80014B50(Body *, f32);         /* vertical scale of its actor */
+f32 func_80014B80(Body *);               /* horizontal scale */
+f32 func_80014BBC(Body *);               /* vertical scale */
+void func_80014C20(Body *, s32);
+s32 func_80014C28(Body *);
+void func_80014C80(Body *, f32, f32);
+void func_80015404(World *, s32);
+Body *func_80015554(World *, Actor *);   /* new body for an actor */
+Body *func_800156EC(World *, Actor *);   /* body of an actor */
+void func_8001572C(World *);             /* release the bodies */
 void func_80015B2C(View *, f32, f32);
 void func_80016EC4(Point *, f32, f32);   /* set */
 void func_80016ED0(Point *, Point *);    /* add */
@@ -211,16 +297,19 @@ void func_800185A8(ShapeSet *);
 void func_800185EC(ShapeSet *, s32, s32 *); /* add images */
 Movie *func_800186D0(Node *, s32, ShapeSet *);
 void func_80018778(Movie *, Shape *, f32, s16 *, s32, s32, s32); /* play */
+s32 func_80018754(Movie *);              /* 1 if it has ended since the last call */
+void func_80018954(Movie *, Mouth *, s32, s32, s32); /* move the mouth */
+void func_80018A80(ShapeSet *, Mouth *); /* add images */
 s32 func_8001B7D4(s32);
 void func_8001B814(void);
-s32 func_8001B838(s32, s32);
+s32 func_8001B838(s16, s32);
 void func_8001B8C0(s32, f32);
 void func_8001B8FC(s32);
-s32 func_8001B970(s32);
+s32 func_8001B970(s16);
 void func_8001B9B4(void);
-s32 func_8001BA20(s32);
+s32 func_8001BA20(s16);
 void func_8001BA64(s32);                 /* stop a sound */
-s32 func_8001BAB4(s32);
+s32 func_8001BAB4(s16);
 s32 func_8001BAF4(s32);
 void func_8001BB20(void);
 void func_8003E9B4(Node *);
@@ -233,6 +322,7 @@ void func_8004201C(s32);
 void func_80042044(void);
 void func_800420BC(void);
 void func_800420E4(s32);
+World *func_800421C0(void);
 s32 func_80042A30(Event *, s32, s32, s32, s32);
 s32 func_80042CD8(Event *, s32, s32, s32, s32);
 s32 func_80042F60(Event *, s32, s32, s32, s32);
@@ -257,7 +347,7 @@ void func_80045CE8(s16, s32);            /* set the score */
 s32 func_80045D04(s32); /* player's score */
 void func_80045D4C(s16, s32);
 void func_80045DEC(s32, s32);            /* set the player's character */
-s32 func_80045E08(s32); /* player's character, 1 to 4 */
+u16 func_80045E08(s16); /* player's character, 1 to 4 */
 void func_80045E28(u16); /* players who are ready, one bit each */
 u16 func_80045E34(void);
 u16 func_80045E4C(void); /* number of players */
@@ -272,18 +362,27 @@ void func_800460D4(s32);                 /* set the bet */
 void func_800460F0(s32);
 s32 func_800460FC(void);
 s32 func_80046188(void);                 /* player whose turn it is */
+s32 func_800462F0(void);                 /* 1 when paused? */
 void func_80046338(s32);                 /* set the leader */
+f32 func_80056458(f32);                  /* square */
+f32 func_80056478(f32);                  /* square root */
+s32 func_800568F0(s32);                  /* absolute value */
+f32 func_800569F4(f32);                  /* cosine */
 void func_80059B40(void *);
 void *func_80059CE0(s32, char *, s32);
 s32 func_8005B230(void);                 /* rand */
+s32 func_8005B27C(s32, s32);             /* random number in a range */
 f32 func_8005B310(f32, f32);             /* random number in a range */
-void func_8005B888(void *, s32, s32);    /* memset */
+char *func_8005B3E0(char *, char *);     /* strcpy */
+void *func_8005B860(void *, void *, s32); /* memmove */
+void *func_8005B888(void *, s32, s32);    /* memset */
 u32 func_8005B3C0(char *);               /* strlen */
 s32 func_8005BD0C(char *, char *, ...);  /* sprintf */
 s32 func_8005CE28(char *, char *, void *); /* vsprintf */
 f64 func_8005E000(void);
 void func_8005E788(s32, u32);
 void func_8005E7DC(s32 *, s32 *);        /* screen width, height */
+void func_80071DB0(Node *, s32);         /* set the image */
 void func_80071584(Node *, s32);         /* show or hide */
 Node *func_80071748(Node *, u16);        /* child by number */
 void func_80073FC0(s32);                 /* load a sheet */

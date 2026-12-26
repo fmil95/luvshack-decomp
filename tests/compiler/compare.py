@@ -17,7 +17,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from aspsx_div import expand  # noqa: E402
+from aspsx_fixes import expand  # noqa: E402
 
 TARGETS = {  # function: binary
     "func_800C3724": "RODEO", "func_800C524C": "BEEFCAKE", "func_80018570": None,

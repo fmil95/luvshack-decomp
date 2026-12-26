@@ -1,7 +1,7 @@
 {
   "slus_009.97": {"matched_functions": 0, "total_functions": 1275, "matched_code": 0, "total_code": 359696},
   "intro": {"matched_functions": 12, "total_functions": 12, "matched_code": 1600, "total_code": 1600},
-  "charsel": {"matched_functions": 0, "total_functions": 31, "matched_code": 0, "total_code": 15416},
+  "charsel": {"matched_functions": 31, "total_functions": 31, "matched_code": 15416, "total_code": 15416},
   "numplay": {"matched_functions": 15, "total_functions": 15, "matched_code": 6648, "total_code": 6648},
   "howto": {"matched_functions": 9, "total_functions": 9, "matched_code": 5340, "total_code": 5340},
   "wheel": {"matched_functions": 0, "total_functions": 34, "matched_code": 0, "total_code": 23780},
@@ -25,7 +25,7 @@
   "gokarts": {"matched_functions": 0, "total_functions": 58, "matched_code": 0, "total_code": 38700},
   "parachut": {"matched_functions": 0, "total_functions": 32, "matched_code": 0, "total_code": 35904},
   "pizza": {"matched_functions": 0, "total_functions": 28, "matched_code": 0, "total_code": 21516},
-  "rodeo": {"matched_functions": 0, "total_functions": 70, "matched_code": 0, "total_code": 15904},
+  "rodeo": {"matched_functions": 70, "total_functions": 70, "matched_code": 15904, "total_code": 15904},
   "roundup": {"matched_functions": 0, "total_functions": 127, "matched_code": 0, "total_code": 75864},
   "scuzzle": {"matched_functions": 0, "total_functions": 50, "matched_code": 0, "total_code": 28268},
   "snowfort": {"matched_functions": 0, "total_functions": 48, "matched_code": 0, "total_code": 33956},
@@ -33,5 +33,5 @@
   "spank": {"matched_functions": 0, "total_functions": 35, "matched_code": 0, "total_code": 41356},
   "stampede": {"matched_functions": 0, "total_functions": 65, "matched_code": 0, "total_code": 30388},
   "tugowar": {"matched_functions": 0, "total_functions": 36, "matched_code": 0, "total_code": 24576},
-  "whack": {"matched_functions": 0, "total_functions": 25, "matched_code": 0, "total_code": 12208}
+  "whack": {"matched_functions": 25, "total_functions": 25, "matched_code": 12208, "total_code": 12208}
 }

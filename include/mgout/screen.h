@@ -32,7 +32,7 @@ typedef struct
     /* 0x0014 */ char pad14[4];
     /* 0x0018 */ f32 time;
     /* 0x001C */ f32 elapsed;
-    /* 0x0020 */ s32 unk20;
+    /* 0x0020 */ f32 unk20;
     /* 0x0024 */ char pad24[4];
     /* 0x0028 */ Timer wait;
     /* 0x0030 */ s32 waiting;

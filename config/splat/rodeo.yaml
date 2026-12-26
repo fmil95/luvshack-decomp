@@ -8,6 +8,7 @@ options:
   compiler: GCC
   asm_path: asm/rodeo
   asset_path: assets/rodeo
+  extensions_path: tools/splat_ext
   src_path: src/rodeo
   build_path: build
   ld_script_path: build/rodeo.ld
@@ -25,7 +26,7 @@ options:
   ld_align_segment_vram_end: false
   o_as_suffix: true
   section_order: [".text", ".data", ".rodata", ".bss"]
-  ld_bss_is_noload: true
+  ld_bss_is_noload: false
 segments:
   - name: rodeo
     type: code
@@ -33,13 +34,12 @@ segments:
     vram: 0x800C04B0
     subsegments:
       - { start: 0x0, type: data, linker_section_order: .text }  # overlay ID
-      - [0x4, asm]
-      - [0x3E24, data]
-      - { start: 0x4288, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x4304, data]
-      - { start: 0x4310, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x4370, data]
-      - { start: 0x4378, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x43A8, data]
-      - [0x44D0, databin]  # odd halfword at end of file
+      - [0x4, c, screen]
+      - [0x3A48, c, rodeo]
+      - [0x3E24, .data, screen]
+      - [0x419C, .data, rodeo]
+      - [0x4250, .rodata, screen]
+      - [0x4370, .rodata, rodeo]
+      - [0x43A8, .bss, screen]
+      - [0x44D0, .bss, rodeo]
   - [0x44D2]

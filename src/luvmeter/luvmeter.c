@@ -54,7 +54,8 @@ s32 func_800C04B4(Node *root, s32 arg1, s32 ticks)
     {
         screen->codeTime = 0.0f;
         screen->codeIndex = 0;
-    } else
+    }
+    else
     {
         s32 right = screen->pressed[3];
         s32 left = screen->pressed[2];
@@ -69,7 +70,8 @@ s32 func_800C04B4(Node *root, s32 arg1, s32 ticks)
             if (D_800C2E78[screen->codeIndex] == 3)
             {
                 correct = 1;
-            } else
+            }
+            else
             {
                 screen->codeIndex = 0;
             }
@@ -79,7 +81,8 @@ s32 func_800C04B4(Node *root, s32 arg1, s32 ticks)
             if (D_800C2E78[screen->codeIndex] == 2)
             {
                 correct = 1;
-            } else
+            }
+            else
             {
                 screen->codeIndex = 0;
             }
@@ -89,7 +92,8 @@ s32 func_800C04B4(Node *root, s32 arg1, s32 ticks)
             if (D_800C2E78[screen->codeIndex] == 0)
             {
                 correct = 1;
-            } else
+            }
+            else
             {
                 screen->codeIndex = 0;
             }
@@ -99,7 +103,8 @@ s32 func_800C04B4(Node *root, s32 arg1, s32 ticks)
             if (D_800C2E78[screen->codeIndex] == 1)
             {
                 correct = 1;
-            } else
+            }
+            else
             {
                 screen->codeIndex = 0;
             }
@@ -137,7 +142,8 @@ s32 func_800C04B4(Node *root, s32 arg1, s32 ticks)
         if (func_800460FC() != 0)
         {
             func_80046080(12);
-        } else
+        }
+        else
         {
             func_80046080(20);
         }

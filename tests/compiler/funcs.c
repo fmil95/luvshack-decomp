@@ -6,16 +6,13 @@ typedef short s16;
 
 typedef struct { char data[0x1C]; } Sprite;
 
-/* rodeo: empty loop, 16-bit counter. Known miss: GCC reverses this loop into a
- * countdown, the original counts up. */
+/* rodeo: sets the same field on every pass; GCC moves the store out of the loop */
 typedef struct { char pad[0x1AC]; int value; } Unk1;
 void func_800C3724(Unk1 *p, int value) {
     s16 i;
-    p->value = value;
-    i = 0;
-    do {
-        i++;
-    } while (i < 10);
+    for (i = 0; i < 10; i++) {
+        p->value = value;
+    }
 }
 
 /* beefcake: count entries of a zero-terminated table */

@@ -206,7 +206,8 @@ void func_800C1454(NumPlayScreen *screen)
                 ready = 1;
                 break;
             }
-        } else if (screen->held[i] != 0 && quarter != 0 && screen->ready[i] != 0)
+        }
+        else if (screen->held[i] != 0 && quarter != 0 && screen->ready[i] != 0)
         {
             ready = 1;
             break;
@@ -229,7 +230,8 @@ void func_800C1454(NumPlayScreen *screen)
             if (screen->pressed9[i] == 1 && screen->pressed11[i] == 0 && func_800C1E0C(screen, i) == 0)
             {
                 func_800C1A98(screen, i);
-            } else if (screen->pressed11[i] == 1 && screen->pressed9[i] == 0 && func_800C1E0C(screen, i) == 1)
+            }
+            else if (screen->pressed11[i] == 1 && screen->pressed9[i] == 0 && func_800C1E0C(screen, i) == 1)
             {
                 func_800C1BEC(screen, i);
             }
@@ -238,7 +240,8 @@ void func_800C1454(NumPlayScreen *screen)
         {
             screen->countdown = 10;
             func_80071584((Node *)screen->countdownText, 0);
-        } else if (second == 1 || ready == 1)
+        }
+        else if (second == 1 || ready == 1)
         {
             if (screen->countdown >= 0)
             {
@@ -286,10 +289,12 @@ void func_800C1454(NumPlayScreen *screen)
         if (func_8005B230() % 300 == 0)
         {
             func_80013220(&screen->heads[i], &D_800C2004, 0);
-        } else if (func_80045EBC(i) != 0)
+        }
+        else if (func_80045EBC(i) != 0)
         {
             func_8001326C(&screen->heads[i], &D_800C1FF4);
-        } else if (func_80045EBC(i) == 0)
+        }
+        else if (func_80045EBC(i) == 0)
         {
             func_8001326C(&screen->heads[i], &D_800C1FE4);
         }

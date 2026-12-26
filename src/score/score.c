@@ -44,6 +44,7 @@ Node *D_800C1E8C[4]; /* placing images */
 Node *D_800C1E9C[4]; /* column under each placing */
 Actor *D_800C1EAC[4];
 ScoreScreen *D_800C1EBC;
+s32 D_800C1EC4[2]; /* unused; the layout leaves room for it */
 char D_800C1ECC[12]; /* score text for each character */
 char D_800C1EDC[12];
 char D_800C1EEC[12];

@@ -125,7 +125,7 @@ All 35 binaries rebuild from assembly and match their SHA-1.
 
 ## Phase 2: Identify the compiler (done: GO)
 
-**GCC 2.95.x, `-O2 -G0 -fstrict-aliasing`, soft float.** The `gcc-2.95.2-psx` build matches 13 of 14
+**GCC 2.95.x, `-O2 -G0 -fstrict-aliasing`, soft float.** The `gcc-2.95.2-psx` build matches all 14
 test functions exactly: loops, a jump-table switch, soft float, signed modulo,
 8/16-bit counters, globals and calls. The best score for any older compiler is well
 below that. `tools/cc.sh` holds the full command.
@@ -133,10 +133,10 @@ below that. `tools/cc.sh` holds the full command.
 - Telltale signs: 16-bit counters stepped by `0x10000`, and two zero checks around
   each division.
 - **Division:** the original assembler expanded `div $0,a,b`, which maspsx leaves
-  alone. `tools/aspsx_div.py` does it before maspsx runs.
-- **One miss:** `func_800C3724` in `RODEO`, an empty loop that GCC turns into a
-  countdown. The original source probably had something in the loop that was
-  optimized away.
+  alone. `tools/aspsx_fixes.py` does it before maspsx runs.
+- **Uninitialised variables:** the original aligned them to 8 bytes at most, maspsx to 16.
+  `tools/aspsx_fixes.py` lays them out instead. `CHARSEL` needs this. With it, `SCORE` needs
+  an unused 8-byte variable that nothing else confirms.
 - **Release:** probably 2.95.0 or 2.95.1. `SCORE.OVL` only matches with strict
   aliasing, which 2.95.2 turned off by default. The 2.95.2 build with
   `-fstrict-aliasing` has matched everything so far.
@@ -185,7 +185,7 @@ Instead, `ninja` writes `config/progress.json` once every binary matches. Commit
 ## Phase 4: Decompile (in progress)
 
 **Done, code and data:** `INTRO`, `NUMPLAY`, `HOWTO`, `SCORE`, `THEEND`, `CREDITS`, `MGOUT`,
-`LUVMETER` and `DOUBLE`.
+`LUVMETER`, `DOUBLE`, `WHACK`, `CHARSEL` and `RODEO`.
 
 Overlays are done from smallest to biggest. An overlay is finished when its `.data`, `.rodata`
 and `.bss` are in C as well as its code.
@@ -217,14 +217,20 @@ and `.bss` are in C as well as its code.
 - The empty string before the first jump table of the event files comes from a small
   `static inline` allocation helper (`Alloc`): inline functions emit their strings first.
 - When only registers differ, check first for a missing return type in a prototype, `s16` against
-  `u16` parameters, and loops that share a counter or have one each.
+  `u16` parameters, and loops that share a counter or have one each. `void` where the original
+  had a return value is enough to change a register, even when nothing uses the value.
+- Strings that come before the jump table of an earlier function belong to an inline defined
+  above that function.
+- A compiler-made copy of a local array takes a 64-byte slot too. `func_800C1D3C` in `CHARSEL`
+  pads one.
+- A loop that seems empty may store the same value on every pass; GCC moves the store out.
 
 Large movie shape tables listed in `config/shapes.txt` are extracted from the disc into
 `assets/`, and C files `#include` them.
 
 | Order | Target | Why |
 |---|---|---|
-| 1 | `WHACK`, `CHARSEL`, `RODEO`, `CHICKLOV`, `SODA`, then by size | Smallest overlays left |
+| 1 | `CHICKLOV`, `SODA`, `ROY`, `PIZZA`, `BEEFCAKE`, then by size | Smallest overlays left |
 | 2 | Overlay loader and file loading in the executable | Path strings make them easy to find |
 | 3 | Engine functions called by many overlays | Their types unlock all the game code |
 | 4 | Remaining minigames, one owner each | Independent, so easy to do in parallel |
@@ -258,4 +264,4 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 ## Next step
 
-`WHACK.OVL`, the first minigame, then `CHARSEL.OVL`.
+`CHICKLOV.OVL`, then `SODA.OVL`.

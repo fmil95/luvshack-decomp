@@ -102,7 +102,8 @@ inline void func_800C2898(Player *who, s32 visible)
     if (who->character == 4)
     {
         func_800134BC(&who->body, 0);
-    } else
+    }
+    else
     {
         func_800134BC(&who->body, visible);
     }
@@ -117,7 +118,8 @@ inline void func_800C2948(Player *who)
         {
             func_800134BC(&who->eyes, 0);
             who->blinkTime = func_8005B310(2000.0f, 5000.0f);
-        } else
+        }
+        else
         {
             if (who->character == 1)
             {
@@ -180,7 +182,8 @@ void func_800C076C(DoubleScreen *screen, Node *root)
         {
             screen->bets[i]->brightness = 0x80;
             screen->allowed[i] = 0;
-        } else
+        }
+        else
         {
             screen->allowed[i] = 1;
             screen->last++;
@@ -400,7 +403,8 @@ void func_800C2118(DoubleScreen *screen)
             {
                 func_8001B838(screen->largeSound, 0);
             }
-        } else
+        }
+        else
         {
             if (func_8001BA20(screen->smallSound) == 0)
             {
@@ -412,7 +416,8 @@ void func_800C2118(DoubleScreen *screen)
     if (screen->large != 0)
     {
         func_800133E4(&screen->cursor, 0.85f, 0.85f);
-    } else
+    }
+    else
     {
         func_800133E4(&screen->cursor, 1.0f, 1.0f);
     }
@@ -427,7 +432,8 @@ void func_800C2118(DoubleScreen *screen)
         if (screen->delay > 0)
         {
             screen->delay--;
-        } else
+        }
+        else
         {
             func_800C2A9C(screen);
             func_8001B838(screen->startSound, 0);
@@ -446,7 +452,8 @@ void func_800C2118(DoubleScreen *screen)
                 func_80016EC4(&from, screen->who.hands[1].position.x, screen->who.hands[1].position.y);
                 func_80010710(&screen->who.paths[1], from, screen->who.rightHand[screen->choice / 2]);
                 func_8001B838(screen->moveSound, 0);
-            } else if (screen->down != 0 && screen->choice > 0)
+            }
+            else if (screen->down != 0 && screen->choice > 0)
             {
                 screen->previous = screen->choice;
                 screen->choice--;
@@ -475,7 +482,8 @@ void func_800C2118(DoubleScreen *screen)
             screen->state = 4;
             func_8001B838(screen->endSound, 0);
             func_800C27EC(screen, 3, 0);
-        } else
+        }
+        else
         {
             func_800C27EC(screen, 1, 0);
         }
@@ -530,7 +538,8 @@ inline void func_800C27EC(DoubleScreen *screen, s16 index, s32 wait)
     if (wait != 0)
     {
         func_8001326C(&screen->who.body, anim);
-    } else
+    }
+    else
     {
         func_80013220(&screen->who.body, anim, 0);
     }

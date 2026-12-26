@@ -243,7 +243,8 @@ void func_800C0650(ResultScreen *screen, Node *sheet, Node *layout)
         {
             column = &screen->columns[present];
             present++;
-        } else
+        }
+        else
         {
             column = &screen->columns[absent];
             absent--;
@@ -314,7 +315,8 @@ void func_800C0650(ResultScreen *screen, Node *sheet, Node *layout)
             func_80011848(&column->blink, (s16)(func_8005B230() % 10000 / 10000.0f * 3000.0f) + 2500.0f);
             func_800C24D4(&column->place, 0);
             func_800C24D4(&column->winner, 0);
-        } else
+        }
+        else
         {
             func_80071584(func_80071748(sheet, bodyId), 0);
             func_80071584(func_80071748(sheet, eyesId), 0);
@@ -358,7 +360,8 @@ void func_800C11C0(ResultScreen *screen, f32 elapsed)
         if (func_800C219C(screen) != 0)
         {
             func_800C2154(screen);
-        } else if (func_800C18E4(screen) != 0)
+        }
+        else if (func_800C18E4(screen) != 0)
         {
             func_800C22A8(screen);
             func_800C2124(screen, 1000.0f);
@@ -390,7 +393,8 @@ void func_800C11C0(ResultScreen *screen, f32 elapsed)
             if (screen->volume > 0.5f)
             {
                 func_8001B8C0(screen->endHandle, 1.0f);
-            } else if (screen->volume * 2.0f > 0.0f)
+            }
+            else if (screen->volume * 2.0f > 0.0f)
             {
                 func_8001B8C0(screen->endHandle, screen->volume * 2.0f);
             }
@@ -402,10 +406,12 @@ void func_800C11C0(ResultScreen *screen, f32 elapsed)
             if (func_800460FC() != 0)
             {
                 func_80046080(12);
-            } else if (func_80045BD0() == func_80045BB4())
+            }
+            else if (func_80045BD0() == func_80045BB4())
             {
                 func_80046080(19);
-            } else
+            }
+            else
             {
                 func_80046080(14);
             }
@@ -434,7 +440,8 @@ void func_800C11C0(ResultScreen *screen, f32 elapsed)
                 screen->flashing = 1;
                 func_80011848(&screen->flashTimer, 400.0f);
             }
-        } else if (func_80011858(&screen->flashTimer, screen->elapsed) != 0)
+        }
+        else if (func_80011858(&screen->flashTimer, screen->elapsed) != 0)
         {
             func_80011848(&screen->flashTimer, 400.0f);
             for (i = 0; i < screen->playerCount; i++)
@@ -444,7 +451,8 @@ void func_800C11C0(ResultScreen *screen, f32 elapsed)
                 if (text->flags & 0x40)
                 {
                     text->flags &= ~0x40;
-                } else
+                }
+                else
                 {
                     text->flags |= 0x40;
                 }
@@ -472,7 +480,8 @@ void func_800C1604(ResultScreen *screen)
         if (left < 250.0f)
         {
             func_80013220(&column->eyes, &D_800C2848, 0);
-        } else
+        }
+        else
         {
             func_80013220(&column->eyes, &D_800C27F8, 0);
         }
@@ -538,17 +547,20 @@ s32 func_800C18E4(ResultScreen *screen)
                 if (column->shown > column->points)
                 {
                     column->shown = column->points;
-                } else
+                }
+                else
                 {
                     finished = 0;
                 }
-            } else
+            }
+            else
             {
                 column->shown -= screen->step;
                 if (column->shown < column->points)
                 {
                     column->shown = column->points;
-                } else
+                }
+                else
                 {
                     finished = 0;
                 }
@@ -572,7 +584,8 @@ void func_800C1A0C(TextNode *node, s32 number)
     {
         length = 1;
         text[0] = '0';
-    } else
+    }
+    else
     {
         s32 negative;
         s16 digits;
@@ -584,7 +597,8 @@ void func_800C1A0C(TextNode *node, s32 number)
         {
             negative = 1;
             number = -number;
-        } else
+        }
+        else
         {
             negative = 0;
         }

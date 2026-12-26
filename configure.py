@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent
 CONFIGS = ROOT / "config" / "splat"
 MAIN = "slus_009.97"
 OVERLAY_VRAM = 0x800C04B0
-CC_DEPS = "tools/cc.sh tools/aspsx_div.py include/include_asm.h include/labels.inc"
+CC_DEPS = "tools/cc.sh tools/aspsx_fixes.py include/include_asm.h include/labels.inc"
 
 RULES = """\
 rule as

@@ -52,6 +52,7 @@ extern Node *D_800C1E8C[4];
 extern Node *D_800C1E9C[4];
 extern Actor *D_800C1EAC[4];
 extern ScoreScreen *D_800C1EBC;
+extern s32 D_800C1EC4[2];
 extern char D_800C1ECC[12];
 extern char D_800C1EDC[12];
 extern char D_800C1EEC[12];

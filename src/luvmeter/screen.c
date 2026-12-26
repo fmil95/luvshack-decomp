@@ -361,11 +361,13 @@ void func_800C2048(LuvMeterScreen *screen)
             {
                 func_8001B838(screen->moveSound, 0);
                 screen->choice++;
-            } else if (screen->down != 0 && screen->choice > 0)
+            }
+            else if (screen->down != 0 && screen->choice > 0)
             {
                 func_8001B838(screen->moveSound, 0);
                 screen->choice--;
-            } else if (screen->pressed9 != 0)
+            }
+            else if (screen->pressed9 != 0)
             {
                 if (func_8001BA20(screen->selectSound) == 0)
                 {
@@ -413,7 +415,8 @@ void func_800C2048(LuvMeterScreen *screen)
             func_800134BC(&screen->opening[5], 1);
             screen->step = 1;
             screen->wait = 500.0f;
-        } else if (screen->step == 1)
+        }
+        else if (screen->step == 1)
         {
             func_800134BC(&screen->opening[4], 0);
             func_800134BC(&screen->opening[5], 0);
@@ -421,7 +424,8 @@ void func_800C2048(LuvMeterScreen *screen)
             func_800134BC(&screen->opening[7], 1);
             screen->step = 2;
             screen->wait = 2.0f;
-        } else if (screen->step == 2)
+        }
+        else if (screen->step == 2)
         {
             Node *scroll = screen->scroll;
 
@@ -444,7 +448,8 @@ void func_800C2048(LuvMeterScreen *screen)
                 func_8001B838(screen->blinkSound, 0);
             }
         }
-    } else
+    }
+    else
     {
         func_800134BC(&screen->blink, 0);
         if (func_8001BA20(screen->sound5E) == 0)
@@ -459,7 +464,8 @@ void func_800C2048(LuvMeterScreen *screen)
         func_80013220(&screen->actor638, &D_800C2CC8[screen->choice], 0);
         func_8001326C(&screen->actor3EC, &D_800C2C48[screen->choice]);
         func_8001326C(&screen->actor4B0, &D_800C2C48[screen->choice]);
-    } else
+    }
+    else
     {
         func_80013220(&screen->actor574, &D_800C2CC8[4], 0);
         func_80013220(&screen->actor638, &D_800C2CC8[4], 0);
@@ -479,7 +485,8 @@ void func_800C2048(LuvMeterScreen *screen)
             func_800134BC(&screen->levels[i], 1);
             func_80013220(&screen->levels[i], &D_800C2D38[i + 4], 0);
             func_80013220(&screen->marks[i], &D_800C2D18[1], 0);
-        } else
+        }
+        else
         {
             if (i < 3)
             {

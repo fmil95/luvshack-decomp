@@ -411,7 +411,8 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 ## Next step
 
 `ROUNDUP.OVL`. Also open: 9 functions of `SPANK` (`04B4`, `19DC`, `2AE0`,
-`4458`, `5C6C`, `78F8`, `8CE4`, `A4D4`, `A578`; four have no C yet), `func_800C3BAC` in `ANAL`, `func_800C1FBC` in `CHICKLOV`, `func_800C5790` in
+`4458`, `5C6C`, `78F8`, `8CE4`, `A4D4`, `A578`; four have no C yet),
+`func_800C3BAC` in `ANAL`, `func_800C1FBC` in `CHICKLOV`, `func_800C5790` in
 `SCUZZLE`, `func_800C44A0` in `STAMPEDE`, `func_800C6310` in `FROGTOSS`, and `func_800C04B4`,
 `func_800C215C`, `func_800C35D8` and `func_800C5894` in `PARACHUT`,
 `func_800C2C84` in `BEES`, and `func_800C322C`, `func_800C4DE8`, `func_800C6A00` and

@@ -3767,16 +3767,7 @@ void func_800C7018(Screen *screen)
     }
 }
 
-/* Count the points, one by one.
- *
- * Not matching: three instructions use another copy of the same address.
- * Build with -DNON_MATCHING to use it. */
-#ifndef NON_MATCHING
-INCLUDE_ASM("asm/roundup/nonmatchings/screen", func_800C72EC);
-const u8 D_800D369C[4] = { 1, 4, 7, 10 };
-const u8 D_800D36A0[4] = { 2, 5, 8, 11 };
-const u8 D_800D36A4[4] = { 2, 1, 0, 3 };
-#else
+/* Count the points, one by one */
 void func_800C72EC(Screen *screen, s32 ticks)
 {
     u8 countTexts[] = { 1, 4, 7, 10 };
@@ -3805,9 +3796,9 @@ void func_800C72EC(Screen *screen, s32 ticks)
                 player = screen->active[i];
                 if (player != NULL)
                 {
-                    kind = kinds[screen->unk3];
                     countText = countTexts[screen->unk3];
                     pointText = pointTexts[screen->unk3];
+                    kind = kinds[screen->unk3];
                     rank = player->rank;
                     shown = &screen->shown[i][kind];
                     switch (kind)
@@ -3857,7 +3848,6 @@ void func_800C72EC(Screen *screen, s32 ticks)
         screen->unk40 -= ticks;
     }
 }
-#endif
 
 /* Prepare the players */
 void func_800C75C4(Screen *screen, Node *sheet, Node *boxes)
@@ -5933,13 +5923,7 @@ void func_800CD850(Screen *screen, Player *player, Motion *motion)
     }
 }
 
-/* Is a player at an egg with legs?.
- *
- * Not matching: player and actor are in each other's registers.
- * Build with -DNON_MATCHING to use it. */
-#ifndef NON_MATCHING
-INCLUDE_ASM("asm/roundup/nonmatchings/screen", func_800CE0E4);
-#else
+/* Is a player at an egg with legs? */
 s32 func_800CE0E4(Screen *screen, Player *player, Motion *motion)
 {
     s32 hit = 0;
@@ -6001,7 +5985,10 @@ s32 func_800CE0E4(Screen *screen, Player *player, Motion *motion)
                     break;
                 }
             }
-            hit = func_80011C5C(playerActor, actor, 0);
+            do
+            {
+                hit = func_80011C5C(playerActor, actor, 0);
+            } while (0);
         }
         if (hit != 0)
         {
@@ -6011,7 +5998,6 @@ s32 func_800CE0E4(Screen *screen, Player *player, Motion *motion)
     }
     return hit;
 }
-#endif
 
 /* An egg with legs hits a player */
 void func_800CE29C(Screen *screen, Player *player, Motion *motion)
@@ -6073,13 +6059,7 @@ void func_800CE29C(Screen *screen, Player *player, Motion *motion)
     }
 }
 
-/* Is a player at a chick?.
- *
- * Not matching: player and actor are in each other's registers.
- * Build with -DNON_MATCHING to use it. */
-#ifndef NON_MATCHING
-INCLUDE_ASM("asm/roundup/nonmatchings/screen", func_800CEA48);
-#else
+/* Is a player at a chick? */
 s32 func_800CEA48(Screen *screen, Player *player, Motion *motion)
 {
     s32 hit = 0;
@@ -6141,7 +6121,10 @@ s32 func_800CEA48(Screen *screen, Player *player, Motion *motion)
                     break;
                 }
             }
-            hit = func_80011C5C(playerActor, actor, 0);
+            do
+            {
+                hit = func_80011C5C(playerActor, actor, 0);
+            } while (0);
         }
         if (hit != 0)
         {
@@ -6151,7 +6134,6 @@ s32 func_800CEA48(Screen *screen, Player *player, Motion *motion)
     }
     return hit;
 }
-#endif
 
 /* A chick hits a player */
 void func_800CEC00(Screen *screen, Player *player, Motion *motion)

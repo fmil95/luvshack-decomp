@@ -5206,7 +5206,7 @@ void func_800CAD40(Screen *screen, Player *player, Motion *motion)
     }
 }
 
-/* Is a player in an open coop?.
+/* Is a player in an open coop?
  *
  * Not matching: hit, i and actor are in other registers.
  * Build with -DNON_MATCHING to use it. */
@@ -5339,7 +5339,7 @@ void func_800CB384(Screen *screen, Player *player, Motion *motion)
 }
 #endif
 
-/* Is a player at a wall?.
+/* Is a player at a wall?
  *
  * Not matching: two addresses are in each other's registers.
  * Build with -DNON_MATCHING to use it. */

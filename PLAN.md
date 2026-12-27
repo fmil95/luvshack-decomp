@@ -292,6 +292,8 @@ and `.bss` are in C as well as its code.
 - `rest = value; rest %= 15;` keeps one register for the remainder, `rest = value % 15;` another one.
 - `sll 16; sra 16` after a conversion to an integer that is then stored in an `s32`: `(s16)` before the assignment.
 - Inside a loop, `Actor *actor = &screen->actors[i];` in the block changes the order of the first instructions.
+- `a = b = c = 0.0f;` stores the last one first and keeps the zero in a register.
+- Two `INCLUDE_ASM` in a row: put the constants of the second one before the first, or they land in `.text`.
 - A remainder used more than once (`k % 4`) may be written out each time in the original, without a variable.
 - A function left in assembly is emitted before every plain `inline` function of its file, so the ones
   before it must not be `inline`.
@@ -374,7 +376,7 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 | Order | Target | Why |
 |---|---|---|
-| 1 | `SPANK`, then `ROUNDUP` | Smallest overlays left |
+| 1 | `ROUNDUP`, then the rest of `SPANK` | Last overlays left |
 | 2 | Overlay loader and file loading in the executable | Path strings make them easy to find |
 | 3 | Engine functions called by many overlays | Their types unlock all the game code |
 | 4 | Remaining minigames, one owner each | Independent, so easy to do in parallel |
@@ -408,7 +410,8 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 ## Next step
 
-`SPANK.OVL`. Also open: `func_800C3BAC` in `ANAL`, `func_800C1FBC` in `CHICKLOV`, `func_800C5790` in
+`ROUNDUP.OVL`. Also open: 9 functions of `SPANK` (`04B4`, `19DC`, `2AE0`,
+`4458`, `5C6C`, `78F8`, `8CE4`, `A4D4`, `A578`; four have no C yet), `func_800C3BAC` in `ANAL`, `func_800C1FBC` in `CHICKLOV`, `func_800C5790` in
 `SCUZZLE`, `func_800C44A0` in `STAMPEDE`, `func_800C6310` in `FROGTOSS`, and `func_800C04B4`,
 `func_800C215C`, `func_800C35D8` and `func_800C5894` in `PARACHUT`,
 `func_800C2C84` in `BEES`, and `func_800C322C`, `func_800C4DE8`, `func_800C6A00` and

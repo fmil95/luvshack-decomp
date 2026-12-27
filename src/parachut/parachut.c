@@ -678,8 +678,9 @@ s32 func_800C215C(ParachutScreen *screen, f32 ticks)
             for (i = 0; i < screen->resultsCount; i++)
             {
                 s16 *shown = screen->shownCounts[i];
+                s16 count = screen->counts[i][kind];
 
-                if (shown[kind] < screen->counts[i][kind])
+                if (shown[kind] < count)
                 {
                     done = 0;
                     shown[kind]++;
@@ -695,8 +696,9 @@ s32 func_800C215C(ParachutScreen *screen, f32 ticks)
             for (i = 0; i < screen->resultsCount; i++)
             {
                 s16 *shown = screen->shownCounts[i];
+                s16 count = screen->counts[i][kind];
 
-                if (shown[kind] < screen->counts[i][kind])
+                if (shown[kind] < count)
                 {
                     done = 0;
                     shown[kind]++;
@@ -712,8 +714,9 @@ s32 func_800C215C(ParachutScreen *screen, f32 ticks)
             for (i = 0; i < screen->resultsCount; i++)
             {
                 s16 *shown = screen->shownCounts[i];
+                s16 count = screen->counts[i][kind];
 
-                if (shown[kind] < screen->counts[i][kind])
+                if (shown[kind] < count)
                 {
                     done = 0;
                     shown[kind]++;
@@ -1651,7 +1654,8 @@ void func_800C4D88(ParachutScreen *screen, s32 i, f32 ticks)
                     func_80014A24(screen->things[n].body, 0);
                     func_80014A10(screen->things[n].body, 500.0f);
                     func_80014818(screen->things[n].body,
-                            func_8001339C(&screen->things[i].actor) - 0.005f + func_80013418(&screen->things[i].actor) * 0.5f,
+                            func_8001339C(&screen->things[i].actor) - 0.005f +
+                                func_80013418(&screen->things[i].actor) * 0.5f,
                             func_800133A8(&screen->things[i].actor) + func_80013460(&screen->things[i].actor) * 0.35f);
                     screen->things[i].pooped = 1;
                     if (func_8001B970(screen->poopVoice) == 0)
@@ -1799,7 +1803,8 @@ void func_800C5894(ParachutScreen *screen, s32 i, f32 ticks)
     {
         bottom = func_800133A8(&screen->players[i].sprite->actor) + func_80013460(&screen->players[i].sprite->actor);
         above = 0;
-        middle = func_8001339C(&screen->players[i].sprite->actor) + func_80013418(&screen->players[i].sprite->actor) * 0.5f;
+        middle = func_8001339C(&screen->players[i].sprite->actor) +
+                 func_80013418(&screen->players[i].sprite->actor) * 0.5f;
         if (func_80011F34(&screen->players[i].sprite->actor, &screen->sprites[screen->spriteIndex[27]].actor, 1) != 0)
         {
             for (k = 0; k < screen->sprites[screen->spriteIndex[27]].actor.boxCount; k++)
@@ -2185,7 +2190,10 @@ void func_800C5894(ParachutScreen *screen, s32 i, f32 ticks)
 #else
 INCLUDE_ASM("asm/parachut/nonmatchings/parachut", func_800C5894);
 /* The jump table of the states */
-const u32 jtbl_800C97DC[6] __attribute__((aligned(8))) = { 0x800C607C, 0x800C63BC, 0x800C6B44, 0x800C6CE4, 0x800C703C, 0x800C6EFC };
+const u32 jtbl_800C97DC[6] __attribute__((aligned(8))) =
+{
+    0x800C607C, 0x800C63BC, 0x800C6B44, 0x800C6CE4, 0x800C703C, 0x800C6EFC
+};
 #endif
 
 /* Choose random places for the things. Not used */

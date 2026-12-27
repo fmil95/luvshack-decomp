@@ -6554,3 +6554,88 @@ s32 func_800CFEE8(Screen *screen, void *animal, u8 kind)
     }
     return hit;
 }
+
+/* Look at the state of every player. Nothing uses the result: what is left of a message that was removed */
+inline void func_800D2CC8(Screen *screen)
+{
+    Player *player;
+    s32 state;
+    u8 i;
+
+    for (i = 0; i < 4; i++)
+    {
+        player = screen->active[i];
+        if (player != NULL)
+        {
+            switch (player->state)
+            {
+            case 0:
+                if (player->beingHeld)
+                {
+                    state = 0;
+                }
+                break;
+            case 1:
+                if (player->beingHeld)
+                {
+                    state = 1;
+                }
+                break;
+            case 2:
+                if (player->beingHeld)
+                {
+                    state = 2;
+                }
+                break;
+            case 3:
+                if (player->beingHeld)
+                {
+                    state = 3;
+                }
+                break;
+            case 4:
+                if (player->beingHeld)
+                {
+                    state = 4;
+                }
+                break;
+            case 5:
+                if (player->beingHeld)
+                {
+                    state = 5;
+                }
+                break;
+            case 6:
+                if (player->beingHeld)
+                {
+                    state = 6;
+                }
+                break;
+            case 7:
+                if (player->beingHeld)
+                {
+                    state = 7;
+                }
+                break;
+            case 8:
+                if (player->beingHeld)
+                {
+                    state = 8;
+                }
+                break;
+            case 9:
+                if (player->beingHeld)
+                {
+                    state = 9;
+                }
+                break;
+            case 10:
+                if (player->beingHeld)
+                {
+                    state = 10;
+                }
+                break;
+            }
+        }
+    }
+}

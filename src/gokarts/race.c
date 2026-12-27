@@ -2136,15 +2136,16 @@ s32 func_800C73A4(f32 ax, f32 ay, f32 adx, f32 ady, f32 bx, f32 by, f32 bdx, f32
 {
     s32 found = 0;
     f32 det = adx * bdy - ady * bdx;
+    f32 t;
 
-    if (func_800568B8(det) >= 1e-13f)
+    if (func_800568B8(det) < 1e-13f)
     {
-        f32 t = ((bx - ax) * bdy - (by - ay) * bdx) / det;
-
-        *x = ax + t * adx;
-        *y = ay + t * ady;
-        found = 1;
+        return found;
     }
+    t = ((bx - ax) * bdy - (by - ay) * bdx) / det;
+    *x = ax + t * adx;
+    *y = ay + t * ady;
+    found = 1;
     return found;
 }
 #endif

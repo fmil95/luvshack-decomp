@@ -36,7 +36,6 @@ segments:
       - { start: 0x0, type: data, linker_section_order: .text }  # overlay ID
       - [0x4, c, roundup]
       - [0x22C, c, screen]
-      - [0x12818, c, unused]
       - [0x1285C, .data, roundup]
       - [0x128EC, .data, screen]
       - [0x12CA4, .rodata, roundup]

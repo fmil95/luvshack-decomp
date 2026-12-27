@@ -462,6 +462,6 @@ void func_800D2960(void *, u8);
 s32 func_800D29E4(Screen *, void *, u8);
 void func_800D2AC4(Screen *, s32);
 void func_800D2BD0(Screen *, Point *);
-void func_800D2CC8(Screen *); /* in unused.c */
+void func_800D2CC8(Screen *);
 
 #endif

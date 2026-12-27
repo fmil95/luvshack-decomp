@@ -158,8 +158,8 @@ To work on a function:
    `INCLUDE_ASM` line with cleaned-up C, then run `ninja`.
 3. If it does not match, run `tools/fdiff.py src/NAME/NAME.c FUNC`, which ignores shifts
    caused by other functions. asm-differ and `tools/permute.py` are the next steps.
-4. If it is still stuck, keep the attempt under `#ifdef NON_MATCHING` with the
-   `INCLUDE_ASM` in the `#else`, and move on.
+4. If it is still stuck, keep the `INCLUDE_ASM` under `#ifndef NON_MATCHING` and put C that does the same
+   in the `#else`. Building with `-DNON_MATCHING` uses the C. Then move on.
 
 Lessons so far:
 
@@ -194,9 +194,7 @@ Instead, `ninja` writes `config/progress.json` once every binary matches. Commit
 version next to it under `NON_MATCHING`. The C was checked against the assembly in a simulator:
 same calls, arguments and memory writes for every hit, character, line and player tried.
 
-`ANAL`, code and data, except for `func_800C3BAC`, which splits a text into lines. Its C is under
-`NON_MATCHING` too: only the registers of `start` and `space` are swapped. Adding `space++; space--;`
-after the last `else if` matches, so the original used `space` once more somewhere in the loop.
+`ANAL`, code and data, complete.
 
 `SCUZZLE`, code and data, except for `func_800C5790`, which leaves a puddle. Its C is under
 `NON_MATCHING`: only registers differ, in the loop that moves the puddles.
@@ -382,6 +380,12 @@ and `.bss` are in C as well as its code.
   after its `INCLUDE_ASM`, or before all of them when two are in a row.
 - The strings of an `inline` function come where it is defined, not where it is called: they show its place.
 - Leftover bytes after a string in the read-only data mark the end of an original source file.
+- Two swapped registers can come from a `do { } while (0)` around one statement: it makes what is inside count more.
+  `func_800CE0E4` and `func_800CEA48` in `ROUNDUP` needed only that.
+- The order in which locals are read from tables or arrays decides their registers. Try every order that means the same.
+- A wrong return type of a called function (`s32` for `void`) swaps `v0` and `v1` in its callers.
+- Members that are added to or compared as floats must be `f32` everywhere, also where they are only set to zero.
+- `x = y; y++; a = y; b = y;` and `x = y; a = y + 1; b = a;` give different registers.
 
 Large movie shape tables listed in `config/shapes.txt` are extracted from the disc into
 `assets/`, and C files `#include` them.
@@ -419,13 +423,14 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 ## Next step
 
-The main executable, or the open functions of the overlays: 10 functions of
-`ROUNDUP` (`C0CB8`, `C72EC`, `C972C`, `CB23C`, `CB384`, `CB6A8`, `CC254`, `CE0E4`,
-`CEA48`, `D2CC8`; all have C drafts), 8 functions of `SPANK` (`04B4`, `19DC`, `2AE0`,
-`4458`, `5C6C`, `8CE4`, `A4D4`, `A578`; four have no C yet),
-`func_800C3BAC` in `ANAL`, `func_800C1FBC` in `CHICKLOV`, `func_800C5790` in
-`SCUZZLE`, `func_800C44A0` in `STAMPEDE`, `func_800C6310` in `FROGTOSS`, and `func_800C04B4`,
-`func_800C215C`, `func_800C35D8` and `func_800C5894` in `PARACHUT`,
-`func_800C2C84` in `BEES`, and `func_800C322C`, `func_800C4DE8`, `func_800C6A00` and
-`func_800C73A4` in `GOKARTS`, and `func_800C4AA8`, `func_800C556C`,
-`func_800C60A4` and `func_800C75B0` in `AVALANCH`.
+The main executable, or the 25 open functions of the overlays. All of them have C that does the same, after their
+`INCLUDE_ASM`:
+
+| Overlay | Functions |
+|---|---|
+| `ROUNDUP` | `C0CB8`, `C972C`, `CB23C`, `CB384`, `CB6A8`, `CC254` |
+| `PARACHUT` | `C04B4`, `C215C`, `C35D8`, `C5894` |
+| `GOKARTS` | `C322C`, `C4DE8`, `C6A00`, `C73A4` |
+| `AVALANCH` | `C4AA8`, `C556C`, `C60A4`, `C75B0` |
+| `SPANK` | `C04B4`, `C8CE4` |
+| `CHICKLOV`, `SCUZZLE`, `STAMPEDE`, `FROGTOSS`, `BEES` | `C1FBC`, `C5790`, `C44A0`, `C6310`, `C2C84` |

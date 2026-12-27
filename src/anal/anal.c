@@ -1432,7 +1432,8 @@ void func_800C35F4(f32 ticks)
             D_800C77E0->speech = func_8005B230() % 3;
             speech = D_800C77E0->speech;
             Play(speech);
-            func_80018954(D_800C77E0->movie, D_800C77E0->speeches[speech].mouths, D_800C77E0->speeches[speech].x, 70, 0);
+            func_80018954(D_800C77E0->movie, D_800C77E0->speeches[speech].mouths,
+                          D_800C77E0->speeches[speech].x, 70, 0);
         }
         break;
     case 4:
@@ -1548,11 +1549,7 @@ void func_800C3858(f32 ticks)
     D_800C77E0->answered = 0;
 }
 
-/* Split a text in up to three lines, at the spaces. Each line has its own size.
- * Not matching: the registers of start and space are swapped. Build with -DNON_MATCHING to use it. */
-#ifndef NON_MATCHING
-INCLUDE_ASM("asm/anal/nonmatchings/anal", func_800C3BAC);
-#else
+/* Split a text in up to three lines, at the spaces. Each line has its own size. */
 void func_800C3BAC(char *text, s32 font, char **lines, s16 lineCount, s16 *lengths, s16 *widths, s16 *count)
 {
     s16 i;
@@ -1603,8 +1600,9 @@ void func_800C3BAC(char *text, s32 font, char **lines, s16 lineCount, s16 *lengt
             if (*end == ' ')
             {
                 text = end;
-                space = end + 1;
-                start = space;
+                end++;
+                space = end;
+                start = end;
             }
             else if (*end != '\0')
             {
@@ -1625,7 +1623,6 @@ void func_800C3BAC(char *text, s32 font, char **lines, s16 lineCount, s16 *lengt
     }
     *count = line;
 }
-#endif
 
 /* Show the title and the answers, with a text split in lines */
 void func_800C3DC8(char *text)
@@ -1637,7 +1634,8 @@ void func_800C3DC8(char *text)
     s32 shown;
     s16 i;
 
-    func_800C3BAC(text, (s8)D_800C77E0->leftTop->image, lines, 3, D_800C77E0->lineLengths, D_800C77E0->lineWidths, &count);
+    func_800C3BAC(text, (s8)D_800C77E0->leftTop->image, lines, 3, D_800C77E0->lineLengths,
+                  D_800C77E0->lineWidths, &count);
     for (i = 0; i < 3; i++)
     {
         shown = i < count;

@@ -471,6 +471,7 @@ s32 func_800462F0(void);                 /* 1 when paused? */
 void func_80046338(s32);                 /* set the leader */
 f32 func_800531A0(f32);                  /* arc sine */
 f32 func_80056458(f32);                  /* square */
+f32 func_800564E4(f32);                  /* 1 / square root */
 f32 func_80056478(f32);                  /* square root */
 f64 func_80056608(f64);                  /* round down */
 f32 func_800568B8(f32);                  /* absolute value */
@@ -501,7 +502,7 @@ void func_80071614(Node *, s32);         /* dark or not */
 Node *func_80071748(Node *, u16);        /* child by number */
 void func_80073FC0(s32);                 /* load a sheet */
 void func_8007405C(s32);                 /* release a sheet */
-void func_80074154(s32, s32);
+s32 func_80074154(s32, s32);
 s32 func_80074170(s32);                  /* image width */
 s32 func_80074194(s32);                  /* image height */
 void func_800741DC(s32);                 /* release an image */

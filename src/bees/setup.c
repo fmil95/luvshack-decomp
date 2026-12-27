@@ -1000,11 +1000,7 @@ void func_800C1038(void)
     func_8001015C(&D_800C9738[4]);
 }
 
-/* Prepare the kids
- *
- * Not matching: two temporary registers are swapped in the loop that locks the pictures.
- * Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+/* Prepare the kids */
 void func_800C1178(Node *root, Node *sheet)
 {
     Node *image;
@@ -1087,9 +1083,6 @@ void func_800C1178(Node *root, Node *sheet)
         func_800134BC(&kid->net.actor, 0);
     }
 }
-#else
-INCLUDE_ASM("asm/bees/nonmatchings/setup", func_800C1178);
-#endif
 
 /* Prepare the bees */
 void func_800C155C(Node *root, Node *sheet, Node *starts, Node *ends)

@@ -1,13 +1,5 @@
 #include "bees/screen.h"
 
-#ifdef NON_MATCHING
-#define NUMBER_FORMAT "%d"
-#else
-/* The function in assembly needs the name of the string */
-extern const char D_800C949C[];
-#define NUMBER_FORMAT ((char *)D_800C949C)
-#endif
-
 /* Move a bee */
 void func_800C3388(Bee *bee, f32 ticks)
 {
@@ -1021,10 +1013,6 @@ void func_800C5DF0(Panel *panel, s16 player, s32 alive)
     }
 }
 
-#ifndef NON_MATCHING
-const char D_800C949C[] = "%d";
-#endif
-
 /* Fill in the results */
 void func_800C5F8C(void)
 {
@@ -1069,11 +1057,11 @@ void func_800C5F8C(void)
                 func_8005BD0C(panel->counts[1]->text, "x%d", D_800C9570->players[i]->unk22E[1]);
                 func_8005BD0C(panel->counts[2]->text, "x%d", D_800C9570->players[i]->unk22E[2]);
             }
-            func_8005BD0C(panel->points[0]->text, NUMBER_FORMAT, player->unk234[0]);
-            func_8005BD0C(panel->points[1]->text, NUMBER_FORMAT, player->unk234[1]);
-            func_8005BD0C(panel->points[2]->text, NUMBER_FORMAT, player->unk234[2]);
-            func_8005BD0C(panel->unk18->text, NUMBER_FORMAT, player->alive);
-            func_8005BD0C(panel->unk1C->text, NUMBER_FORMAT, 0);
+            func_8005BD0C(panel->points[0]->text, "%d", player->unk234[0]);
+            func_8005BD0C(panel->points[1]->text, "%d", player->unk234[1]);
+            func_8005BD0C(panel->points[2]->text, "%d", player->unk234[2]);
+            func_8005BD0C(panel->unk18->text, "%d", player->alive);
+            func_8005BD0C(panel->unk1C->text, "%d", 0);
             player->left = 0.0f;
             player->right = 0.0f;
             if (player->voice != -1)
@@ -1086,11 +1074,7 @@ void func_800C5F8C(void)
     func_800C5BC4(1);
 }
 
-/* Count the points of the players. Returns 0 at the end
- *
- * Not matching: two registers are swapped (the panel and the points).
- * Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+/* Count the points of the players. Returns 0 at the end */
 s32 func_800C6294(f32 ticks)
 {
     s32 done = 0;
@@ -1139,7 +1123,7 @@ s32 func_800C6294(f32 ticks)
                             }
                             player->unk234[0] = rest;
                         }
-                        func_8005BD0C(panel->points[0]->text, NUMBER_FORMAT, player->unk234[0]);
+                        func_8005BD0C(panel->points[0]->text, "%d", player->unk234[0]);
                         break;
                             case 1:
                         rest = player->unk234[1];
@@ -1155,7 +1139,7 @@ s32 func_800C6294(f32 ticks)
                             }
                             player->unk234[1] = rest;
                         }
-                        func_8005BD0C(panel->points[1]->text, NUMBER_FORMAT, player->unk234[1]);
+                        func_8005BD0C(panel->points[1]->text, "%d", player->unk234[1]);
                         break;
                             case 2:
                         rest = player->unk234[2];
@@ -1171,7 +1155,7 @@ s32 func_800C6294(f32 ticks)
                             }
                             player->unk234[2] = rest;
                         }
-                        func_8005BD0C(panel->points[2]->text, NUMBER_FORMAT, player->unk234[2]);
+                        func_8005BD0C(panel->points[2]->text, "%d", player->unk234[2]);
                         break;
                             case 3:
                         rest = player->alive;
@@ -1187,11 +1171,14 @@ s32 func_800C6294(f32 ticks)
                             }
                             player->alive = rest;
                         }
-                        func_8005BD0C(panel->unk18->text, NUMBER_FORMAT, player->alive);
+                        func_8005BD0C(panel->unk18->text, "%d", player->alive);
                         break;
                     }
-                    panel->unk30 += points;
-                    func_8005BD0C(panel->unk1C->text, NUMBER_FORMAT, panel->unk30);
+                    do
+                    {
+                        panel->unk30 += points;
+                        func_8005BD0C(panel->unk1C->text, "%d", panel->unk30);
+                    } while (0);
                 }
             }
         }
@@ -1211,9 +1198,6 @@ s32 func_800C6294(f32 ticks)
     }
     return !done;
 }
-#else
-INCLUDE_ASM("asm/bees/nonmatchings/screen", func_800C6294);
-#endif
 
 /* Is the wave over? */
 inline s32 func_800C6E98(void)

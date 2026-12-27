@@ -294,6 +294,11 @@ and `.bss` are in C as well as its code.
 - Inside a loop, `Actor *actor = &screen->actors[i];` in the block changes the order of the first instructions.
 - `a = b = c = 0.0f;` stores the last one first and keeps the zero in a register.
 - Two `INCLUDE_ASM` in a row: put the constants of the second one before the first, or they land in `.text`.
+- GCC's first CSE pass forgets everything it knows after each 1000 instructions of a long block. A constant that
+  moves to another register in the middle of a long table shows the place. Count the instructions of the `.jump` dump
+  to find how many each entry of the original had: that tells `items[3]` from `items[i]` and a pointer from a global.
+- A constant loaded before a branch that does not need it, and used much later, is a local variable (`on = 1;`).
+- `screen->items[k]` through a local pointer adds the offset of the array after the index; the global adds it before.
 - A remainder used more than once (`k % 4`) may be written out each time in the original, without a variable.
 - A function left in assembly is emitted before every plain `inline` function of its file, so the ones
   before it must not be `inline`.
@@ -410,8 +415,8 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 ## Next step
 
-`ROUNDUP.OVL`. Also open: 9 functions of `SPANK` (`04B4`, `19DC`, `2AE0`,
-`4458`, `5C6C`, `78F8`, `8CE4`, `A4D4`, `A578`; four have no C yet),
+`ROUNDUP.OVL`. Also open: 8 functions of `SPANK` (`04B4`, `19DC`, `2AE0`,
+`4458`, `5C6C`, `8CE4`, `A4D4`, `A578`; four have no C yet),
 `func_800C3BAC` in `ANAL`, `func_800C1FBC` in `CHICKLOV`, `func_800C5790` in
 `SCUZZLE`, `func_800C44A0` in `STAMPEDE`, `func_800C6310` in `FROGTOSS`, and `func_800C04B4`,
 `func_800C215C`, `func_800C35D8` and `func_800C5894` in `PARACHUT`,

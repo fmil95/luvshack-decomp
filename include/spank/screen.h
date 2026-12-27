@@ -141,7 +141,7 @@ extern s32 D_800CA8EC;
 extern s32 D_800CA8F4;
 extern SpankScreen D_800CAAB8;
 extern f32 D_800D34A8;
-extern s32 D_800D34AC;
+extern s16 D_800D34AC;
 extern Node *D_800D34B0;
 extern const char D_800CAA10[];
 extern const char D_800CAA14[];

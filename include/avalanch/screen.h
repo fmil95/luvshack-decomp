@@ -1,0 +1,207 @@
+#ifndef AVALANCH_SCREEN_H
+#define AVALANCH_SCREEN_H
+
+/* Avalanche minigame: the hill, the kids and the results */
+
+#include "engine.h"
+
+/* Something that comes down the hill, and when */
+typedef struct
+{
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 distance;
+    /* 0x8 */ u16 type;
+} Rock; /* size 0xC */
+
+typedef struct
+{
+    /* 0x0000 */ s16 slots[4];
+    /* 0x0008 */ s16 wait;
+    /* 0x000C */ f32 countdown;
+    /* 0x0010 */ s32 intro;
+    /* 0x0014 */ s32 ending;
+    /* 0x0018 */ s16 unk18;
+    /* 0x001C */ s32 unk1C;
+    /* 0x0020 */ s32 started;
+    /* 0x0024 */ s32 rumbling;
+    /* 0x0028 */ Swell unk28;
+    /* 0x0038 */ s16 left;
+    /* 0x003C */ Rock *rocks;
+    /* 0x0040 */ u32 rock;
+    /* 0x0044 */ u32 rockCount;
+    /* 0x0048 */ s16 unk48;
+    /* 0x004A */ s16 unk4A;
+    /* 0x004C */ s16 unk4C;
+    /* 0x004E */ s16 unk4E;
+    /* 0x0050 */ s16 unk50;
+    /* 0x0052 */ s16 unk52;
+    /* 0x0054 */ s16 unk54;
+    /* 0x0056 */ s16 unk56;
+    /* 0x0058 */ s16 unk58;
+    /* 0x005A */ s16 unk5A;
+    /* 0x005C */ s16 unk5C;
+    /* 0x005E */ s16 unk5E;
+    /* 0x0060 */ s16 unk60;
+    /* 0x0062 */ s16 unk62;
+    /* 0x0064 */ s16 unk64;
+    /* 0x0066 */ s16 unk66[4];
+    /* 0x006E */ s16 unk6E[4];
+    /* 0x0076 */ s16 unk76[4][10];
+    /* 0x00C6 */ s16 unkC6[4][10];
+    /* 0x0116 */ s16 unk116[4];
+    /* 0x011E */ s16 unk11E[4];
+    /* 0x0126 */ s16 unk126[4];
+    /* 0x012E */ s16 unk12E[4];
+    /* 0x0136 */ s16 unk136[4];
+    /* 0x013E */ s16 unk13E[4];
+    /* 0x0146 */ s16 unk146[4];
+    /* 0x014E */ s16 unk14E[4];
+    /* 0x0156 */ s16 unk156;
+    /* 0x0158 */ s16 unk158;
+    /* 0x015A */ s16 unk15A;
+    /* 0x015C */ s16 unk15C;
+    /* 0x015E */ char pad15E[0x6];
+    /* 0x0164 */ s16 unk164;
+    /* 0x0168 */ Actor hills[5][3];
+    /* 0x0CE4 */ Actor unkCE4[2];
+    /* 0x0E6C */ Actor kids[4];
+    /* 0x117C */ Actor crowd[6];
+    /* 0x1614 */ Actor unk1614;
+    /* 0x16D8 */ Actor unk16D8[2];
+    /* 0x1860 */ Actor unk1860;
+    /* 0x1924 */ Actor obstacles[100];
+    /* 0x65B4 */ char pad65B4[0x620];
+    /* 0x6BD4 */ Actor unk6BD4[4];
+    /* 0x6EE4 */ u32 next;
+    /* 0x6EE8 */ f32 unk6EE8[4];
+    /* 0x6EF8 */ u16 playerCount;
+    /* 0x6EFC */ f32 startX[4];
+    /* 0x6F0C */ f32 x[4];
+    /* 0x6F1C */ Actor *hit[4];
+    /* 0x6F2C */ Point offsets[4];
+    /* 0x6F4C */ char pad6F4C[0x10];
+    /* 0x6F5C */ s32 goRight[4];
+    /* 0x6F6C */ s32 goLeft[4];
+    /* 0x6F7C */ s32 goUp[4];
+    /* 0x6F8C */ s32 goDown[4];
+    /* 0x6F9C */ s32 unk6F9C[4];
+    /* 0x6FAC */ u8 unk6FAC;
+    /* 0x6FB0 */ f32 speedX[4];
+    /* 0x6FC0 */ f32 speedY[4];
+    /* 0x6FD0 */ f32 unk6FD0[4];
+    /* 0x6FE0 */ f32 y[4];
+    /* 0x6FF0 */ f32 distance;
+    /* 0x6FF4 */ char pad6FF4[0x30];
+    /* 0x7024 */ Swell jumps[4];
+    /* 0x7064 */ s32 jumpWait[4];
+    /* 0x7074 */ u16 jump[4];
+    /* 0x707C */ s32 alive[4];
+    /* 0x708C */ s32 inGame[4];
+    /* 0x709C */ s32 unk709C[4];
+    /* 0x70AC */ char pad70AC[0x8];
+    /* 0x70B4 */ u16 smallItems[4];
+    /* 0x70BC */ u16 bigItems[4];
+    /* 0x70C4 */ u16 unk70C4[4];
+    /* 0x70CC */ u16 distancePoints[4];
+    /* 0x70D4 */ u16 bigPoints[4];
+    /* 0x70DC */ u16 smallPoints[4];
+    /* 0x70E4 */ u16 total[4];
+    /* 0x70EC */ AnimFrame kidFrames[4][22];
+    /* 0x7A8C */ AnimFrame crowdFrames[6][4];
+    /* 0x7D2C */ AnimFrame hillFrames[3][3];
+    /* 0x7E28 */ AnimFrame unk7E28[2][2];
+    /* 0x7E98 */ AnimFrame unk7E98[2][2];
+    /* 0x7F08 */ AnimFrame unk7F08[2];
+    /* 0x7F40 */ AnimFrame obstacleFrames[25];
+    /* 0x81FC */ AnimFrame unk81FC[4];
+    /* 0x826C */ AnimFrame faceFrames[4][2];
+    /* 0x834C */ AnimFrame unk834C[8];
+    /* 0x842C */ AnimFrame unk842C;
+    /* 0x8448 */ Actor unk8448[8];
+    /* 0x8A68 */ Actor unk8A68;
+    /* 0x8B2C */ Node *unk8B2C;
+    /* 0x8B30 */ s32 step;
+    /* 0x8B34 */ s32 percent[4];
+    /* 0x8B44 */ Actor rows[4];
+    /* 0x8E54 */ Actor faces[4];
+    /* 0x9164 */ char smallItemsText[4][10];
+    /* 0x918C */ char smallPointsText[4][10];
+    /* 0x91B4 */ char bigItemsText[4][10];
+    /* 0x91DC */ char bigPointsText[4][10];
+    /* 0x9204 */ char percentText[4][10];
+    /* 0x922C */ char distancePointsText[4][10];
+    /* 0x9254 */ char aliveText[4][10];
+    /* 0x927C */ char totalText[4][10];
+    /* 0x92A4 */ Node *smallItemsNode[4];
+    /* 0x92B4 */ Node *smallPointsNode[4];
+    /* 0x92C4 */ Node *bigItemsNode[4];
+    /* 0x92D4 */ Node *bigPointsNode[4];
+    /* 0x92E4 */ Node *percentNode[4];
+    /* 0x92F4 */ Node *distancePointsNode[4];
+    /* 0x9304 */ Node *aliveNode[4];
+    /* 0x9314 */ Node *totalNode[4];
+    /* 0x9324 */ Timer timer;
+    /* 0x932C */ s32 over;
+    /* 0x9330 */ s32 sliding;
+    /* 0x9334 */ Ramp slide;
+    /* 0x9340 */ s32 finished;
+    /* 0x9344 */ Ramp unk9344[4];
+    /* 0x9374 */ f32 unk9374;
+} AvalancheScreen; /* size 0x9378 */
+
+extern Rock D_800C9D68[104];
+extern Rock D_800CA248[265];
+extern Rock D_800CAEB4[109];
+
+s32 func_800C04B4(void);
+s32 func_800C04BC(void);
+s32 func_800C04C4(void);
+void func_800C04CC(AvalancheScreen *);
+void func_800C0768(AvalancheScreen *);
+void func_800C0DC4(AvalancheScreen *);
+void func_800C1C6C(AvalancheScreen *, Node *);
+void func_800C2060(AvalancheScreen *, Node *);
+void func_800C21AC(AvalancheScreen *, Node *);
+void func_800C229C(AvalancheScreen *, Node *);
+void func_800C25AC(AvalancheScreen *, Node *);
+void func_800C2AB8(AvalancheScreen *, Node *);
+void func_800C2F28(AvalancheScreen *, Node *);
+void func_800C3280(AvalancheScreen *, Node *);
+void func_800C35CC(AvalancheScreen *, Node *);
+void func_800C3A64(AvalancheScreen *, Node *);
+void func_800C3D5C(AvalancheScreen *, f32);
+void func_800C3EDC(AvalancheScreen *, f32);
+s32 func_800C425C(AvalancheScreen *, f32);
+void func_800C44A8(AvalancheScreen *, f32);
+s32 func_800C4AA8(AvalancheScreen *, f32);
+void func_800C542C(AvalancheScreen *, u8, u8);
+void func_800C556C(AvalancheScreen *, f32);
+void func_800C5CEC(AvalancheScreen *, f32, Rock *);
+void func_800C60A4(AvalancheScreen *, f32);
+void func_800C6BC8(AvalancheScreen *, f32);
+s32 func_800C7130(AvalancheScreen *, u8, f32, f32);
+s32 func_800C7310(AvalancheScreen *, u8, f32, f32);
+void func_800C75B0(AvalancheScreen *, f32, u8);
+void func_800C809C(AvalancheScreen *, f32);
+void func_800C8448(AvalancheScreen *, Node *);
+void func_800C8538(AvalancheScreen *, Node *);
+void func_800C8614(AvalancheScreen *, Node *);
+s32 func_800C8714(AvalancheScreen *, f32);
+void func_800C8754(AvalancheScreen *, f32);
+void func_800C877C(AvalancheScreen *, u16);
+s32 func_800C889C(AvalancheScreen *, u8, f32);
+void func_800C8980(AvalancheScreen *, f32);
+void func_800C89A0(AvalancheScreen *, f32);
+void func_800C8A74(AvalancheScreen *);
+void func_800C8B28(AvalancheScreen *, f32);
+void func_800C8B64(AvalancheScreen *, f32);
+Body *func_800C8C14(Actor *, Body *);
+s32 func_800C8D3C(AvalancheScreen *, u8, u8, f32, f32);
+void func_800C8E28(AvalancheScreen *);
+void func_800C8E6C(AvalancheScreen *, f32);
+s32 func_800C8FA0(AvalancheScreen *, Actor *);
+Body *func_800C9068(Body *);
+s32 func_800C90CC(AvalancheScreen *, u8);
+s32 func_800C9158(AvalancheScreen *, u8);
+
+#endif

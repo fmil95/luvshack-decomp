@@ -681,16 +681,11 @@ void func_800C2728(KartScreen *screen)
     }
 }
 
-/* Bounce the karts that touch each other off
- *
- * Not matching: one temporary register differs.
- * Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+/* Bounce the karts that touch each other off */
 void func_800C292C(KartScreen *screen, f32 ticks)
 {
     s16 i;
     s16 k;
-    s16 other;
     f32 x;
     f32 y;
     f32 angle;
@@ -703,10 +698,9 @@ void func_800C292C(KartScreen *screen, f32 ticks)
     {
         for (k = i; k < i + 4; k++)
         {
-            other = k % 4;
-            if (i != other)
+            if (i != k % 4)
             {
-                if (func_80011C5C(&screen->karts[i], &screen->karts[other], 0) != 0)
+                if (func_80011C5C(&screen->karts[i], &screen->karts[k % 4], 0) != 0)
                 {
                     if (func_8001BA20(screen->unk3010) == 0)
                     {
@@ -716,12 +710,12 @@ void func_800C292C(KartScreen *screen, f32 ticks)
                     y = screen->karts[i].position.y;
                     screen->karts[i].position.x = screen->xs[i];
                     screen->karts[i].position.y = screen->ys[i];
-                    if (func_80011C5C(&screen->karts[i], &screen->karts[other], 0) != 0)
+                    if (func_80011C5C(&screen->karts[i], &screen->karts[k % 4], 0) != 0)
                     {
                         screen->karts[i].position.x = x;
                         screen->karts[i].position.y = y;
-                        angle = func_80053C24(screen->karts[other].position.y - screen->karts[i].position.y,
-                                        screen->karts[other].position.x - screen->karts[i].position.x);
+                        angle = func_80053C24(screen->karts[k % 4].position.y - screen->karts[i].position.y,
+                                        screen->karts[k % 4].position.x - screen->karts[i].position.x);
                         screen->karts[i].position.x -= func_800569F4(angle) * 0.005f;
                         screen->karts[i].position.y -= SINE(angle) * 0.005f;
                         screen->xs[i] -= func_800569F4(angle) * 0.007f;
@@ -736,23 +730,23 @@ void func_800C292C(KartScreen *screen, f32 ticks)
                         {
                             screen->speeds[i] = 0.0f;
                         }
-                        screen->karts[other].position.x += func_800569F4(angle) * 0.005f;
-                        screen->karts[other].position.y += SINE(angle) * 0.005f;
-                        screen->xs[other] += func_800569F4(angle) * 0.007f;
-                        screen->ys[other] += SINE(angle) * 0.007f;
-                        screen->unkAD8[other] = angle;
-                        screen->speeds[other] += 5e-05f;
-                        if (screen->speeds[other] > 0.00025f)
+                        screen->karts[k % 4].position.x += func_800569F4(angle) * 0.005f;
+                        screen->karts[k % 4].position.y += SINE(angle) * 0.005f;
+                        screen->xs[k % 4] += func_800569F4(angle) * 0.007f;
+                        screen->ys[k % 4] += SINE(angle) * 0.007f;
+                        screen->unkAD8[k % 4] = angle;
+                        screen->speeds[k % 4] += 5e-05f;
+                        if (screen->speeds[k % 4] > 0.00025f)
                         {
-                            screen->speeds[other] = 0.00025f;
+                            screen->speeds[k % 4] = 0.00025f;
                         }
                     }
                     else
                     {
                         screen->karts[i].position.x = x;
                         screen->karts[i].position.y = y;
-                        angle = func_80053C24(screen->karts[other].position.y - screen->karts[i].position.y,
-                                        screen->karts[other].position.x - screen->karts[i].position.x);
+                        angle = func_80053C24(screen->karts[k % 4].position.y - screen->karts[i].position.y,
+                                        screen->karts[k % 4].position.x - screen->karts[i].position.x);
                         screen->karts[i].position.x += func_800569F4(angle) * 0.005f;
                         screen->karts[i].position.y += SINE(angle) * 0.005f;
                         screen->xs[i] += func_800569F4(angle) * 0.007f;
@@ -763,19 +757,19 @@ void func_800C292C(KartScreen *screen, f32 ticks)
                         {
                             screen->speeds[i] = 0.00025f;
                         }
-                        screen->karts[other].position.x -= func_800569F4(angle) * 0.005f;
-                        screen->karts[other].position.y -= SINE(angle) * 0.005f;
-                        screen->xs[other] -= func_800569F4(angle) * 0.007f;
-                        screen->ys[other] -= SINE(angle) * 0.007f;
-                        screen->unkAD8[other] = angle - 3.1415927f;
-                        if (screen->unkAD8[other] < 0.0f)
+                        screen->karts[k % 4].position.x -= func_800569F4(angle) * 0.005f;
+                        screen->karts[k % 4].position.y -= SINE(angle) * 0.005f;
+                        screen->xs[k % 4] -= func_800569F4(angle) * 0.007f;
+                        screen->ys[k % 4] -= SINE(angle) * 0.007f;
+                        screen->unkAD8[k % 4] = angle - 3.1415927f;
+                        if (screen->unkAD8[k % 4] < 0.0f)
                         {
-                            screen->unkAD8[other] += 6.2831855f;
+                            screen->unkAD8[k % 4] += 6.2831855f;
                         }
-                        screen->speeds[other] -= 5e-05f;
-                        if (screen->speeds[other] < 0.0f)
+                        screen->speeds[k % 4] -= 5e-05f;
+                        if (screen->speeds[k % 4] < 0.0f)
                         {
-                            screen->speeds[other] = 0.0f;
+                            screen->speeds[k % 4] = 0.0f;
                         }
                     }
                 }
@@ -783,9 +777,6 @@ void func_800C292C(KartScreen *screen, f32 ticks)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gokarts/nonmatchings/race", func_800C292C);
-#endif
 
 /* Find the zone of each kart and count its laps
  *

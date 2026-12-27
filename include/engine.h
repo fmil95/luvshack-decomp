@@ -116,7 +116,7 @@ typedef struct
 } Actor; /* size 0xC4 */
 
 /* Solid object of the engine that goes with an actor */
-typedef struct
+typedef struct Body
 {
     /* 0x00 */ char pad0[4];
     /* 0x04 */ Actor *actor;
@@ -125,6 +125,7 @@ typedef struct
     /* 0x14 */ char pad14[0x58];
     /* 0x6C */ s32 unk6C;
     /* 0x70 */ s32 unk70;
+    /* 0x74 */ struct Body *next;
 } Body;
 
 /* All the bodies */
@@ -288,6 +289,7 @@ void func_800112B0(Arc *, f32);         /* set the angle */
 s32 func_800112B8(Arc *, f32);          /* advance; 1 at either end */
 void func_80011388(Point *, Arc *);     /* current position */
 void func_800114F0(Box *, Node *, Node *); /* box of the second node, as seen from the first */
+s32 func_800116D0(Box *, Box *);         /* 1 if they touch */
 void func_80011624(Box *, f32, f32, f32, f32); /* set */
 void func_80011B48(Actor *, f32 *, f32 *); /* top left corner */
 s32 func_80011C5C(Actor *, Actor *, s32); /* 1 if they touch */
@@ -295,7 +297,7 @@ void func_8001182C(Point *);              /* set to zero */
 void func_80011848(Timer *, f32);        /* set the period */
 s32 func_80011858(Timer *, f32);         /* advance; 1 when the period ends */
 void func_800118B4(Actor *, AnimFrame *, Box *, s16);
-s32 func_80012270(Actor *, Actor *, f32, s32); /* 1 if they would touch after moving */
+s32 func_80012270(Actor *, Actor *, f32, f32); /* 1 if they would touch after moving */
 void func_80012FA4(Actor *, s32, s32);
 void func_80012FCC(Actor *, s32);
 s32 func_80012FD4(Actor *, s32, f32);    /* advance the animation */
@@ -304,6 +306,7 @@ Node *func_800130C4(Actor *);            /* its node */
 void func_800130D0(Actor *);
 void func_8001317C(Actor *);
 void func_80013220(Actor *, Anim *, s32);
+void func_80013254(Actor *);             /* stop the animation */
 void func_8001326C(Actor *, Anim *);     /* animation to play next */
 Anim *func_80013288(Actor *);            /* current animation */
 s32 func_80013294(Actor *);              /* current image number */
@@ -328,9 +331,14 @@ f32 func_80013460(Actor *);              /* height */
 void func_800134A8(Actor *, s32);
 s32 func_800134B0(Actor *);
 void func_800134BC(Actor *, s32);
+s32 func_80013508(Actor *);              /* 1 if it has boxes */
 s32 func_800134FC(Actor *);              /* 1 if visible */
 void func_80013514(Actor *, s16);        /* box of the actor to use */
 void func_80013528(Actor *, s32, s32);
+f32 func_8001379C(Actor *);              /* left side of its box */
+f32 func_800137D8(Actor *);              /* top of its box */
+f32 func_80013814(Actor *);              /* width of its box */
+f32 func_80013854(Actor *);              /* height of its box */
 Actor *func_800136E4(Actor *, Actor **, s16); /* the first of a list that touches it */
 s32 func_80013534(Actor *, f32, f32);    /* 1 if its box holds a point */
 s32 func_80013630(Actor *, Actor *, s16); /* mark those of some actors that touch it */

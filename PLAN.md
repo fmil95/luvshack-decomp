@@ -234,7 +234,8 @@ and `.bss` are in C as well as its code.
 ### Where one file ends and the next begins
 
 - Overlays usually have two C files: event callbacks, and the screen itself. `BEEFCAKE` and
-  `TUGOWAR` have one, `BEES` and `GOKARTS` have three. Jump tables that are 4 bytes off point to a missing file boundary.
+  `TUGOWAR` have one, `BEES` and `GOKARTS` have three. Jump tables that are 4 bytes off point to a
+  missing file boundary.
 - A gap before a multiple of 8 in `.bss` is a file boundary.
 - Gaps between files can hold junk left by the original linker. Mark them `junk` in the splat
   config (`tools/splat_ext/junk.py`), and the linker script restores them from the disc.
@@ -274,6 +275,11 @@ and `.bss` are in C as well as its code.
   finds such things when it changes prototypes.
 - Vector helpers (`out->x = a->x + b->x`) that are inlined read their operands from the stack again; the
   same sums written directly do not.
+- When registers differ in a function that works on one struct of an array, write the access out each time
+  (`&screen->crowd[i]`) instead of keeping an `actor` pointer, or the other way round. In `AVALANCH` this
+  fixed eight functions at once.
+- `if (a) return 0; if (b) return 0;`, `a || b` and nested `if`s are not the same once they are inlined.
+- A remainder used more than once (`k % 4`) may be written out each time in the original, without a variable.
 - A function left in assembly is emitted before every plain `inline` function of its file, so the ones
   before it must not be `inline`.
 - A jump table entry for every state, all going to one place, means the cases were listed; there
@@ -355,7 +361,7 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 | Order | Target | Why |
 |---|---|---|
-| 1 | `AVALANCH`, then by size | Smallest overlays left |
+| 1 | `ASTEROID`, then by size | Smallest overlays left |
 | 2 | Overlay loader and file loading in the executable | Path strings make them easy to find |
 | 3 | Engine functions called by many overlays | Their types unlock all the game code |
 | 4 | Remaining minigames, one owner each | Independent, so easy to do in parallel |
@@ -389,8 +395,9 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 ## Next step
 
-`AVALANCH.OVL`. Also open: `func_800C3BAC` in `ANAL`, `func_800C1FBC` in `CHICKLOV`, `func_800C5790` in
+`ASTEROID.OVL`. Also open: `func_800C3BAC` in `ANAL`, `func_800C1FBC` in `CHICKLOV`, `func_800C5790` in
 `SCUZZLE`, `func_800C44A0` in `STAMPEDE`, `func_800C6310` in `FROGTOSS`, and `func_800C04B4`,
 `func_800C215C`, `func_800C35D8` and `func_800C5894` in `PARACHUT`,
-`func_800C2C84` in `BEES`, and `func_800C292C`, `func_800C322C`, `func_800C4DE8`, `func_800C6A00` and
-`func_800C73A4` in `GOKARTS`.
+`func_800C2C84` in `BEES`, and `func_800C322C`, `func_800C4DE8`, `func_800C6A00` and
+`func_800C73A4` in `GOKARTS`, and `func_800C4AA8`, `func_800C556C`,
+`func_800C60A4` and `func_800C75B0` in `AVALANCH`.

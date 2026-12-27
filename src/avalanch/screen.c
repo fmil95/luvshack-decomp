@@ -1883,7 +1883,7 @@ void func_800C44A8(AvalancheScreen *screen, f32 ticks)
 
 /* Count the points, one thing after the other. Returns 1 at the end
  *
- * Not matching: other registers and the order of some constants.
+ * Not matching: one address is computed before a load instead of after it.
  * Build with -DNON_MATCHING to use it. */
 #ifdef NON_MATCHING
 s32 func_800C4AA8(AvalancheScreen *screen, f32 ticks)
@@ -1892,12 +1892,13 @@ s32 func_800C4AA8(AvalancheScreen *screen, f32 ticks)
     s32 played = 0;
     s16 best = -1;
     s16 i;
+    s16 j;
 
-    for (i = 0; i < 4; i++)
+    for (j = 0; j < 4; j++)
     {
-        if (screen->alive[i] != 0 && (best == -1 || screen->total[best] < screen->total[i]))
+        if (screen->alive[j] != 0 && (best == -1 || screen->total[best] < screen->total[j]))
         {
-            best = i;
+            best = j;
         }
     }
     for (i = 0; i < 4; i++)
@@ -1924,22 +1925,22 @@ s32 func_800C4AA8(AvalancheScreen *screen, f32 ticks)
         switch (screen->step)
         {
         case 1:
-            for (i = 0; i < 4; i++)
+            for (j = 0; j < 4; j++)
             {
-                if (screen->inGame[i] == 1 && screen->bigItems[i] != 0)
+                if (screen->inGame[j] == 1 && screen->bigItems[j] != 0)
                 {
                     if (played == 0)
                     {
-                        played = 1;
                         func_8001B838(screen->unk156, 0);
+                        played = 1;
                     }
-                    screen->bigItems[i]--;
-                    screen->bigPoints[i] += 200;
-                    screen->total[i] += 200;
+                    screen->bigItems[j]--;
+                    screen->bigPoints[j] += 200;
+                    screen->total[j] += 200;
+                    func_8005BD0C(screen->bigItemsNode[j]->text, "X %j", screen->bigItems[j]);
+                    func_8005BD0C(screen->bigPointsNode[j]->text, "%j", screen->bigPoints[j]);
+                    func_8005BD0C(screen->totalNode[j]->text, "%j", screen->total[j]);
                     done = 0;
-                    func_8005BD0C(screen->bigItemsNode[i]->text, "X %i", screen->bigItems[i]);
-                    func_8005BD0C(screen->bigPointsNode[i]->text, "%i", screen->bigPoints[i]);
-                    func_8005BD0C(screen->totalNode[i]->text, "%i", screen->total[i]);
                 }
             }
             if (done == 1)
@@ -1954,16 +1955,16 @@ s32 func_800C4AA8(AvalancheScreen *screen, f32 ticks)
                 {
                     if (played == 0)
                     {
-                        played = 1;
                         func_8001B838(screen->unk156, 0);
+                        played = 1;
                     }
                     screen->smallItems[i]--;
                     screen->smallPoints[i] += 100;
                     screen->total[i] += 100;
-                    done = 0;
                     func_8005BD0C(screen->smallItemsNode[i]->text, "X %i", screen->smallItems[i]);
                     func_8005BD0C(screen->smallPointsNode[i]->text, "%i", screen->smallPoints[i]);
                     func_8005BD0C(screen->totalNode[i]->text, "%i", screen->total[i]);
+                    done = 0;
                 }
             }
             if (done == 1)
@@ -1980,16 +1981,16 @@ s32 func_800C4AA8(AvalancheScreen *screen, f32 ticks)
 
                     if (played == 0)
                     {
-                        played = 1;
                         func_8001B838(screen->unk156, 0);
+                        played = 1;
                     }
                     screen->percent[i] = 0;
                     screen->distancePoints[i] += (s32)points;
                     screen->total[i] += (s32)points;
-                    done = 0;
                     func_8005BD0C(screen->percentNode[i]->text, "0%%");
                     func_8005BD0C(screen->distancePointsNode[i]->text, "%i", screen->distancePoints[i]);
                     func_8005BD0C(screen->totalNode[i]->text, "%i", screen->total[i]);
+                    done = 0;
                 }
             }
             if (done == 1)
@@ -2004,8 +2005,8 @@ s32 func_800C4AA8(AvalancheScreen *screen, f32 ticks)
                 {
                     if (played == 0)
                     {
-                        played = 1;
                         func_8001B838(screen->unk156, 0);
+                        played = 1;
                     }
                     done = 0;
                     screen->inGame[i] = 0;

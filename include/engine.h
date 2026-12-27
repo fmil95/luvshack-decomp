@@ -263,6 +263,7 @@ typedef struct
 extern View D_800E08B0;
 extern u16 D_80105188;
 extern s32 D_80105228[4];
+extern s32 D_80105268[4]; /* 1 for a player who is in the game */
 extern s16 D_80106FC0[]; /* sine: 4096 steps, 32000 for 1.0 */
 
 void func_80010000(AnimFrame *, s32);
@@ -452,12 +453,16 @@ void func_80043E68(void);
 s32 func_80043E90(s32);                  /* controller type */
 void func_80045A74(s32);
 u16 func_80045A80(void);                 /* difficulty, 1 to 3 */
+u8 *func_80045018(s16);                 /* entry of a topic: flags first */
+s32 func_80045110(u8 *);                 /* flag 8 of a topic */
 char *func_80045258(s16);                /* title of a topic */
 char *func_800453C4(s16);
 char *func_80045408(s16);                /* text of a question */
 char *func_80045474(s16, s16);           /* text of an answer */
 s32 func_800454C4(s16);                  /* right answer: 1 for left, 0 for right */
-s16 func_80045A9C(void);                 /* topic of the questions */
+s32 func_80045A9C(void);                 /* topic of the questions */
+void func_80045B54(s16);
+void func_80045B70(s16);
 void func_80045B8C(s32);
 s32 func_80045B98(void);        /* minigame */
 void func_80045BA8(u16);                 /* set the number of rounds */
@@ -484,10 +489,12 @@ s32 func_80045EBC(s32); /* 1 if the player is in the game */
 s32 func_80046010(s16);                  /* 1 if the player takes part */
 void func_80046080(s32);
 void func_800460AC(s32);
+void func_800460B8(u8);
 void func_800460D4(s32);                 /* set the bet */
 void func_800460F0(s32);
 s32 func_800460FC(void);
 s32 func_80046188(void);                 /* player whose turn it is */
+s16 func_80046198(void);
 s32 func_800462F0(void);                 /* 1 when paused? */
 void func_80046338(s32);                 /* set the leader */
 f32 func_800531A0(f32);                  /* arc sine */

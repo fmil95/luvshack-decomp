@@ -8,6 +8,7 @@ options:
   compiler: GCC
   asm_path: asm/wheel
   asset_path: assets/wheel
+  extensions_path: tools/splat_ext
   src_path: src/wheel
   build_path: build
   ld_script_path: build/wheel.ld
@@ -25,7 +26,7 @@ options:
   ld_align_segment_vram_end: false
   o_as_suffix: true
   section_order: [".text", ".data", ".rodata", ".bss"]
-  ld_bss_is_noload: true
+  ld_bss_is_noload: false
 segments:
   - name: wheel
     type: code
@@ -33,14 +34,11 @@ segments:
     vram: 0x800C04B0
     subsegments:
       - { start: 0x0, type: data, linker_section_order: .text }  # overlay ID
-      - [0x4, asm]
-      - [0x5CE8, data]
-      - { start: 0xBC04, type: rodata, linker_section_order: .data }  # jump tables
-      - [0xBC28, data]
-      - { start: 0xBC2C, type: rodata, linker_section_order: .data }  # jump tables
-      - [0xBC88, data]
-      - { start: 0xBC8C, type: rodata, linker_section_order: .data }  # jump tables
-      - [0xBEFC, data]
-      - { start: 0xBF14, type: rodata, linker_section_order: .data }  # jump tables
-      - [0xBF74, data]
+      - [0x4, c, screen]
+      - [0x59B4, c, wheel]
+      - [0x5CE8, .data, screen]
+      - [0xBB6C, .data, wheel]
+      - [0xBBFC, .rodata, screen]
+      - [0xBF74, .rodata, wheel]
+      - [0xBF78, .bss, wheel]
   - [0xBF7C]

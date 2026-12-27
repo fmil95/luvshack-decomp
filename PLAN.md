@@ -287,6 +287,11 @@ and `.bss` are in C as well as its code.
   the result to a saved register.
 - A test that leaves a loop and jumps straight to the code after it: `break` inside, then the same test again
   after the loop.
+- A long run of the same small block in a big function is an inlined helper; look for it among the small functions at
+  the end of the file, which are `inline` and sorted by address.
+- `rest = value; rest %= 15;` keeps one register for the remainder, `rest = value % 15;` another one.
+- `sll 16; sra 16` after a conversion to an integer that is then stored in an `s32`: `(s16)` before the assignment.
+- Inside a loop, `Actor *actor = &screen->actors[i];` in the block changes the order of the first instructions.
 - A remainder used more than once (`k % 4`) may be written out each time in the original, without a variable.
 - A function left in assembly is emitted before every plain `inline` function of its file, so the ones
   before it must not be `inline`.
@@ -369,7 +374,7 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 | Order | Target | Why |
 |---|---|---|
-| 1 | `WHEEL`, then by size | Smallest overlays left |
+| 1 | `SPANK`, then `ROUNDUP` | Smallest overlays left |
 | 2 | Overlay loader and file loading in the executable | Path strings make them easy to find |
 | 3 | Engine functions called by many overlays | Their types unlock all the game code |
 | 4 | Remaining minigames, one owner each | Independent, so easy to do in parallel |
@@ -403,7 +408,7 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 ## Next step
 
-`WHEEL.OVL`. Also open: `func_800C3BAC` in `ANAL`, `func_800C1FBC` in `CHICKLOV`, `func_800C5790` in
+`SPANK.OVL`. Also open: `func_800C3BAC` in `ANAL`, `func_800C1FBC` in `CHICKLOV`, `func_800C5790` in
 `SCUZZLE`, `func_800C44A0` in `STAMPEDE`, `func_800C6310` in `FROGTOSS`, and `func_800C04B4`,
 `func_800C215C`, `func_800C35D8` and `func_800C5894` in `PARACHUT`,
 `func_800C2C84` in `BEES`, and `func_800C322C`, `func_800C4DE8`, `func_800C6A00` and

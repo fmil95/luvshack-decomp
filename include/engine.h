@@ -261,6 +261,9 @@ s32 func_80010764(Path *, f32);          /* advance; 1 at either end */
 void func_800107D0(Point *, Path *);     /* current position */
 void func_800108CC(Point *, Path *);     /* current position, slower at the ends */
 void func_800109B8(Swell *, f32, f32, f32); /* set */
+void func_800109E4(Swell *, f32);        /* set the time */
+f32 func_800109EC(Swell *);              /* time */
+f32 func_80010A64(Swell *);              /* current value */
 s32 func_800109F8(Swell *, f32);         /* advance; 1 at either end */
 f32 func_80010A88(Swell *);              /* current value */
 void func_80010E88(Curve *, Point, Point, f32);
@@ -289,6 +292,7 @@ s32 func_80013294(Actor *);              /* current image number */
 void func_800132A0(Actor *, s32);        /* show an image of the animation */
 AnimFrame *func_800132F0(Actor *);       /* current image */
 void func_80013350(Actor *, s16);        /* layer */
+s16 func_80013358(Actor *);              /* layer */
 void func_80013364(Actor *, f32, f32);   /* move */
 void func_80013370(Actor *, Point);      /* move */
 void func_8001338C(Actor *, f32);        /* move to x */
@@ -318,6 +322,7 @@ void func_80013914(Actor *, Box *);      /* where it wraps around */
 void func_8001391C(Actor *, Point *);    /* scroll that it follows */
 void func_80013924(Actor *, s32);
 void func_80013950(Actor *, f32);        /* angle */
+f32 func_80013958(Actor *);              /* angle */
 s32 func_80013A14(Actor *);              /* advance the animation; 1 when it ends */
 void func_80013B40(Actor *, f32 *, f32 *); /* subtract the scroll from a position */
 Actor *func_80013BB0(Actor *, Actor *, s16); /* first of some actors that touches another */
@@ -354,6 +359,7 @@ f32 func_80014C34(Body *);               /* vertical speed */
 void func_80014C80(Body *, f32, f32);
 void func_80014D28(Body *);
 void func_80014D34(Body *, f32);         /* angle */
+f32 func_80014D3C(Body *);               /* angle */
 void func_80014D5C(Body *, f32, f32);
 void func_80015404(World *, s32);
 Body *func_80015554(World *, Actor *);   /* new body for an actor */
@@ -446,8 +452,10 @@ s32 func_800462F0(void);                 /* 1 when paused? */
 void func_80046338(s32);                 /* set the leader */
 f32 func_80056458(f32);                  /* square */
 f32 func_80056478(f32);                  /* square root */
+f64 func_80056608(f64);                  /* round down */
 f32 func_800568B8(f32);                  /* absolute value */
 s32 func_800568F0(s32);                  /* absolute value */
+void func_80053680(f32, f32 *, f32 *);  /* sine and cosine */
 f32 func_80053C24(f32, f32);             /* angle of a point: y, x */
 f32 func_800569F4(f32);                  /* cosine */
 void func_80059B40(void *);

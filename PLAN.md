@@ -206,7 +206,12 @@ after the last `else if` matches, so the original used `space` once more somewhe
 and the original loads it each time. Testing `ticks > 0.0f` first avoids that, but then the tests are
 in the wrong order.
 
-`CARTKONG`, code and data.
+`CARTKONG` and `SNOWFORT`, code and data.
+
+`FROGTOSS`, code and data, except `func_800C6310` (the C is there under `NON_MATCHING`): the instructions are the
+same, but two pairs of registers and stack slots are swapped. Their order comes from the hash table that the compiler
+uses to share values. With 411 buckets instead of our 407 it would be the original one, so the original function
+had about 8 more internal instructions that leave no trace.
 
 Overlays are done from smallest to biggest. An overlay is finished when its `.data`, `.rodata`
 and `.bss` are in C as well as its code.
@@ -301,6 +306,14 @@ and `.bss` are in C as well as its code.
   variable next to the `u32` expression is enough to keep them apart.
 - `a | b | c | constant` is regrouped by the compiler. Two local variables, one for each half, keep the groups.
 - A call with one argument more than the function reads is a parameter that the function ignores.
+- A loop counter that is loaded into one register, tested, and only then copied to its own: there is an `if` with the
+  same test around the `for`.
+- A value computed in a scratch register and then kept for a whole inlined function is an argument of that function.
+- Pointers for arrays set in one loop are prepared in the reverse order of the statements.
+- A loop counter `u16` that is converted to `f32` with a test for negative numbers has a cast: `(f32)i * 90.0f`.
+- `x = a / 2; f(1.0f - x)` and `f(1.0f - a / 2)` differ when `a` is a `? :`: the compiler divides both sides of it.
+- `total = total + a + b` loads `total` first, `total += a + b` loads it last.
+- Registers or stack slots of shared values in the wrong order: compare the "hash value" lines of `cc1 -dG`.
 - `tools/permute.py` keeps the `inline` functions defined above the one being matched. A starting
   score in the thousands for a register swap means that something is missing from `base.c`.
 
@@ -309,7 +322,7 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 | Order | Target | Why |
 |---|---|---|
-| 1 | `SNOWFORT`, then by size | Smallest overlays left. `SNOWFORT` is started: 20 functions differ, see the helpers README |
+| 1 | `PARACHUT`, then by size | Smallest overlays left. `PARACHUT` is started: 22 functions differ, see the helpers README |
 | 2 | Overlay loader and file loading in the executable | Path strings make them easy to find |
 | 3 | Engine functions called by many overlays | Their types unlock all the game code |
 | 4 | Remaining minigames, one owner each | Independent, so easy to do in parallel |
@@ -343,5 +356,5 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 ## Next step
 
-`SNOWFORT.OVL`. Also open: `func_800C3BAC` in `ANAL`, `func_800C1FBC` in `CHICKLOV`, `func_800C5790` in
-`SCUZZLE` and `func_800C44A0` in `STAMPEDE`.
+`PARACHUT.OVL`. Also open: `func_800C3BAC` in `ANAL`, `func_800C1FBC` in `CHICKLOV`, `func_800C5790` in
+`SCUZZLE`, `func_800C44A0` in `STAMPEDE` and `func_800C6310` in `FROGTOSS`.

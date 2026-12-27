@@ -13,7 +13,7 @@
   "theend": {"matched_functions": 11, "total_functions": 11, "matched_code": 1988, "total_code": 1988},
   "credits": {"matched_functions": 21, "total_functions": 21, "matched_code": 3984, "total_code": 3984},
   "roy": {"matched_functions": 28, "total_functions": 28, "matched_code": 11896, "total_code": 11896},
-  "asteroid": {"matched_functions": 0, "total_functions": 62, "matched_code": 0, "total_code": 46320},
+  "asteroid": {"matched_functions": 62, "total_functions": 62, "matched_code": 46320, "total_code": 46320},
   "avalanch": {"matched_functions": 55, "total_functions": 59, "matched_code": 29088, "total_code": 39092},
   "balldrop": {"matched_functions": 31, "total_functions": 31, "matched_code": 25216, "total_code": 25216},
   "beefcake": {"matched_functions": 80, "total_functions": 80, "matched_code": 21768, "total_code": 21768},

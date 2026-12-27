@@ -279,6 +279,14 @@ and `.bss` are in C as well as its code.
   (`&screen->crowd[i]`) instead of keeping an `actor` pointer, or the other way round. In `AVALANCH` this
   fixed eight functions at once.
 - `if (a) return 0; if (b) return 0;`, `a || b` and nested `if`s are not the same once they are inlined.
+- When an outer loop recomputes `i * size` while ours adds to a pointer, the function uses another counter for
+  its simple loops: `j` for those and for the inner loop, `i` only for the outer one.
+- The order in which the counters are declared decides the order of their stack slots.
+- `screen->next++; screen->next %= 5;` gives `lhu` and a sign extension; `(next + 1) % 5` in one statement does not.
+- A value computed for an argument (`speed = cos(a) * v; f(speed)`) needs its variable when the original copies
+  the result to a saved register.
+- A test that leaves a loop and jumps straight to the code after it: `break` inside, then the same test again
+  after the loop.
 - A remainder used more than once (`k % 4`) may be written out each time in the original, without a variable.
 - A function left in assembly is emitted before every plain `inline` function of its file, so the ones
   before it must not be `inline`.
@@ -361,7 +369,7 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 | Order | Target | Why |
 |---|---|---|
-| 1 | `ASTEROID`, then by size | Smallest overlays left |
+| 1 | `WHEEL`, then by size | Smallest overlays left |
 | 2 | Overlay loader and file loading in the executable | Path strings make them easy to find |
 | 3 | Engine functions called by many overlays | Their types unlock all the game code |
 | 4 | Remaining minigames, one owner each | Independent, so easy to do in parallel |
@@ -395,7 +403,7 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 ## Next step
 
-`ASTEROID.OVL`. Also open: `func_800C3BAC` in `ANAL`, `func_800C1FBC` in `CHICKLOV`, `func_800C5790` in
+`WHEEL.OVL`. Also open: `func_800C3BAC` in `ANAL`, `func_800C1FBC` in `CHICKLOV`, `func_800C5790` in
 `SCUZZLE`, `func_800C44A0` in `STAMPEDE`, `func_800C6310` in `FROGTOSS`, and `func_800C04B4`,
 `func_800C215C`, `func_800C35D8` and `func_800C5894` in `PARACHUT`,
 `func_800C2C84` in `BEES`, and `func_800C322C`, `func_800C4DE8`, `func_800C6A00` and

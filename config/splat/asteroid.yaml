@@ -8,6 +8,7 @@ options:
   compiler: GCC
   asm_path: asm/asteroid
   asset_path: assets/asteroid
+  extensions_path: tools/splat_ext
   src_path: src/asteroid
   build_path: build
   ld_script_path: build/asteroid.ld
@@ -25,7 +26,7 @@ options:
   ld_align_segment_vram_end: false
   o_as_suffix: true
   section_order: [".text", ".data", ".rodata", ".bss"]
-  ld_bss_is_noload: true
+  ld_bss_is_noload: false
 segments:
   - name: asteroid
     type: code
@@ -33,10 +34,12 @@ segments:
     vram: 0x800C04B0
     subsegments:
       - { start: 0x0, type: data, linker_section_order: .text }  # overlay ID
-      - [0x4, asm]
-      - [0xB4F4, data]
-      - { start: 0xB634, type: rodata, linker_section_order: .data }  # jump tables
-      - [0xB690, data]
-      - { start: 0xB6A8, type: rodata, linker_section_order: .data }  # jump tables
-      - [0xB6C8, data]
+      - [0x4, c, screen]
+      - [0xA8C0, c, asteroid]
+      - [0xB4F4, .data, screen]
+      - [0xB5A4, .data, asteroid]
+      - [0xB634, .rodata, screen]
+      - [0xB69D, junk]
+      - [0xB6A0, .rodata, asteroid]
+      - [0xB6C8, .bss, screen]
   - [0xB760]

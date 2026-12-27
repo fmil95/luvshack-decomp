@@ -118,11 +118,19 @@ typedef struct
 /* Solid object of the engine that goes with an actor */
 typedef struct Body
 {
-    /* 0x00 */ char pad0[4];
+    /* 0x00 */ s32 unk0;
     /* 0x04 */ Actor *actor;
     /* 0x08 */ f32 unk8;
     /* 0x0C */ Point position;
-    /* 0x14 */ char pad14[0x58];
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ char pad28[0x1C];
+    /* 0x44 */ f32 unk44;
+    /* 0x48 */ f32 unk48;
+    /* 0x4C */ char pad4C[0x20];
     /* 0x6C */ s32 unk6C;
     /* 0x70 */ s32 unk70;
     /* 0x74 */ struct Body *next;
@@ -349,6 +357,7 @@ void func_80013914(Actor *, Box *);      /* where it wraps around */
 void func_8001391C(Actor *, Point *);    /* scroll that it follows */
 void func_80013924(Actor *, s32);
 void func_80013950(Actor *, f32);        /* angle */
+void func_80013964(Actor *, f32, f32);
 f32 func_80013958(Actor *);              /* angle */
 s32 func_80013A14(Actor *);              /* advance the animation; 1 when it ends */
 void func_80013B40(Actor *, f32 *, f32 *); /* subtract the scroll from a position */
@@ -364,6 +373,7 @@ f32 func_80014918(Body *);               /* x */
 f32 func_80014924(Body *);               /* y */
 void func_80014930(Body *, f32 *, f32 *); /* position */
 void func_80014960(Body *, s32);
+s32 func_8001498C(Body *);
 void func_80014998(Body *, f32);
 void func_800149AC(Body *, f32);
 void func_800149C0(Body *, f32);
@@ -386,6 +396,7 @@ f32 func_80014C34(Body *);               /* vertical speed */
 void func_80014C80(Body *, f32, f32);
 void func_80014D28(Body *);
 void func_80014D34(Body *, f32);         /* angle */
+void func_80014D48(Body *, f32);
 f32 func_80014D3C(Body *);               /* angle */
 void func_80014D5C(Body *, f32, f32);
 void func_80015404(World *, s32);
@@ -454,11 +465,13 @@ u16 func_80045BB4(void);
 u16 func_80045BD0(void);
 void func_80045C34(s16, s32);            /* add to the points won */
 void func_80045C5C(s16, s32);            /* set the points won */
+void func_80045D24(s16, s32); /* add to the lives */
 s32 func_80045C78(s16);                  /* points won in the last minigame */
 void func_80045C98(s16, s32);            /* add to the score */
 void func_80045CE8(s16, s32);            /* set the score */
 s32 func_80045D04(s32); /* player's score */
 void func_80045D4C(s16, s32);
+s32 func_80045D68(s16); /* lives */
 void func_80045DEC(s32, s32);            /* set the player's character */
 u16 func_80045E08(s16); /* player's character, 1 to 4 */
 void func_80045E28(u16); /* players who are ready, one bit each */

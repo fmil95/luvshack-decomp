@@ -300,6 +300,8 @@ void func_80011388(Point *, Arc *);     /* current position */
 void func_800114F0(Box *, Node *, Node *); /* box of the second node, as seen from the first */
 s32 func_800116D0(Box *, Box *);         /* 1 if they touch */
 void func_80011624(Box *, f32, f32, f32, f32); /* set */
+f32 func_800117C4(Box *);               /* width */
+f32 func_800117F8(Box *);               /* height */
 void func_80011B48(Actor *, f32 *, f32 *); /* top left corner */
 s32 func_80011C5C(Actor *, Actor *, s32); /* 1 if they touch */
 void func_8001182C(Point *);              /* set to zero */
@@ -410,6 +412,8 @@ void func_80015B2C(View *, f32, f32);
 void func_80016EC4(Point *, f32, f32);   /* set */
 void func_80016ED0(Point *, Point *);    /* add */
 void func_80016F24(Point *, Point *);    /* subtract */
+f32 func_800170A4(Point *, Point *);    /* dot product */
+f32 func_80017144(Point *);             /* length */
 void func_80018474(ShapeSet *);
 void func_800185A8(ShapeSet *);
 void func_800185EC(ShapeSet *, s32, s32 *); /* add images */

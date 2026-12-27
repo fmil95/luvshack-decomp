@@ -375,20 +375,24 @@ and `.bss` are in C as well as its code.
 - `tools/permute.py` ignores stack slots unless it gets `--stack-diffs`: a score of 0 can still differ.
 - `tools/permute.py` keeps the `inline` functions defined above the one being matched. A starting
   score in the thousands for a register swap means that something is missing from `base.c`.
+- A macro with `do { } while (0)` ends a block for the scheduler: what comes before it is not mixed with
+  what comes after it, and equal ends of two cases are only merged up to there.
+- `index + base` in the address code means `table[i][j].x`; `base + index` means a local pointer to the element.
+- `INCLUDE_ASM` goes back to `.text` without telling the compiler. Constants for a function in assembly come
+  after its `INCLUDE_ASM`, or before all of them when two are in a row.
+- The strings of an `inline` function come where it is defined, not where it is called: they show its place.
+- Leftover bytes after a string in the read-only data mark the end of an original source file.
 
 Large movie shape tables listed in `config/shapes.txt` are extracted from the disc into
 `assets/`, and C files `#include` them.
 
 | Order | Target | Why |
 |---|---|---|
-| 1 | `ROUNDUP`, then the rest of `SPANK` | Last overlays left |
+| 1 | The open functions of the overlays (see Next step) | Everything else in them matches |
 | 2 | Overlay loader and file loading in the executable | Path strings make them easy to find |
 | 3 | Engine functions called by many overlays | Their types unlock all the game code |
 | 4 | Remaining minigames, one owner each | Independent, so easy to do in parallel |
 | 5 | Trivia, menus, sound, rest of the executable | Builds on the engine work |
-| 6 | `SPANK`, `ROUNDUP` | Largest files; `SPANK` is mostly data |
-
-`ROUNDUP` has the most code of any overlay, at 139 returns.
 
 ## Phase 5: Data and assets
 
@@ -415,7 +419,9 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 ## Next step
 
-`ROUNDUP.OVL`. Also open: 8 functions of `SPANK` (`04B4`, `19DC`, `2AE0`,
+The main executable, or the open functions of the overlays: 10 functions of
+`ROUNDUP` (`C0CB8`, `C72EC`, `C972C`, `CB23C`, `CB384`, `CB6A8`, `CC254`, `CE0E4`,
+`CEA48`, `D2CC8`; all have C drafts), 8 functions of `SPANK` (`04B4`, `19DC`, `2AE0`,
 `4458`, `5C6C`, `8CE4`, `A4D4`, `A578`; four have no C yet),
 `func_800C3BAC` in `ANAL`, `func_800C1FBC` in `CHICKLOV`, `func_800C5790` in
 `SCUZZLE`, `func_800C44A0` in `STAMPEDE`, `func_800C6310` in `FROGTOSS`, and `func_800C04B4`,

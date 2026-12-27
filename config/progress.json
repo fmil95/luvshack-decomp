@@ -26,7 +26,7 @@
   "parachut": {"matched_functions": 28, "total_functions": 32, "matched_code": 20956, "total_code": 35904},
   "pizza": {"matched_functions": 28, "total_functions": 28, "matched_code": 21516, "total_code": 21516},
   "rodeo": {"matched_functions": 70, "total_functions": 70, "matched_code": 15904, "total_code": 15904},
-  "roundup": {"matched_functions": 0, "total_functions": 127, "matched_code": 0, "total_code": 75864},
+  "roundup": {"matched_functions": 117, "total_functions": 127, "matched_code": 63816, "total_code": 75864},
   "scuzzle": {"matched_functions": 49, "total_functions": 50, "matched_code": 27648, "total_code": 28268},
   "snowfort": {"matched_functions": 48, "total_functions": 48, "matched_code": 33956, "total_code": 33956},
   "soda": {"matched_functions": 54, "total_functions": 54, "matched_code": 17892, "total_code": 17892},

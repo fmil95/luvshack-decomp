@@ -1550,7 +1550,9 @@ void func_800C3858(f32 ticks)
 
 /* Split a text in up to three lines, at the spaces. Each line has its own size.
  * Not matching: the registers of start and space are swapped. Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/anal/nonmatchings/anal", func_800C3BAC);
+#else
 void func_800C3BAC(char *text, s32 font, char **lines, s16 lineCount, s16 *lengths, s16 *widths, s16 *count)
 {
     s16 i;
@@ -1623,8 +1625,6 @@ void func_800C3BAC(char *text, s32 font, char **lines, s16 lineCount, s16 *lengt
     }
     *count = line;
 }
-#else
-INCLUDE_ASM("asm/anal/nonmatchings/anal", func_800C3BAC);
 #endif
 
 /* Show the title and the answers, with a text split in lines */

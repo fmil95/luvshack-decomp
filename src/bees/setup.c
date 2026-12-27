@@ -1547,7 +1547,9 @@ void func_800C29E0(s16 i)
  *
  * Not matching: one argument is loaded in another order.
  * Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/bees/nonmatchings/setup", func_800C2C84);
+#else
 void func_800C2C84(f32 ticks)
 {
     s16 i;
@@ -1607,8 +1609,6 @@ void func_800C2C84(f32 ticks)
         func_800C2F58(player, move, func_80012FD4(&D_800C9570->kids[i].actor, 1, ticks));
     }
 }
-#else
-INCLUDE_ASM("asm/bees/nonmatchings/setup", func_800C2C84);
 #endif
 
 /* Animate a kid */

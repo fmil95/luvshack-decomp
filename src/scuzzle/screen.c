@@ -1918,7 +1918,9 @@ void func_800C5614(f32 x, f32 y, s32 big)
 
 /* Leave a puddle. With no room for it, forget the oldest one
  * Not matching: the registers of the bodies and of `to`. Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/scuzzle/nonmatchings/screen", func_800C5790);
+#else
 void func_800C5790(f32 x, f32 y)
 {
     Effect *effect = NULL;
@@ -1975,8 +1977,6 @@ void func_800C5790(f32 x, f32 y)
     }
     func_8001B838(D_800C7B04->puddleSound, 0);
 }
-#else
-INCLUDE_ASM("asm/scuzzle/nonmatchings/screen", func_800C5790);
 #endif
 
 /* Make some drops. A position of -1 means anywhere in the water */

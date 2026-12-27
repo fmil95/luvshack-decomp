@@ -134,7 +134,10 @@ extern const char D_800C977C[];
 /* Load the images and put everything in its place
  * Not matching: the compiler loads one register earlier in the loop that prepares the things. Build with
  * -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/parachut/nonmatchings/parachut", func_800C04B4);
+const char D_800C959C[] = "";
+#else
 void func_800C04B4(ParachutScreen *screen)
 {
     s32 i;
@@ -326,9 +329,6 @@ void func_800C04B4(ParachutScreen *screen)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/parachut/nonmatchings/parachut", func_800C04B4);
-const char D_800C959C[] = "";
 #endif
 
 /* Load the sounds */
@@ -655,7 +655,12 @@ s32 func_800C1DE8(ParachutScreen *screen, f32 ticks)
 /* Count the results. Returns 0 at the end
  * Not matching: the two registers that hold the addresses of the counts are swapped. Build with -DNON_MATCHING
  * to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/parachut/nonmatchings/parachut", func_800C215C);
+const char D_800C97CC[3] = { 1, 4, 7 };
+const u8 D_800C97D0[4] = { 2, 5, 8, 9 };
+const u8 D_800C97D4[4] = { 0, 1, 2, 3 };
+#else
 s32 func_800C215C(ParachutScreen *screen, f32 ticks)
 {
     char countTexts[3] = { 1, 4, 7 };
@@ -759,11 +764,6 @@ s32 func_800C215C(ParachutScreen *screen, f32 ticks)
     }
     return 1;
 }
-#else
-INCLUDE_ASM("asm/parachut/nonmatchings/parachut", func_800C215C);
-const char D_800C97CC[3] = { 1, 4, 7 };
-const u8 D_800C97D0[4] = { 2, 5, 8, 9 };
-const u8 D_800C97D4[4] = { 0, 1, 2, 3 };
 #endif
 
 /* Update the game */
@@ -1066,7 +1066,9 @@ s32 func_800C33F4(ParachutScreen *screen, f32 ticks)
 /* Create the game
  * Not matching: other registers and stack slots for some constants and addresses of the thing kinds. Build with
  * -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/parachut/nonmatchings/parachut", func_800C35D8);
+#else
 s32 func_800C35D8(Node *root)
 {
     ParachutScreen *screen;
@@ -1479,8 +1481,6 @@ s32 func_800C35D8(Node *root)
     func_8007405C(1);
     return 0;
 }
-#else
-INCLUDE_ASM("asm/parachut/nonmatchings/parachut", func_800C35D8);
 #endif
 
 /* Random number from 0 to a limit */
@@ -1785,7 +1785,14 @@ void func_800C4D88(ParachutScreen *screen, s32 i, f32 ticks)
 /* Update a player
  * Not matching: the compiler keeps the pointer to the sprite numbers in a register at the start of the loop over
  * the boxes. Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/parachut/nonmatchings/parachut", func_800C5894);
+/* The jump table of the states */
+const u32 jtbl_800C97DC[6] __attribute__((aligned(8))) =
+{
+    0x800C607C, 0x800C63BC, 0x800C6B44, 0x800C6CE4, 0x800C703C, 0x800C6EFC
+};
+#else
 void func_800C5894(ParachutScreen *screen, s32 i, f32 ticks)
 {
     s32 zone = 0;
@@ -2187,13 +2194,6 @@ void func_800C5894(ParachutScreen *screen, s32 i, f32 ticks)
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/parachut/nonmatchings/parachut", func_800C5894);
-/* The jump table of the states */
-const u32 jtbl_800C97DC[6] __attribute__((aligned(8))) =
-{
-    0x800C607C, 0x800C63BC, 0x800C6B44, 0x800C6CE4, 0x800C703C, 0x800C6EFC
-};
 #endif
 
 /* Choose random places for the things. Not used */

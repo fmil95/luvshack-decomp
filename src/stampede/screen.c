@@ -1268,7 +1268,9 @@ static inline void Announce(void)
 /* Update a kid
  * Not matching: the compiler shares the address of D_800C7CCC between its three uses, the original does not.
  * Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/stampede/nonmatchings/screen", func_800C44A0);
+#else
 void func_800C44A0(s16 player, f32 ticks)
 {
     Kid *kid = D_800C7F3C->players[player];
@@ -1482,8 +1484,6 @@ void func_800C44A0(s16 player, f32 ticks)
         func_8001B838(kid->sounds[0], 0);
     }
 }
-#else
-INCLUDE_ASM("asm/stampede/nonmatchings/screen", func_800C44A0);
 #endif
 
 /* Advance the jump of a kid */

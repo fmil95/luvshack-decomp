@@ -1885,7 +1885,17 @@ void func_800C44A8(AvalancheScreen *screen, f32 ticks)
  *
  * Not matching: one address is computed before a load instead of after it.
  * Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/avalanch/nonmatchings/screen", func_800C4AA8);
+const char D_800CB888[] = "%i";
+const char D_800CB88C[] = "0%%";
+/* The jump table of the steps */
+const u32 jtbl_800CB894[9] __attribute__((aligned(8))) =
+{
+    0x800C4CAC, 0x800C4DF0, 0x800C4F34, 0x800C5080, 0x800C53BC, 0x800C51CC, 0x800C5258, 0x800C52E4,
+    0x800C5378
+};
+#else
 s32 func_800C4AA8(AvalancheScreen *screen, f32 ticks)
 {
     s32 done = 1;
@@ -2100,16 +2110,6 @@ s32 func_800C4AA8(AvalancheScreen *screen, f32 ticks)
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/avalanch/nonmatchings/screen", func_800C4AA8);
-const char D_800CB888[] = "%i";
-const char D_800CB88C[] = "0%%";
-/* The jump table of the steps */
-const u32 jtbl_800CB894[9] __attribute__((aligned(8))) =
-{
-    0x800C4CAC, 0x800C4DF0, 0x800C4F34, 0x800C5080, 0x800C53BC, 0x800C51CC, 0x800C5258, 0x800C52E4,
-    0x800C5378
-};
 #endif
 
 /* Make a kid jump: 1 off a ramp, 2 with the button */
@@ -2136,7 +2136,9 @@ void func_800C542C(AvalancheScreen *screen, u8 kid, u8 kind)
  *
  * Not matching: stack slots and the two branches of the jump.
  * Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/avalanch/nonmatchings/screen", func_800C556C);
+#else
 void func_800C556C(AvalancheScreen *screen, f32 ticks)
 {
     u8 i;
@@ -2273,8 +2275,6 @@ void func_800C556C(AvalancheScreen *screen, f32 ticks)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/avalanch/nonmatchings/screen", func_800C556C);
 #endif
 
 /* Put a rock at the top of the hill */
@@ -2384,7 +2384,9 @@ void func_800C5CEC(AvalancheScreen *screen, f32 ticks, Rock *rock)
  *
  * Not matching: two registers are swapped, and one constant is loaded again.
  * Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/avalanch/nonmatchings/screen", func_800C60A4);
+#else
 void func_800C60A4(AvalancheScreen *screen, f32 ticks)
 {
     u8 i;
@@ -2561,8 +2563,6 @@ void func_800C60A4(AvalancheScreen *screen, f32 ticks)
         func_80012FD4(&screen->unk8448[i], 0, 0.0f);
     }
 }
-#else
-INCLUDE_ASM("asm/avalanch/nonmatchings/screen", func_800C60A4);
 #endif
 
 /* Update the things on the hill */
@@ -2737,7 +2737,16 @@ s32 func_800C7310(AvalancheScreen *screen, u8 kid, f32 dx, f32 dy)
  *
  * Not matching: two stack slots are swapped.
  * Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/avalanch/nonmatchings/screen", func_800C75B0);
+/* The jump table of the things on the hill */
+const u32 jtbl_800CB914[21] __attribute__((aligned(8))) =
+{
+    0x800C76F4, 0x800C7F58, 0x800C7F58, 0x800C77A4, 0x800C7730, 0x800C7730, 0x800C77A4, 0x800C7868,
+    0x800C788C, 0x800C79A0, 0x800C7F58, 0x800C7F58, 0x800C7CB8, 0x800C7F58, 0x800C7F58, 0x800C7F58,
+    0x800C7B70, 0x800C7F58, 0x800C7F58, 0x800C7F58, 0x800C7E0C
+};
+#else
 void func_800C75B0(AvalancheScreen *screen, f32 ticks, u8 kid)
 {
     Body *body = NULL;
@@ -2878,15 +2887,6 @@ void func_800C75B0(AvalancheScreen *screen, f32 ticks, u8 kid)
         body = func_800C8C14(&screen->kids[kid], body);
     }
 }
-#else
-INCLUDE_ASM("asm/avalanch/nonmatchings/screen", func_800C75B0);
-/* The jump table of the things on the hill */
-const u32 jtbl_800CB914[21] __attribute__((aligned(8))) =
-{
-    0x800C76F4, 0x800C7F58, 0x800C7F58, 0x800C77A4, 0x800C7730, 0x800C7730, 0x800C77A4, 0x800C7868,
-    0x800C788C, 0x800C79A0, 0x800C7F58, 0x800C7F58, 0x800C7CB8, 0x800C7F58, 0x800C7F58, 0x800C7F58,
-    0x800C7B70, 0x800C7F58, 0x800C7F58, 0x800C7F58, 0x800C7E0C
-};
 #endif
 
 /* Move the four that cross the hills behind */

@@ -693,7 +693,15 @@ void func_800C1EA0(ChicklovScreen *screen)
  * Not matching yet. This C does the same as the original; only the instructions of the first
  * "if" and the delay slots of the switch differ. Build with -DNON_MATCHING to use it.
  */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/chicklov/nonmatchings/screen", func_800C1FBC);
+
+/* After the assembly: the compiler must be the one to change section */
+const char D_800C4DCC[] = "ERIC";
+const char D_800C4DD4[] = "STAN";
+const char D_800C4DDC[] = "KYLE";
+const char D_800C4DE4[] = "KENNY";
+#else
 /* Show the name and picture of the player */
 void func_800C1FBC(ChicklovScreen *screen, s16 line)
 {
@@ -760,14 +768,6 @@ void func_800C1FBC(ChicklovScreen *screen, s16 line)
     picture->height = func_80074194(picture->image);
     func_80071584(func_80071748(screen->root, 11), 1);
 }
-#else
-INCLUDE_ASM("asm/chicklov/nonmatchings/screen", func_800C1FBC);
-
-/* After the assembly: the compiler must be the one to change section */
-const char D_800C4DCC[] = "ERIC";
-const char D_800C4DD4[] = "STAN";
-const char D_800C4DDC[] = "KYLE";
-const char D_800C4DE4[] = "KENNY";
 #endif
 
 /* Count the points of a player on the results. Returns 1 while there are some left. */

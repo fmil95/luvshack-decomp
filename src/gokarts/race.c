@@ -782,7 +782,9 @@ void func_800C292C(KartScreen *screen, f32 ticks)
  *
  * Not matching: the address of a table is loaded in another place.
  * Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/gokarts/nonmatchings/race", func_800C322C);
+#else
 void func_800C322C(KartScreen *screen)
 {
     s16 i;
@@ -829,8 +831,6 @@ void func_800C322C(KartScreen *screen)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gokarts/nonmatchings/race", func_800C322C);
 #endif
 
 /* Give the kids nobody chose to the karts of the computer */
@@ -1316,7 +1316,9 @@ void func_800C4B10(KartScreen *screen)
  *
  * Not matching: three stack slots are swapped.
  * Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/gokarts/nonmatchings/race", func_800C4DE8);
+#else
 void func_800C4DE8(KartScreen *screen, f32 ticks)
 {
     s16 i;
@@ -1387,8 +1389,6 @@ void func_800C4DE8(KartScreen *screen, f32 ticks)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gokarts/nonmatchings/race", func_800C4DE8);
 #endif
 
 /* Update everything that moves before and during the race */
@@ -1956,7 +1956,9 @@ s32 func_800C67C0(f32 x, f32 y, f32 x1, f32 y1, f32 x2, f32 y2, f32 normalX, f32
  *
  * Not matching: one address is computed again in the original.
  * Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/gokarts/nonmatchings/race", func_800C6A00);
+#else
 s32 func_800C6A00(KartScreen *screen, s16 i, s32 side, f32 x1, f32 y1, f32 x2, f32 y2)
 {
     Point wall;
@@ -2054,8 +2056,6 @@ s32 func_800C6A00(KartScreen *screen, s16 i, s32 side, f32 x1, f32 y1, f32 x2, f
     }
     return touched;
 }
-#else
-INCLUDE_ASM("asm/gokarts/nonmatchings/race", func_800C6A00);
 #endif
 
 /* Set the first animation of the karts */
@@ -2129,7 +2129,9 @@ s32 func_800C717C(f32 x0, f32 y0, f32 x1, f32 y1, f32 x2, f32 y2, f32 x3, f32 y3
  *
  * Not matching: other saved registers for the parameters.
  * Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/gokarts/nonmatchings/race", func_800C73A4);
+#else
 s32 func_800C73A4(f32 ax, f32 ay, f32 adx, f32 ady, f32 bx, f32 by, f32 bdx, f32 bdy, f32 *x, f32 *y)
 {
     s32 found = 0;
@@ -2145,8 +2147,6 @@ s32 func_800C73A4(f32 ax, f32 ay, f32 adx, f32 ady, f32 bx, f32 by, f32 bdx, f32
     }
     return found;
 }
-#else
-INCLUDE_ASM("asm/gokarts/nonmatchings/race", func_800C73A4);
 #endif
 
 /* Is a point in a box? */

@@ -30,7 +30,7 @@
   "scuzzle": {"matched_functions": 49, "total_functions": 50, "matched_code": 27648, "total_code": 28268},
   "snowfort": {"matched_functions": 48, "total_functions": 48, "matched_code": 33956, "total_code": 33956},
   "soda": {"matched_functions": 54, "total_functions": 54, "matched_code": 17892, "total_code": 17892},
-  "spank": {"matched_functions": 27, "total_functions": 35, "matched_code": 11076, "total_code": 41356},
+  "spank": {"matched_functions": 33, "total_functions": 35, "matched_code": 33708, "total_code": 41356},
   "stampede": {"matched_functions": 64, "total_functions": 65, "matched_code": 28440, "total_code": 30388},
   "tugowar": {"matched_functions": 36, "total_functions": 36, "matched_code": 24576, "total_code": 24576},
   "whack": {"matched_functions": 25, "total_functions": 25, "matched_code": 12208, "total_code": 12208}

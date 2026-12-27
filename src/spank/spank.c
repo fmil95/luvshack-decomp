@@ -53,11 +53,7 @@ s32 func_800CA498(void)
     return 0;
 }
 
-/* Update the game
- *
- * Not matching: two registers are swapped.
- * Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+/* Update the game */
 s32 func_800CA4D4(Event *event, s32 type, s32 time)
 {
     SpankScreen *screen = &D_800CAAB8;
@@ -79,15 +75,8 @@ s32 func_800CA4D4(Event *event, s32 type, s32 time)
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/spank/nonmatchings/spank", func_800CA4D4);
-#endif
 
-/* Update the bonus game
- *
- * Not matching: two registers are swapped.
- * Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+/* Update the bonus game */
 s32 func_800CA578(Event *event, s32 type, s32 time)
 {
     SpankScreen *screen = &D_800CAAB8;
@@ -109,9 +98,6 @@ s32 func_800CA578(Event *event, s32 type, s32 time)
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/spank/nonmatchings/spank", func_800CA578);
-#endif
 
 /* End the bonus game */
 s32 func_800CA61C(void)

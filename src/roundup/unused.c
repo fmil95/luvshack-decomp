@@ -4,7 +4,9 @@
  *
  * Not matching: the original still reads the state for a switch that does nothing.
  * Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/roundup/nonmatchings/unused", func_800D2CC8);
+#else
 void func_800D2CC8(Screen *screen)
 {
     u8 i;
@@ -31,6 +33,4 @@ void func_800D2CC8(Screen *screen)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/roundup/nonmatchings/unused", func_800D2CC8);
 #endif

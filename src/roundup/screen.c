@@ -1109,7 +1109,13 @@ void func_800C0858(Screen *screen)
  *
  * Not matching: the original has two instructions more, in delay slots.
  * Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/roundup/nonmatchings/screen", func_800C0CB8);
+const u32 jtbl_800D3220[6] __attribute__((aligned(8))) =
+{
+    0x800C0D3C, 0x800C0D58, 0x800C0D88, 0x800C0DC8, 0x800C0E50, 0x800C0EB0
+};
+#else
 s32 func_800C0CB8(Screen *screen, Player *player, s16 which)
 {
     s16 id = 0;
@@ -1174,12 +1180,6 @@ s32 func_800C0CB8(Screen *screen, Player *player, s16 which)
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/roundup/nonmatchings/screen", func_800C0CB8);
-const u32 jtbl_800D3220[6] __attribute__((aligned(8))) =
-{
-    0x800C0D3C, 0x800C0D58, 0x800C0D88, 0x800C0DC8, 0x800C0E50, 0x800C0EB0
-};
 #endif
 
 /* Stop the voice of a player */
@@ -3771,7 +3771,12 @@ void func_800C7018(Screen *screen)
  *
  * Not matching: three instructions use another copy of the same address.
  * Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/roundup/nonmatchings/screen", func_800C72EC);
+const u8 D_800D369C[4] = { 1, 4, 7, 10 };
+const u8 D_800D36A0[4] = { 2, 5, 8, 11 };
+const u8 D_800D36A4[4] = { 2, 1, 0, 3 };
+#else
 void func_800C72EC(Screen *screen, s32 ticks)
 {
     u8 countTexts[] = { 1, 4, 7, 10 };
@@ -3852,11 +3857,6 @@ void func_800C72EC(Screen *screen, s32 ticks)
         screen->unk40 -= ticks;
     }
 }
-#else
-INCLUDE_ASM("asm/roundup/nonmatchings/screen", func_800C72EC);
-const u8 D_800D369C[4] = { 1, 4, 7, 10 };
-const u8 D_800D36A0[4] = { 2, 5, 8, 11 };
-const u8 D_800D36A4[4] = { 2, 1, 0, 3 };
 #endif
 
 /* Prepare the players */
@@ -4640,7 +4640,18 @@ void func_800C8CDC(Screen *screen, s32 ticks)
  *
  * Not matching: the original computes i + 1 and i * 128 at the start of the loop.
  * Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/roundup/nonmatchings/screen", func_800C972C);
+const u8 D_800D37F4[16] = { 73, 72, 75, 74, 68, 69, 71, 70, 76, 77, 79, 78, 64, 65, 67, 66 };
+const u8 D_800D3804[4] = { 44, 52, 40, 48 };
+const u8 D_800D3808[4] = { 108, 109, 111, 110 };
+const u8 D_800D380C[4] = { 18, 16, 14, 12 };
+const u8 D_800D3810[4] = { 42, 50, 38, 46 };
+const u8 D_800D3814[8] = { 5, 8, 7, 11, 4, 9, 6, 10 };
+const u8 D_800D381C[4] = { 8, 9, 10, 11 };
+const u8 D_800D3820[4] = { 1, 3, 0, 2 };
+const char D_800D3824[] = "00";
+#else
 void func_800C972C(Screen *screen, Node *sheet)
 {
     u8 parts[4][4] =
@@ -4798,17 +4809,6 @@ void func_800C972C(Screen *screen, Node *sheet)
         func_80013528(actor, 2, 0);
     }
 }
-#else
-INCLUDE_ASM("asm/roundup/nonmatchings/screen", func_800C972C);
-const u8 D_800D37F4[16] = { 73, 72, 75, 74, 68, 69, 71, 70, 76, 77, 79, 78, 64, 65, 67, 66 };
-const u8 D_800D3804[4] = { 44, 52, 40, 48 };
-const u8 D_800D3808[4] = { 108, 109, 111, 110 };
-const u8 D_800D380C[4] = { 18, 16, 14, 12 };
-const u8 D_800D3810[4] = { 42, 50, 38, 46 };
-const u8 D_800D3814[8] = { 5, 8, 7, 11, 4, 9, 6, 10 };
-const u8 D_800D381C[4] = { 8, 9, 10, 11 };
-const u8 D_800D3820[4] = { 1, 3, 0, 2 };
-const char D_800D3824[] = "00";
 #endif
 
 /* Release the pictures and the bodies of the coops */
@@ -5220,7 +5220,19 @@ void func_800CAD40(Screen *screen, Player *player, Motion *motion)
  *
  * Not matching: hit, i and actor are in other registers.
  * Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+const u32 jtbl_800D38E0[12] __attribute__((aligned(8))) =
+{
+    0x800CB324, 0x800CB324, 0x800CB324, 0x800CB2D4, 0x800CB2D4, 0x800CB324, 0x800CB324, 0x800CB324,
+    0x800CB324, 0x800CB348, 0x800CB324, 0x00000000
+};
+const u32 jtbl_800D3910[12] __attribute__((aligned(8))) =
+{
+    0x800CB690, 0x800CB690, 0x800CB690, 0x800CB3D4, 0x800CB3D4, 0x800CB690, 0x800CB690, 0x800CB690,
+    0x800CB580, 0x800CB690, 0x800CB690, 0x00000000
+};
+INCLUDE_ASM("asm/roundup/nonmatchings/screen", func_800CB23C);
+#else
 s32 func_800CB23C(Screen *screen, Player *player, Motion *motion)
 {
     s32 hit = 0;
@@ -5278,25 +5290,15 @@ s32 func_800CB23C(Screen *screen, Player *player, Motion *motion)
     }
     return hit;
 }
-#else
-const u32 jtbl_800D38E0[12] __attribute__((aligned(8))) =
-{
-    0x800CB324, 0x800CB324, 0x800CB324, 0x800CB2D4, 0x800CB2D4, 0x800CB324, 0x800CB324, 0x800CB324,
-    0x800CB324, 0x800CB348, 0x800CB324, 0x00000000
-};
-const u32 jtbl_800D3910[12] __attribute__((aligned(8))) =
-{
-    0x800CB690, 0x800CB690, 0x800CB690, 0x800CB3D4, 0x800CB3D4, 0x800CB690, 0x800CB690, 0x800CB690,
-    0x800CB580, 0x800CB690, 0x800CB690, 0x00000000
-};
-INCLUDE_ASM("asm/roundup/nonmatchings/screen", func_800CB23C);
 #endif
 
 /* A player walks into an open coop: count what they bring.
  *
  * Not matching: three pairs of instructions are swapped.
  * Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/roundup/nonmatchings/screen", func_800CB384);
+#else
 void func_800CB384(Screen *screen, Player *player, Motion *motion)
 {
     Player *other;
@@ -5345,15 +5347,15 @@ void func_800CB384(Screen *screen, Player *player, Motion *motion)
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/roundup/nonmatchings/screen", func_800CB384);
 #endif
 
 /* Is a player at a wall?.
  *
  * Not matching: two addresses are in each other's registers.
  * Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/roundup/nonmatchings/screen", func_800CB6A8);
+#else
 s32 func_800CB6A8(Screen *screen, Player *player, Motion *motion)
 {
     Point corner;
@@ -5481,8 +5483,6 @@ s32 func_800CB6A8(Screen *screen, Player *player, Motion *motion)
     }
     return hit;
 }
-#else
-INCLUDE_ASM("asm/roundup/nonmatchings/screen", func_800CB6A8);
 #endif
 
 /* A player walks into a wall */
@@ -5634,7 +5634,9 @@ s32 func_800CC03C(Screen *screen, Player *player, Motion *motion)
  *
  * Not matching: the constants of the switches are in other registers.
  * Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/roundup/nonmatchings/screen", func_800CC254);
+#else
 void func_800CC254(Screen *screen, Player *player, Motion *motion)
 {
     Player *other = screen->active[player->motion.near[2]];
@@ -5790,8 +5792,6 @@ void func_800CC254(Screen *screen, Player *player, Motion *motion)
         func_800C1BBC(screen, player, other, 3, 3, 1);
     }
 }
-#else
-INCLUDE_ASM("asm/roundup/nonmatchings/screen", func_800CC254);
 #endif
 
 /* Is a player at an egg? */
@@ -5937,7 +5937,9 @@ void func_800CD850(Screen *screen, Player *player, Motion *motion)
  *
  * Not matching: player and actor are in each other's registers.
  * Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/roundup/nonmatchings/screen", func_800CE0E4);
+#else
 s32 func_800CE0E4(Screen *screen, Player *player, Motion *motion)
 {
     s32 hit = 0;
@@ -6009,8 +6011,6 @@ s32 func_800CE0E4(Screen *screen, Player *player, Motion *motion)
     }
     return hit;
 }
-#else
-INCLUDE_ASM("asm/roundup/nonmatchings/screen", func_800CE0E4);
 #endif
 
 /* An egg with legs hits a player */
@@ -6077,7 +6077,9 @@ void func_800CE29C(Screen *screen, Player *player, Motion *motion)
  *
  * Not matching: player and actor are in each other's registers.
  * Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/roundup/nonmatchings/screen", func_800CEA48);
+#else
 s32 func_800CEA48(Screen *screen, Player *player, Motion *motion)
 {
     s32 hit = 0;
@@ -6149,8 +6151,6 @@ s32 func_800CEA48(Screen *screen, Player *player, Motion *motion)
     }
     return hit;
 }
-#else
-INCLUDE_ASM("asm/roundup/nonmatchings/screen", func_800CEA48);
 #endif
 
 /* A chick hits a player */

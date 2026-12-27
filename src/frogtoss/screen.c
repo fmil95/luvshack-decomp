@@ -1735,7 +1735,9 @@ void func_800C5EA8(FrogtossScreen *screen, f32 ticks)
 /* Move the frogs
  * Not matching: the compiler picks other registers for the addresses of the splashes and two stack slots.
  * Build with -DNON_MATCHING to use it. */
-#ifdef NON_MATCHING
+#ifndef NON_MATCHING
+INCLUDE_ASM("asm/frogtoss/nonmatchings/screen", func_800C6310);
+#else
 void func_800C6310(FrogtossScreen *screen, f32 ticks)
 {
     Point position;
@@ -1855,8 +1857,6 @@ void func_800C6310(FrogtossScreen *screen, f32 ticks)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/frogtoss/nonmatchings/screen", func_800C6310);
 #endif
 
 /* Update the power of the machines */

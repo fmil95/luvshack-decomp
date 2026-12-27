@@ -198,6 +198,16 @@ same calls, arguments and memory writes for every hit, character, line and playe
 `NON_MATCHING` too: only the registers of `start` and `space` are swapped. Adding `space++; space--;`
 after the last `else if` matches, so the original used `space` once more somewhere in the loop.
 
+`SCUZZLE`, code and data, except for `func_800C5790`, which leaves a puddle. Its C is under
+`NON_MATCHING`: only registers differ, in the loop that moves the puddles.
+
+`STAMPEDE`, code and data, except for `func_800C44A0`, which updates a kid. Its C is under
+`NON_MATCHING`: the compiler shares the address of the animation `D_800C7CCC` between its three uses,
+and the original loads it each time. Testing `ticks > 0.0f` first avoids that, but then the tests are
+in the wrong order.
+
+`CARTKONG`, code and data.
+
 Overlays are done from smallest to biggest. An overlay is finished when its `.data`, `.rodata`
 and `.bss` are in C as well as its code.
 
@@ -274,6 +284,23 @@ and `.bss` are in C as well as its code.
 - `a += -b` becomes a subtraction. A call to `__negsf2` means that `-b` went through a variable.
 - `i = 0;` before or inside an `if` can matter only in some of the places where the function is
   inlined, so check all of them.
+- When only registers differ, a variable that is set several times may be one variable or several.
+  Try every way to share or split it, loop counters included. This solved most of `SCUZZLE`.
+- A plain `inline` function that is called in one place and inlined in another is defined between them.
+- `x = cond ? a : b` and an `if`/`else` that makes the same call twice give different code.
+- An array element that is read, tested and changed through one address was used through a pointer.
+- `count += x` with a known `count` is folded into one constant; `count -= -x` is not. `func_800C6264` in
+  `STAMPEDE` needed it.
+- A load whose value is never used can come from an `if` with the same call in both branches. `func_800C5C6C`
+  in `STAMPEDE` has one.
+- Swapping the sides of a comparison changes which value is loaded first, and that can change the number of
+  scratch registers in use, so every later load of the function gets another register. `func_800C5824` in
+  `CARTKONG` had 78 different lines and needed only this.
+- The order of the stack slots of spilled variables follows the order of their declarations.
+- An expression used twice and a variable that holds it give two registers with the same value. An `s16`
+  variable next to the `u32` expression is enough to keep them apart.
+- `a | b | c | constant` is regrouped by the compiler. Two local variables, one for each half, keep the groups.
+- A call with one argument more than the function reads is a parameter that the function ignores.
 - `tools/permute.py` keeps the `inline` functions defined above the one being matched. A starting
   score in the thousands for a register swap means that something is missing from `base.c`.
 
@@ -282,7 +309,7 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 | Order | Target | Why |
 |---|---|---|
-| 1 | `SCUZZLE`, `STAMPEDE`, `CARTKONG`, then by size | Smallest overlays left |
+| 1 | `SNOWFORT`, then by size | Smallest overlays left. `SNOWFORT` is started: 20 functions differ, see the helpers README |
 | 2 | Overlay loader and file loading in the executable | Path strings make them easy to find |
 | 3 | Engine functions called by many overlays | Their types unlock all the game code |
 | 4 | Remaining minigames, one owner each | Independent, so easy to do in parallel |
@@ -316,5 +343,5 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 ## Next step
 
-`SCUZZLE.OVL`, then `STAMPEDE.OVL` and `CARTKONG.OVL`. Also open: `func_800C3BAC` in `ANAL` and
-`func_800C1FBC` in `CHICKLOV`.
+`SNOWFORT.OVL`. Also open: `func_800C3BAC` in `ANAL`, `func_800C1FBC` in `CHICKLOV`, `func_800C5790` in
+`SCUZZLE` and `func_800C44A0` in `STAMPEDE`.

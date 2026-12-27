@@ -8,6 +8,7 @@ options:
   compiler: GCC
   asm_path: asm/cartkong
   asset_path: assets/cartkong
+  extensions_path: tools/splat_ext
   src_path: src/cartkong
   build_path: build
   ld_script_path: build/cartkong.ld
@@ -25,7 +26,7 @@ options:
   ld_align_segment_vram_end: false
   o_as_suffix: true
   section_order: [".text", ".data", ".rodata", ".bss"]
-  ld_bss_is_noload: true
+  ld_bss_is_noload: false
 segments:
   - name: cartkong
     type: code
@@ -33,8 +34,11 @@ segments:
     vram: 0x800C04B0
     subsegments:
       - { start: 0x0, type: data, linker_section_order: .text }  # overlay ID
-      - [0x4, asm]
-      - [0x7B38, data]
-      - { start: 0x7ED0, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x7EF8, data]
+      - [0x4, c, screen]
+      - [0x73EC, c, cartkong]
+      - [0x7B38, .data, screen]
+      - [0x7E08, .data, cartkong]
+      - [0x7E98, .rodata, screen]
+      - [0x7EC8, .rodata, cartkong]
+      - [0x7EF8, .bss, screen]
   - [0x8008]

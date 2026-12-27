@@ -99,7 +99,8 @@ typedef struct
     /* 0x1C */ s16 layer;
     /* 0x1E */ char pad1E[0xA];
     /* 0x28 */ Node *node;
-    /* 0x2C */ char pad2C[0xC];
+    /* 0x2C */ f32 width;
+    /* 0x30 */ char pad30[8];
     /* 0x38 */ Point position;
     /* 0x40 */ f32 scaleX;
     /* 0x44 */ f32 scaleY;
@@ -118,7 +119,7 @@ typedef struct
 {
     /* 0x00 */ char pad0[4];
     /* 0x04 */ Actor *actor;
-    /* 0x08 */ char pad8[4];
+    /* 0x08 */ f32 unk8;
     /* 0x0C */ Point position;
     /* 0x14 */ char pad14[0x58];
     /* 0x6C */ s32 unk6C;
@@ -248,11 +249,13 @@ void func_80010098(AnimFrame *, s32, s32, s32);
 void func_8001015C(AnimFrame *);         /* release */
 void func_8001019C(AnimFrame *, s32);
 void func_80010214(Ramp *, f32, f32);     /* set the ends */
+void func_8001023C(Ramp *, f32);          /* set the time */
 s32 func_80010250(Ramp *, f32);          /* advance; 1 at either end */
 f32 func_800102BC(Ramp *);               /* current value */
 f32 func_8001030C(Ramp *);               /* current value, slower at the ends */
 f32 func_800103C0(Ramp *);               /* current value, there and back */
 f32 func_80010474(Ramp *);               /* current value, slower at the ends */
+void func_80010508(Point *, Path *);     /* current position, slower at the end */
 void func_80010710(Path *, Point, Point); /* set the ends */
 s32 func_80010764(Path *, f32);          /* advance; 1 at either end */
 void func_800107D0(Point *, Path *);     /* current position */
@@ -267,18 +270,23 @@ void func_800114F0(Box *, Node *, Node *); /* box of the second node, as seen fr
 void func_80011624(Box *, f32, f32, f32, f32); /* set */
 void func_80011B48(Actor *, f32 *, f32 *); /* top left corner */
 s32 func_80011C5C(Actor *, Actor *, s32); /* 1 if they touch */
+void func_8001182C(Point *);              /* set to zero */
 void func_80011848(Timer *, f32);        /* set the period */
 s32 func_80011858(Timer *, f32);         /* advance; 1 when the period ends */
 void func_800118B4(Actor *, AnimFrame *, Box *, s32);
+s32 func_80012270(Actor *, Actor *, f32, s32); /* 1 if they would touch after moving */
 void func_80012FA4(Actor *, s32, s32);
 void func_80012FCC(Actor *, s32);
 s32 func_80012FD4(Actor *, s32, f32);    /* advance the animation */
 void func_80013044(Actor *, Node *);
+Node *func_800130C4(Actor *);            /* its node */
 void func_800130D0(Actor *);
 void func_8001317C(Actor *);
 void func_80013220(Actor *, Anim *, s32);
 void func_8001326C(Actor *, Anim *);     /* animation to play next */
 Anim *func_80013288(Actor *);            /* current animation */
+s32 func_80013294(Actor *);              /* current image number */
+void func_800132A0(Actor *, s32);        /* show an image of the animation */
 AnimFrame *func_800132F0(Actor *);       /* current image */
 void func_80013350(Actor *, s16);        /* layer */
 void func_80013364(Actor *, f32, f32);   /* move */
@@ -288,6 +296,7 @@ void func_80013394(Actor *, f32);        /* move to y */
 f32 func_8001339C(Actor *);              /* x */
 f32 func_800133A8(Actor *);              /* y */
 void func_800133B4(Actor *, Point *);    /* position */
+void func_800133CC(Actor *, f32 *, f32 *); /* position */
 void func_800133E4(Actor *, f32, f32);   /* scale */
 void func_800133F0(Actor *, f32);        /* horizontal scale */
 void func_800133F8(Actor *, f32);        /* vertical scale */
@@ -300,21 +309,35 @@ void func_800134BC(Actor *, s32);
 s32 func_800134FC(Actor *);              /* 1 if visible */
 void func_80013514(Actor *, s16);        /* box of the actor to use */
 void func_80013528(Actor *, s32, s32);
+s32 func_80013534(Actor *, f32, f32);    /* 1 if its box holds a point */
 s32 func_80013630(Actor *, Actor *, s16); /* mark those of some actors that touch it */
 s32 func_800136D8(Actor *);              /* 1 if marked; clears the mark */
 s16 func_80013894(Actor *);              /* current frame */
 void func_800138A0(Actor *, Actor *, Box *); /* move next to another actor */
+void func_80013914(Actor *, Box *);      /* where it wraps around */
+void func_8001391C(Actor *, Point *);    /* scroll that it follows */
 void func_80013924(Actor *, s32);
 void func_80013950(Actor *, f32);        /* angle */
 s32 func_80013A14(Actor *);              /* advance the animation; 1 when it ends */
+void func_80013B40(Actor *, f32 *, f32 *); /* subtract the scroll from a position */
 Actor *func_80013BB0(Actor *, Actor *, s16); /* first of some actors that touches another */
+s32 func_80014804(Body *);
 void func_80014810(Body *, s32);
 void func_80014818(Body *, f32, f32);    /* move, with its actor */
 void func_80014850(Body *, f32, f32);    /* move, with its actor */
+void func_80014880(Body *, f32);         /* move to x, with its actor */
+void func_800148B0(Body *, f32);         /* move to y, with its actor */
+void func_800148E0(Body *, f32, f32);    /* move, with its actor, forgetting where it was */
+f32 func_80014918(Body *);               /* x */
+f32 func_80014924(Body *);               /* y */
+void func_80014930(Body *, f32 *, f32 *); /* position */
+void func_80014960(Body *, s32);
 void func_80014998(Body *, f32);
 void func_800149AC(Body *, f32);
 void func_800149C0(Body *, f32);
+f32 func_800149C8(Body *);
 void func_800149D4(Body *, f32);
+f32 func_800149DC(Body *);
 void func_800149E8(Body *, f32);
 void func_800149FC(Body *, f32);
 void func_80014A10(Body *, f32);
@@ -327,12 +350,17 @@ void func_80014BF8(Body *, f32);
 void func_80014C00(Body *, f32);
 void func_80014C20(Body *, s32);
 s32 func_80014C28(Body *);
+f32 func_80014C34(Body *);               /* vertical speed */
 void func_80014C80(Body *, f32, f32);
+void func_80014D28(Body *);
+void func_80014D34(Body *, f32);         /* angle */
+void func_80014D5C(Body *, f32, f32);
 void func_80015404(World *, s32);
 Body *func_80015554(World *, Actor *);   /* new body for an actor */
 Body *func_800155BC(World *, Actor *, s32); /* body that touches an actor */
 Body *func_800156EC(World *, Actor *);   /* body of an actor */
 void func_8001572C(World *);             /* release the bodies */
+void func_80015770(World *, Body *);     /* release a body */
 void func_80015B2C(View *, f32, f32);
 void func_80016EC4(Point *, f32, f32);   /* set */
 void func_80016ED0(Point *, Point *);    /* add */
@@ -420,6 +448,7 @@ f32 func_80056458(f32);                  /* square */
 f32 func_80056478(f32);                  /* square root */
 f32 func_800568B8(f32);                  /* absolute value */
 s32 func_800568F0(s32);                  /* absolute value */
+f32 func_80053C24(f32, f32);             /* angle of a point: y, x */
 f32 func_800569F4(f32);                  /* cosine */
 void func_80059B40(void *);
 void *func_80059CE0(s32, char *, s32);
@@ -447,6 +476,7 @@ void func_8007405C(s32);                 /* release a sheet */
 void func_80074154(s32, s32);
 s32 func_80074170(s32);                  /* image width */
 s32 func_80074194(s32);                  /* image height */
+void func_800741DC(s32);                 /* release an image */
 Node *func_800744A0(s32);                /* sheet by number */
 void func_800760B4(s32);
 void func_80076FB4(void);

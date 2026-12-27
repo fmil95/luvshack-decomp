@@ -336,7 +336,7 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 | Order | Target | Why |
 |---|---|---|
-| 1 | `BEES`, then by size | Smallest overlays left |
+| 1 | `BEES`, then by size | Smallest overlays left. `BEES` is started: 22 of its 63 functions match in a draft, not in `src` yet |
 | 2 | Overlay loader and file loading in the executable | Path strings make them easy to find |
 | 3 | Engine functions called by many overlays | Their types unlock all the game code |
 | 4 | Remaining minigames, one owner each | Independent, so easy to do in parallel |

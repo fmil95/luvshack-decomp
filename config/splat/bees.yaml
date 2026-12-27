@@ -8,6 +8,7 @@ options:
   compiler: GCC
   asm_path: asm/bees
   asset_path: assets/bees
+  extensions_path: tools/splat_ext
   src_path: src/bees
   build_path: build
   ld_script_path: build/bees.ld
@@ -25,7 +26,7 @@ options:
   ld_align_segment_vram_end: false
   o_as_suffix: true
   section_order: [".text", ".data", ".rodata", ".bss"]
-  ld_bss_is_noload: true
+  ld_bss_is_noload: false
 segments:
   - name: bees
     type: code
@@ -33,16 +34,13 @@ segments:
     vram: 0x800C04B0
     subsegments:
       - { start: 0x0, type: data, linker_section_order: .text }  # overlay ID
-      - [0x4, asm]
-      - [0x73F0, data]
-      - { start: 0x8F30, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x8F4C, data]
-      - { start: 0x8F50, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x8F7C, data]
-      - { start: 0x8F84, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x8F98, data]
-      - { start: 0x8FF4, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x9018, data]
-      - { start: 0x9020, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x9050, data]
+      - [0x4, c, setup]
+      - [0x2ED8, c, screen]
+      - [0x713C, c, bees]
+      - [0x73F0, .data, setup]
+      - [0x8EA0, .data, bees]
+      - [0x8F30, .rodata, setup]
+      - [0x8F84, .rodata, screen]
+      - [0x9018, .rodata, bees]
+      - [0x9050, .bss, setup]
   - [0x9378]

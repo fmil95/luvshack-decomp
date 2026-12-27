@@ -4,3 +4,4 @@ func_80042F60 = 0x80042F60; // type:func absolute:True
 func_800430C4 = 0x800430C4; // type:func absolute:True
 func_800431F0 = 0x800431F0; // type:func absolute:True
 func_800437F8 = 0x800437F8; // type:func absolute:True
+D_800C9058 = 0x800C9058; // size:0xA0

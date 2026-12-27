@@ -234,7 +234,7 @@ and `.bss` are in C as well as its code.
 ### Where one file ends and the next begins
 
 - Overlays usually have two C files: event callbacks, and the screen itself. `BEEFCAKE` and
-  `TUGOWAR` have one.
+  `TUGOWAR` have one, `BEES` has three. Jump tables that are 4 bytes off point to a missing file boundary.
 - A gap before a multiple of 8 in `.bss` is a file boundary.
 - Gaps between files can hold junk left by the original linker. Mark them `junk` in the splat
   config (`tools/splat_ext/junk.py`), and the linker script restores them from the disc.
@@ -257,6 +257,15 @@ and `.bss` are in C as well as its code.
   pads one.
 - Sound ids and player numbers are `s16` parameters. A wrong prototype shows up as `lw` against
   `lh`, or as a different register.
+- Two neighbouring `s16` fields tested together (`a == 0 && b == 0`) become one `lw`.
+- A pointer declared inside each loop and one shared by all the loops of a function get different
+  registers. The same goes for loop counters, and for one variable used for two lists.
+- `flags & 1`, `& 2`, `& 4` as one `if` chain that lists every case, even one that changes nothing, can fix
+  the registers of the whole function.
+- A table read through a local pointer (`s16 *ids = D_X; ids[i]`) loads its address into another register.
+- An address computed before a call and used after it needs its variable set at the top of the loop.
+- The address of a struct field (`actor = &bee->actor`) is scheduled where it is written: put it after the
+  first call when the original does.
 - A jump table entry for every state, all going to one place, means the cases were listed; there
   may be no `default` at all.
 - Values that the original computes and never uses can still leave a `lui` behind.
@@ -336,7 +345,7 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 | Order | Target | Why |
 |---|---|---|
-| 1 | `BEES`, then by size | Smallest overlays left. `BEES` is started: 22 of its 63 functions match in a draft, not in `src` yet |
+| 1 | `GOKARTS`, then by size | Smallest overlays left |
 | 2 | Overlay loader and file loading in the executable | Path strings make them easy to find |
 | 3 | Engine functions called by many overlays | Their types unlock all the game code |
 | 4 | Remaining minigames, one owner each | Independent, so easy to do in parallel |
@@ -370,6 +379,7 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 ## Next step
 
-`BEES.OVL`. Also open: `func_800C3BAC` in `ANAL`, `func_800C1FBC` in `CHICKLOV`, `func_800C5790` in
+`GOKARTS.OVL`. Also open: `func_800C3BAC` in `ANAL`, `func_800C1FBC` in `CHICKLOV`, `func_800C5790` in
 `SCUZZLE`, `func_800C44A0` in `STAMPEDE`, `func_800C6310` in `FROGTOSS`, and `func_800C04B4`,
-`func_800C215C`, `func_800C35D8` and `func_800C5894` in `PARACHUT`.
+`func_800C215C`, `func_800C35D8` and `func_800C5894` in `PARACHUT`,
+and `func_800C1178`, `func_800C2C84` and `func_800C6294` in `BEES`.

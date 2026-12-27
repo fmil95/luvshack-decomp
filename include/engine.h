@@ -190,6 +190,17 @@ typedef struct
     /* 0x1C */ char pad1C[8];
 } Curve; /* size 0x24 */
 
+/* Part of an ellipse; the angles are in degrees */
+typedef struct
+{
+    /* 0x00 */ f32 angle;
+    /* 0x04 */ f32 from;
+    /* 0x08 */ f32 to;
+    /* 0x0C */ Point center;
+    /* 0x14 */ f32 radiusX;
+    /* 0x18 */ f32 radiusY;
+} Arc; /* size 0x1C */
+
 /* Value that goes from one number to another as time goes from 0 to 1 */
 typedef struct
 {
@@ -270,6 +281,12 @@ f32 func_80010A88(Swell *);              /* current value */
 void func_80010E88(Curve *, Point, Point, f32);
 void func_80010FF4(Point *, Curve *);    /* current position */
 s32 func_80011478(Curve *, f32);         /* advance; 1 at either end */
+f32 func_80010C84(Point, Point);        /* angle of the second point around the first, in degrees */
+void func_80011268(Arc *, Point, f32, f32); /* set the center and the size */
+void func_800112A4(Arc *, f32, f32);    /* set the ends */
+void func_800112B0(Arc *, f32);         /* set the angle */
+s32 func_800112B8(Arc *, f32);          /* advance; 1 at either end */
+void func_80011388(Point *, Arc *);     /* current position */
 void func_800114F0(Box *, Node *, Node *); /* box of the second node, as seen from the first */
 void func_80011624(Box *, f32, f32, f32, f32); /* set */
 void func_80011B48(Actor *, f32 *, f32 *); /* top left corner */
@@ -452,6 +469,7 @@ s32 func_800460FC(void);
 s32 func_80046188(void);                 /* player whose turn it is */
 s32 func_800462F0(void);                 /* 1 when paused? */
 void func_80046338(s32);                 /* set the leader */
+f32 func_800531A0(f32);                  /* arc sine */
 f32 func_80056458(f32);                  /* square */
 f32 func_80056478(f32);                  /* square root */
 f64 func_80056608(f64);                  /* round down */

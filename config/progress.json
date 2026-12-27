@@ -17,7 +17,7 @@
   "avalanch": {"matched_functions": 0, "total_functions": 59, "matched_code": 0, "total_code": 39092},
   "balldrop": {"matched_functions": 31, "total_functions": 31, "matched_code": 25216, "total_code": 25216},
   "beefcake": {"matched_functions": 80, "total_functions": 80, "matched_code": 21768, "total_code": 21768},
-  "bees": {"matched_functions": 0, "total_functions": 63, "matched_code": 0, "total_code": 29676},
+  "bees": {"matched_functions": 60, "total_functions": 63, "matched_code": 27052, "total_code": 29676},
   "cartkong": {"matched_functions": 56, "total_functions": 56, "matched_code": 31540, "total_code": 31540},
   "chicklov": {"matched_functions": 54, "total_functions": 55, "matched_code": 17812, "total_code": 18240},
   "eatthis": {"matched_functions": 60, "total_functions": 60, "matched_code": 24596, "total_code": 24596},

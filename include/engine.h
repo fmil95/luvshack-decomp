@@ -111,7 +111,8 @@ typedef struct
     /* 0x58 */ char pad58[0x5C];
     /* 0xB4 */ s32 visible;
     /* 0xB8 */ s32 unkB8;
-    /* 0xBC */ char padBC[8];
+    /* 0xBC */ struct Box *boxes;
+    /* 0xC0 */ s16 boxCount;
 } Actor; /* size 0xC4 */
 
 /* Solid object of the engine that goes with an actor */
@@ -207,7 +208,7 @@ typedef struct
 } Swell; /* size 0x10 */
 
 /* Edges of a box, relative to some point */
-typedef struct
+typedef struct Box
 {
     /* 0x0 */ f32 left;
     /* 0x4 */ f32 right;
@@ -245,9 +246,9 @@ extern s32 D_80105228[4];
 extern s16 D_80106FC0[]; /* sine: 4096 steps, 32000 for 1.0 */
 
 void func_80010000(AnimFrame *, s32);
-void func_80010098(AnimFrame *, s32, s32, s32);
+void func_80010098(AnimFrame *, s16, s32, s32);
 void func_8001015C(AnimFrame *);         /* release */
-void func_8001019C(AnimFrame *, s32);
+void func_8001019C(AnimFrame *, s16);
 void func_80010214(Ramp *, f32, f32);     /* set the ends */
 void func_8001023C(Ramp *, f32);          /* set the time */
 s32 func_80010250(Ramp *, f32);          /* advance; 1 at either end */
@@ -276,7 +277,7 @@ s32 func_80011C5C(Actor *, Actor *, s32); /* 1 if they touch */
 void func_8001182C(Point *);              /* set to zero */
 void func_80011848(Timer *, f32);        /* set the period */
 s32 func_80011858(Timer *, f32);         /* advance; 1 when the period ends */
-void func_800118B4(Actor *, AnimFrame *, Box *, s32);
+void func_800118B4(Actor *, AnimFrame *, Box *, s16);
 s32 func_80012270(Actor *, Actor *, f32, s32); /* 1 if they would touch after moving */
 void func_80012FA4(Actor *, s32, s32);
 void func_80012FCC(Actor *, s32);
@@ -313,6 +314,7 @@ void func_800134BC(Actor *, s32);
 s32 func_800134FC(Actor *);              /* 1 if visible */
 void func_80013514(Actor *, s16);        /* box of the actor to use */
 void func_80013528(Actor *, s32, s32);
+Actor *func_800136E4(Actor *, Actor **, s16); /* the first of a list that touches it */
 s32 func_80013534(Actor *, f32, f32);    /* 1 if its box holds a point */
 s32 func_80013630(Actor *, Actor *, s16); /* mark those of some actors that touch it */
 s32 func_800136D8(Actor *);              /* 1 if marked; clears the mark */

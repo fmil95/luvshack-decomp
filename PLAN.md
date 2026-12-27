@@ -213,6 +213,11 @@ same, but two pairs of registers and stack slots are swapped. Their order comes 
 uses to share values. With 411 buckets instead of our 407 it would be the original one, so the original function
 had about 8 more internal instructions that leave no trace.
 
+`PARACHUT`, code and data, except four functions (their C is there under `NON_MATCHING`): `func_800C04B4` (one load is
+scheduled earlier in the loop over the thing kinds), `func_800C215C` (two registers swapped), `func_800C35D8` (the
+order of some constants and addresses; the original fills the tables with a running `i`) and `func_800C5894` (the
+compiler keeps `screen->spriteIndex` in a register at the start of the loop over the boxes).
+
 Overlays are done from smallest to biggest. An overlay is finished when its `.data`, `.rodata`
 and `.bss` are in C as well as its code.
 
@@ -314,6 +319,15 @@ and `.bss` are in C as well as its code.
 - `x = a / 2; f(1.0f - x)` and `f(1.0f - a / 2)` differ when `a` is a `? :`: the compiler divides both sides of it.
 - `total = total + a + b` loads `total` first, `total += a + b` loads it last.
 - Registers or stack slots of shared values in the wrong order: compare the "hash value" lines of `cc1 -dG`.
+- A loop variable shared with an earlier loop takes other registers than one of its own. Try to split and to join
+  variables: a value that is set in several places is not combined with its uses.
+- The same constant used as a call argument and in a calculation is moved out of the loop. Setting a variable to it
+  first (`x = 0.1f; x = f(x);`) keeps it inside.
+- `call() + table[i]` and `table[i] + call()` load the table before or after the call. If the index is not read
+  again after the call, it was in a variable.
+- A table filled with the constants 1, 6, 7, 27... in one register was filled with `i++` between the entries.
+- A pointer to an element (`row = table[i]`) gives other address code than `table[i][k]`.
+- `tools/permute.py` ignores stack slots unless it gets `--stack-diffs`: a score of 0 can still differ.
 - `tools/permute.py` keeps the `inline` functions defined above the one being matched. A starting
   score in the thousands for a register swap means that something is missing from `base.c`.
 
@@ -322,7 +336,7 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 | Order | Target | Why |
 |---|---|---|
-| 1 | `PARACHUT`, then by size | Smallest overlays left. `PARACHUT` is started: 22 functions differ, see the helpers README |
+| 1 | `BEES`, then by size | Smallest overlays left |
 | 2 | Overlay loader and file loading in the executable | Path strings make them easy to find |
 | 3 | Engine functions called by many overlays | Their types unlock all the game code |
 | 4 | Remaining minigames, one owner each | Independent, so easy to do in parallel |
@@ -356,5 +370,6 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 ## Next step
 
-`PARACHUT.OVL`. Also open: `func_800C3BAC` in `ANAL`, `func_800C1FBC` in `CHICKLOV`, `func_800C5790` in
-`SCUZZLE`, `func_800C44A0` in `STAMPEDE` and `func_800C6310` in `FROGTOSS`.
+`BEES.OVL`. Also open: `func_800C3BAC` in `ANAL`, `func_800C1FBC` in `CHICKLOV`, `func_800C5790` in
+`SCUZZLE`, `func_800C44A0` in `STAMPEDE`, `func_800C6310` in `FROGTOSS`, and `func_800C04B4`,
+`func_800C215C`, `func_800C35D8` and `func_800C5894` in `PARACHUT`.

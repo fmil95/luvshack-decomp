@@ -23,7 +23,7 @@
   "eatthis": {"matched_functions": 60, "total_functions": 60, "matched_code": 24596, "total_code": 24596},
   "frogtoss": {"matched_functions": 67, "total_functions": 68, "matched_code": 31460, "total_code": 34484},
   "gokarts": {"matched_functions": 0, "total_functions": 58, "matched_code": 0, "total_code": 38700},
-  "parachut": {"matched_functions": 0, "total_functions": 32, "matched_code": 0, "total_code": 35904},
+  "parachut": {"matched_functions": 28, "total_functions": 32, "matched_code": 20956, "total_code": 35904},
   "pizza": {"matched_functions": 28, "total_functions": 28, "matched_code": 21516, "total_code": 21516},
   "rodeo": {"matched_functions": 70, "total_functions": 70, "matched_code": 15904, "total_code": 15904},
   "roundup": {"matched_functions": 0, "total_functions": 127, "matched_code": 0, "total_code": 75864},

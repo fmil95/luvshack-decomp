@@ -222,6 +222,8 @@ segments:
       - [0x5DEAC, asm, psyq/libsn/_udivdi3]
       - [0x5DECC, asm, psyq/libsn/_udivmod]
       - [0x5E4DC, asm]
+      - [0x6058C, c, profile]
+      - [0x60A6C, asm]
       - [0x61D58, c, node]
       - [0x62860, asm]
       - [0x646C0, c, image]

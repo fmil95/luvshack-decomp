@@ -443,6 +443,7 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 | `console` | Text screen for messages: grid of letters, printing, big letters |
 | `camera` | Camera: moving and turning it, views of the world, what is visible, projection of points |
 | `display` | Start of the screen, change of picture, camera for the geometry chip, time of each picture |
+| `library` | Copy of memory, number from a text, parts of a path, quicksort, binary search |
 | `pads` | Controllers and multitap: connections, buttons, sticks |
 | `queue` | Waiting events, sorted by time |
 | `geometry` | Matrices for the geometry chip, lists of things to draw, start of the program, small letters |

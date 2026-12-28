@@ -164,6 +164,8 @@ segments:
       - [0x48DB0, asm, psyq/libmath/ledf2]
       - [0x48E90, asm, psyq/libmath/nedf2]
       - [0x48EE0, asm]
+      - [0x4A334, c, memory]
+      - [0x4A81C, asm]
       - [0x4BA24, c, text]
       - [0x4C9A8, asm]
       - [0x4F08C, asm, psyq/libgpu/font]

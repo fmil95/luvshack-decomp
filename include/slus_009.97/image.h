@@ -80,17 +80,38 @@ typedef struct
 
 typedef struct
 {
-    /* 0x00 */ char pad0[8];
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ s32 id;
     /* 0x08 */ Node *focus;
     /* 0x0C */ char padC[0x10];
 } Screen; /* size 0x1C */
 
+typedef void (*DrawFunc)(Node *, Draw);
+
 typedef struct
 {
-    /* 0x0 */ s32 unk0;
-    /* 0x4 */ s32 current;
-    /* 0x8 */ s32 unk8;
-    /* 0xC */ Screen *screens;
+    /* 0x00 */ s32 layer;
+    /* 0x04 */ s32 unk4[2];
+    /* 0x0C */ DrawFunc func;
+    /* 0x10 */ s32 unk10;
+} Drawer; /* size 0x14 */
+
+typedef struct
+{
+    /* 0x000 */ s32 unk0;
+    /* 0x004 */ s32 current;
+    /* 0x008 */ s32 unk8;
+    /* 0x00C */ Screen *screens;
+    /* 0x010 */ s32 unk10;
+    /* 0x014 */ s32 unk14;
+    /* 0x018 */ s32 unk18;
+    /* 0x01C */ Drawer drawers[64];
+    /* 0x51C */ s32 unk51C;
+    /* 0x520 */ s32 unk520;
+    /* 0x524 */ u32 time;
+    /* 0x528 */ s32 unk528[3];
+    /* 0x534 */ s32 x;
+    /* 0x538 */ s32 y;
 } Screens;
 
 void func_8006E238(Image *);

@@ -41,7 +41,7 @@ void func_8001B3E4(SoundSystem *);
 void func_8001B64C(char *);
 s32 func_800445B8(void);
 void *func_8005BEEC(char *, char *);       /* fopen */
-s32 func_8005BF14(void *);                 /* fclose */
+void func_8005BF14(void *);                /* fclose */
 s32 func_8005BF3C(void *, s32, s32, void *); /* fread */
 s32 func_8005BFDC(void *, s32, s32);       /* fseek */
 s32 func_8005C004(void *);                 /* ftell */

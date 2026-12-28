@@ -1,0 +1,47 @@
+#ifndef INPUT_H
+#define INPUT_H
+
+#include "engine.h"
+
+#include "slus_009.97/events.h"
+
+/* Key of a controller and the event that it causes */
+typedef struct
+{
+    /* 0x0 */ s32 key;
+    /* 0x4 */ s32 event;
+} KeyEvent; /* size 0x8 */
+
+/* Something that happened on a controller */
+typedef struct
+{
+    /* 0x0 */ u16 device;
+    /* 0x2 */ u16 port;
+    /* 0x4 */ s16 kind; /* 0: a character, 1: a button, 2 to 4: a stick */
+    /* 0x6 */ s16 key;
+    /* 0x8 */ s32 unk8;
+    /* 0xC */ s16 value;
+} Press;
+
+typedef struct
+{
+    /* 0x000 */ s32 (*filter)(void); /* returns 1 to drop an event */
+    /* 0x004 */ s32 unk4[3];
+    /* 0x010 */ KeyEvent *keys;
+    /* 0x014 */ char pad14[0xDA8];
+} Input; /* size 0xDBC */
+
+void func_80077864(Press *);
+void func_80077CB4(Press *);
+
+extern char D_8007F99C;
+extern KeyEvent D_800C03E0[];
+extern Input *D_80111A40;
+
+void func_80077F1C(Press *);
+void func_80078020(s32 (*)(void));
+void func_80078030(void);
+void func_80078088(void);
+s32 func_800780B8(void);
+
+#endif

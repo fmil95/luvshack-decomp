@@ -194,7 +194,7 @@ u16 func_8006E38C(Texture *texture)
     return texture->format;
 }
 
-void func_8006E398(void)
+void func_8006E398(s32 arg0, s32 arg1)
 {
 }
 

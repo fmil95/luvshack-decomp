@@ -65,3 +65,9 @@ void func_80015C9C(Grid *grid, void **start, s32 *size)
     *start = grid;
     *size = grid->width * grid->height + 8;
 }
+
+u8 *func_80015CC0(Grid *grid, s32 *size)
+{
+    *size = grid->width * grid->height;
+    return grid->data;
+}

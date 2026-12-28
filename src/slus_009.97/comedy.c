@@ -107,7 +107,7 @@ void func_8003F670(f32 elapsed)
                 D_80104FD4->phase = 2;
                 state->frame = 0;
                 state->flags = 1;
-                state->cues->unk0 = 1;
+                state->cues->frame = 1;
                 D_80104FD4->time = 400.0f;
             }
             else

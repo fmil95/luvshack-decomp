@@ -978,3 +978,22 @@ Actor *func_80013BB0(Actor *actor, Actor *others, s16 count)
     }
     return NULL;
 }
+
+s32 func_80013C60(Actor *actor, Actor *others, s16 count)
+{
+    s32 touched = 0;
+    s16 i;
+
+    if (!actor->solid)
+    {
+        return 0;
+    }
+    for (i = 0; i < count; i++)
+    {
+        if (&others[i] != actor)
+        {
+            touched |= func_80011C5C(actor, &others[i], 1);
+        }
+    }
+    return touched;
+}

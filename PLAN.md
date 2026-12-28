@@ -429,7 +429,11 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 | Files | What they do |
 |---|---|
 | `frame`, `path`, `box`, `timer`, `actor`, `body`, `world`, `view`, `point` | Moving figures: frames, animations, paths, physics |
-| `movie`, `sound` | Movie playback calls and sound calls that the overlays use |
+| `movie`, `sound` | Movies: drawing and playback calls; sound calls that the overlays use |
+| `figure`, `crowd` | Drawing of one actor, and of all the bodies of a node |
+| `mosaic` | Pictures larger than a texture, cut in tiles and drawn with any corners |
+| `loading` | Round picture that fills up while a file loads |
+| `sorting` | Quicksort for items of any size |
 | `start`, `run`, `clock`, `profile`, `memory` | Start of the program, main loop that loads an overlay and runs it, timing, heap |
 | `legal`, `acclaim`, `comedy`, `movement`, `nopad`, `timeout` | Screens inside the executable |
 | `quiz` | Small functions of the question screen; its large ones come right before, from 0x80032DE4 |
@@ -453,7 +457,7 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 | `files` | Reading of files from the disc through a queue of requests, with interrupts |
 | `maths` | Logarithm, sines, angles, vectors, and 4x4 matrices with the position in the last row |
 
-Open functions, with C after their `INCLUDE_ASM`: `func_8001B838` (sound), `func_8007026C` (node, draws a picture:
+Open functions, with C after their `INCLUDE_ASM`: `func_8001769C` (crowd: two registers), `func_8001B838` (sound), `func_8007026C` (node, draws a picture:
 registers), `func_80071BFC` (node, swaps two list entries), `func_800421D8` (run, main loop: two registers), `func_8005BA18` (text, checksum), `func_80062890` (camera),
 `func_8006487C` (files), `func_80068E38` (pads), `func_8006C894` (queue), `func_8006E924` (vram: registers),
 `func_80058910`, `func_80058D08`, `func_80059730` and `func_800599C4` (memory), `func_80050564` and `func_8005066C`

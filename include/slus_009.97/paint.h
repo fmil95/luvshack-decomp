@@ -8,6 +8,15 @@
 #include "slus_009.97/profile.h"
 #include "slus_009.97/texture.h"
 
+/* Swap two numbers */
+#define SWAP(a, b)       \
+    {                    \
+        f32 other = (a); \
+                         \
+        (a) = (b);       \
+        (b) = other;     \
+    }
+
 /* How to draw, see func_80066F68 */
 typedef struct
 {
@@ -27,6 +36,11 @@ typedef struct
     /* 0x4 */ s16 z;
     /* 0x6 */ s16 pad;
 } ScreenPoint; /* size 0x8 */
+
+typedef struct
+{
+    Corner corners[4];
+} Quad; /* size 0x40 */
 
 typedef struct
 {
@@ -58,7 +72,7 @@ void func_80067430(Corner *, s32, s16 (*)[3], s32);
 void func_8006790C(Corner *, s32, s16 (*)[3], s32);
 void func_80067E08(f32, f32, f32, f32, f32, u32);
 void func_80068200(f32, f32, f32, f32, f32, u32, u32, u32, u32);
-void func_800684E8(Texture *);
+void func_800684E8(void *);           /* picture to draw with */
 void func_80068514(Matrix *);
 s32 func_80068548(void);
 void func_80068550(Corner *, f32, f32, f32, f32, f32, u32);

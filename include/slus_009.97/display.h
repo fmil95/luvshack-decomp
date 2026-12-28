@@ -17,7 +17,7 @@ typedef struct
     /* 0x1B */ u8 blue;
     /* 0x1C */ u8 unk1C[0x40];
     /* 0x5C */ u8 show[0x14];
-} Screen; /* size 0x70 */
+} FrameBuffer; /* size 0x70 */
 
 typedef struct
 {
@@ -25,7 +25,7 @@ typedef struct
     /* 0x2 */ s16 y;
     /* 0x4 */ s16 width;
     /* 0x6 */ s16 height;
-} Area; /* size 0x8 */
+} ScreenArea; /* size 0x8 */
 
 /* Matrix with whole numbers for the geometry chip */
 typedef struct
@@ -70,10 +70,10 @@ void func_8006D370(s32, s32, u8 *, s32);
 void func_8006D46C(void);
 void func_8006FD8C(void);
 
-extern Area D_8007F0CC; /* all the video memory */
+extern ScreenArea D_8007F0CC; /* all the video memory */
 extern f64 D_800BEA50; /* time of the last picture */
 extern f64 D_800BEA58; /* time of the start */
-extern Screen *D_800BEA60; /* the one shown */
+extern FrameBuffer *D_800BEA60; /* the one shown */
 extern s32 D_800BEA64;
 extern void (*D_800BF608)(void);
 extern f64 D_80109410[]; /* time of the last pictures */
@@ -81,13 +81,13 @@ extern s32 D_80109450;
 extern u32 D_80109458; /* size of the screen */
 extern u32 D_8010945C;
 extern Camera D_80109468;
-extern Area D_801095F0; /* part in use */
+extern ScreenArea D_801095F0; /* part in use */
 extern u32 *D_801095F8; /* list of things to draw */
 extern s16 D_801095FC; /* scale */
 extern s16 D_801095FE;
 extern GteMatrix D_80109600;
 extern u32 *D_80109620; /* list for the things in front */
-extern Screen D_80109628[];
+extern FrameBuffer D_80109628[];
 extern s32 D_80109708; /* size of the list */
 extern u32 *D_8010970C;
 

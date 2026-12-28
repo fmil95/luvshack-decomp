@@ -50,6 +50,6 @@ void func_8006E36C(void);
 u16 func_8006E374(Texture *);
 u16 func_8006E380(Texture *);
 u16 func_8006E38C(Texture *);
-void func_8006E398(void);
+void func_8006E398(s32, s32);
 
 #endif

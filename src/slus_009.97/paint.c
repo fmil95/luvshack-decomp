@@ -499,7 +499,7 @@ void func_80068200(f32 x, f32 y, f32 z, f32 width, f32 height, u32 color0, u32 c
     }
 }
 
-void func_800684E8(Texture *texture)
+void func_800684E8(void *texture)
 {
     D_8010E7B0 = texture;
     if (texture != NULL)

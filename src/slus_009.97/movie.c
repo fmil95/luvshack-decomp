@@ -21,6 +21,160 @@ static inline void AddImage(ShapeSet *set, u16 id)
     set->id = id;
 }
 
+/* From 1/1024 of the screen to pixels */
+#define PIXELS(part, size) ((s32)((s32)(((s64)((part) * 4) * (size)) >> 16) * (1.0f / 65536.0f) + 0.5f))
+
+void func_80017C44(Movie *movie, Draw draw)
+{
+    MovieState *state;
+    Corner corners[4];
+    u32 end;
+    s32 x;
+    s32 y;
+
+    func_8005E75C();
+    func_80066F68(0x53333);
+    state = movie->state;
+    if (state == NULL)
+    {
+        return;
+    }
+    if (state->moved == 1)
+    {
+        x = movie->x;
+        y = movie->y;
+    }
+    else
+    {
+        x = 0;
+        y = 0;
+    }
+    if (state->flags != 0)
+    {
+        Cue *cue;
+        u32 i;
+        u32 start;
+
+        if (state->cues != NULL && D_8007FA3C != state->frame)
+        {
+            for (cue = state->cues; cue->type != 0; cue++)
+            {
+                if (cue->frame == state->frame && cue->type == 1)
+                {
+                    CueSound *sound;
+
+                    for (sound = state->sounds; sound->id != 0xDEADBEEF; sound++)
+                    {
+                        if (cue->id == sound->id)
+                        {
+                            func_8001B838(sound->sound, 0);
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        if (state->frame == 0)
+        {
+            start = 0;
+        }
+        else
+        {
+            start = (u16)state->ends[state->frame - 1];
+        }
+        end = (u16)state->ends[state->frame];
+        for (i = start; i < end; i++)
+        {
+            Shape *shape = &state->frames[i];
+            s32 image;
+            f32 left;
+            f32 top;
+
+            if (state->mouths != NULL)
+            {
+                if (shape->image == state->firstMouth)
+                {
+                    image = state->mouths[(s32)state->mouthTime].first;
+                }
+                else if (shape->image == state->secondMouth)
+                {
+                    image = state->mouths[(s32)state->mouthTime].second;
+                }
+                else
+                {
+                    image = shape->image;
+                }
+            }
+            else
+            {
+                image = shape->image;
+            }
+            left = PIXELS(shape->points[0][0], D_800E0CD8) + x;
+            top = PIXELS(shape->points[0][1], D_800E08C0) + y;
+            func_80068550(&corners[0], left, top, 0.0f, 0.0f, 0.0f, -1);
+            left = PIXELS(shape->points[1][0], D_800E0CD8) + x;
+            top = PIXELS(shape->points[1][1], D_800E08C0) + y;
+            func_80068550(&corners[1], left, top, 0.0f, 1.0f, 0.0f, -1);
+            left = PIXELS(shape->points[2][0], D_800E0CD8) + x;
+            top = PIXELS(shape->points[2][1], D_800E08C0) + y;
+            func_80068550(&corners[2], left, top, 0.0f, 1.0f, 1.0f, -1);
+            left = PIXELS(shape->points[3][0], D_800E0CD8) + x;
+            top = PIXELS(shape->points[3][1], D_800E08C0) + y;
+            func_80068550(&corners[3], left, top, 0.0f, 0.0f, 1.0f, -1);
+            func_800684E8((void *)func_80074154(image, 2));
+            func_80067430(corners, 4, D_8007FA40, 2);
+        }
+    }
+    D_8007FA3C = state->frame;
+    if (!func_800462F0())
+    {
+        if (state->flags & 2)
+        {
+            f64 now = func_8005C180();
+
+            state->time = (now - state->start) * state->frameTime;
+            state->frame = state->time;
+            if (state->frame > state->frameCount)
+            {
+                if (!state->once)
+                {
+                    state->time = 0.0;
+                    state->frame = 0;
+                    state->start = now;
+                    state->flags |= 4;
+                }
+                else
+                {
+                    state->frame = state->frameCount;
+                    state->start = now;
+                    state->flags = (state->flags & ~2) | 1;
+                    state->time = state->frameCount;
+                }
+            }
+        }
+        if (state->mouths != NULL)
+        {
+            f64 now = func_8005C180();
+
+            state->mouthTime += (now - state->mouthStart) * state->frameTime;
+            if ((u32)state->mouthTime >= state->mouthCount)
+            {
+                if (state->mouthRepeats)
+                {
+                    state->mouthTime = 0.0;
+                }
+                else
+                {
+                    state->mouths = NULL;
+                    state->mouthTime = 0.0;
+                }
+            }
+            state->mouthStart = now;
+        }
+    }
+    func_8005E76C();
+}
+
 void func_80018474(ShapeSet *set)
 {
     func_8005B888(set, 0, sizeof(ShapeSet));
@@ -110,31 +264,31 @@ s32 func_80018754(Movie *movie)
     return ended != 0;
 }
 
-static inline void Play(Movie *movie, Shape *frames, f32 speed, s16 *unk8, u16 frameCount, u16 unk60, s32 unk44)
+static inline void Play(Movie *movie, Shape *frames, f32 speed, s16 *ends, u16 frameCount, u16 once, s32 moved)
 {
     MovieState *state = movie->state;
 
-    state->unk60 = unk60;
+    state->once = once;
     state->time = 0.0;
     state->frames = frames;
-    state->unk8 = unk8;
+    state->ends = ends;
     state->frame = 0;
     state->frameCount = frameCount;
     state->flags = 2;
     state->frameTime = 1.0f / speed;
-    state->unk44 = unk44;
+    state->moved = moved;
     state->start = func_8005C180();
     state->cues = NULL;
 }
 
-void func_80018778(Movie *movie, Shape *frames, f32 speed, s16 *unk8, s32 frameCount, s32 unk60, s32 unk44)
+void func_80018778(Movie *movie, Shape *frames, f32 speed, s16 *ends, s32 frameCount, s32 once, s32 moved)
 {
-    Play(movie, frames, speed, unk8, frameCount, unk60, unk44);
+    Play(movie, frames, speed, ends, frameCount, once, moved);
 }
 
 s16 *func_800187FC(Movie *movie)
 {
-    return movie->state->unk8;
+    return movie->state->ends;
 }
 
 void func_80018810(Movie *movie, Cue *cues)
@@ -181,17 +335,17 @@ u16 func_80018930(Movie *movie)
     return state->frame;
 }
 
-void func_80018954(Movie *movie, Mouth *mouths, s32 x, s32 y, s32 unk28)
+void func_80018954(Movie *movie, Mouth *mouths, s32 first, s32 second, s32 repeats)
 {
     MovieState *state = movie->state;
     s32 *word;
     u32 count = 0;
 
     state->mouthTime = 0.0;
-    state->mouthX = x;
-    state->mouthY = y;
+    state->firstMouth = first;
+    state->secondMouth = second;
     state->mouths = mouths;
-    state->unk28 = unk28;
+    state->mouthRepeats = repeats;
     state->mouthStart = func_8005C180();
     for (word = (s32 *)mouths; *word != 0; count++)
     {
@@ -225,4 +379,28 @@ void func_80018B64(Movie *movie)
 
     state->mouthTime = 0.0;
     state->mouths = NULL;
+}
+
+s32 func_80018B80(Node *node, s32 type, s32 arg2, s32 arg3, s32 arg4)
+{
+    s32 i;
+
+    for (i = 0; D_8007FA4C[i].func != NULL; i++)
+    {
+        if (D_8007FA4C[i].type == type && (D_8007FA4C[i].id == node->id || D_8007FA4C[i].id == ANY_ID))
+        {
+            return D_8007FA4C[i].func((Event *)node, type, arg2, arg3, arg4);
+        }
+    }
+    return 0;
+}
+
+s32 func_80018C1C(Movie *movie, s32 type, s32 arg2, s32 arg3, s32 arg4)
+{
+    if (movie->state->sounds != NULL)
+    {
+        func_80059B40(movie->state->sounds);
+    }
+    func_80059B40(movie->state);
+    return 0;
 }

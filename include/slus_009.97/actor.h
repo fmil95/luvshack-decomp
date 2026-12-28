@@ -30,6 +30,6 @@ void func_80013988(Actor *);
 void func_80013AB8(Actor *);              /* move by its speed */
 void func_80013B14(Actor *, Anim *);      /* start an animation */
 void func_8005E84C(s32);
-void func_80068550(Corner *, f32, f32, f32, f32, f32, s32); /* set */
+void func_80068550(Corner *, f32, f32, f32, f32, f32, u32); /* set */
 
 #endif

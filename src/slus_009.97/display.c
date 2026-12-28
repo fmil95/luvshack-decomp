@@ -44,7 +44,7 @@ f64 func_8005E000(void)
 
 s32 func_8005E03C(s32 width, s32 height, s32 colors, s32 memory)
 {
-    Area all = D_8007F0CC;
+    ScreenArea all = D_8007F0CC;
     char pad[STACK_PAD(all)];
 
     ResetCallback();
@@ -80,7 +80,7 @@ s32 func_8005E03C(s32 width, s32 height, s32 colors, s32 memory)
 
 void func_8005E264(void)
 {
-    Screen *next = D_800BEA60 == &D_80109628[0] ? &D_80109628[1] : &D_80109628[0];
+    FrameBuffer *next = D_800BEA60 == &D_80109628[0] ? &D_80109628[1] : &D_80109628[0];
 
     DrawSync(0);
     VSync(0);

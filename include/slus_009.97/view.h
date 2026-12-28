@@ -26,5 +26,6 @@ s32 func_80015C28(Pack *, s32, s32 *);    /* offset and size of a part */
 void func_80015C60(Pack *, void **, s32 *); /* start and size */
 s32 func_80015C80(Grid *);                /* size */
 void func_80015C9C(Grid *, void **, s32 *); /* start and size */
+u8 *func_80015CC0(Grid *, s32 *);          /* its bytes and how many */
 
 #endif

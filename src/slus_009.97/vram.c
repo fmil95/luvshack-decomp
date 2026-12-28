@@ -53,7 +53,7 @@ static inline void Place(s32 palette, s32 *x, s32 *y)
 
 void func_8006E3B4(s32 x, s32 y, s32 width, s32 height, u8 used)
 {
-    Area area;
+    ScreenArea area;
     char pad[STACK_PAD(area)];
     s32 startX;
     s32 startY;
@@ -311,7 +311,7 @@ end:
 
 void func_8006ED94(s32 large, s32 small)
 {
-    Area area;
+    ScreenArea area;
     char pad[STACK_PAD(area)];
 
     area.x = 512;
@@ -466,7 +466,7 @@ void func_8006F518(s32 x, s32 y, s32 width, s32 height, s32 mode)
 
 void func_8006F650(s32 x, s32 y, s32 width, s32 height, s32 mode, void *data)
 {
-    Area area;
+    ScreenArea area;
     char pad[STACK_PAD(area)];
     s32 left;
     s32 top;
@@ -482,7 +482,7 @@ void func_8006F650(s32 x, s32 y, s32 width, s32 height, s32 mode, void *data)
 
 void func_8006F6C4(s32 palette, u16 *colors, s32 count)
 {
-    Area area;
+    ScreenArea area;
     char pad[STACK_PAD(area)];
     s32 x;
     s32 y;
@@ -497,7 +497,7 @@ void func_8006F6C4(s32 palette, u16 *colors, s32 count)
 
 void func_8006F878(s32 palette, u16 *colors, s32 count)
 {
-    Area area;
+    ScreenArea area;
     char pad[STACK_PAD(area)];
     s32 x;
     s32 y;

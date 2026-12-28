@@ -218,11 +218,11 @@ typedef struct ShapeSet
     /* 0x8 */ struct ShapeSet *next;
 } ShapeSet; /* size 0xC */
 
-/* Image of a mouth and how long to show it; 0 at the end of a list */
+/* Images of the two mouths of a movie at some moment; 0 at the end of a list */
 typedef struct
 {
-    /* 0x0 */ s32 image;
-    /* 0x4 */ s32 time;
+    /* 0x0 */ s32 first;
+    /* 0x4 */ s32 second;
 } Mouth; /* size 0x8 */
 
 /* One colored or textured quad of a movie frame. */
@@ -235,7 +235,7 @@ typedef struct
 /* Something that happens at some point of a movie; type 0 ends a list */
 typedef struct
 {
-    /* 0x00 */ s32 unk0;
+    /* 0x00 */ s32 frame;
     /* 0x04 */ s32 type; /* 1 for a sound */
     /* 0x08 */ s32 id;
     /* 0x0C */ char padC[0xC];
@@ -251,25 +251,25 @@ typedef struct
 {
     /* 0x00 */ ShapeSet *shapes;
     /* 0x04 */ Shape *frames;
-    /* 0x08 */ s16 *unk8;
+    /* 0x08 */ s16 *ends; /* last shape of each frame, plus 1 */
     /* 0x0C */ char padC[4];
-    /* 0x10 */ s32 mouthX;
-    /* 0x14 */ s32 mouthY;
+    /* 0x10 */ s32 firstMouth; /* images of the shapes that are mouths */
+    /* 0x14 */ s32 secondMouth;
     /* 0x18 */ Mouth *mouths;
     /* 0x1C */ u32 mouthCount;
     /* 0x20 */ f64 mouthTime;
-    /* 0x28 */ s32 unk28;
+    /* 0x28 */ s32 mouthRepeats;
     /* 0x30 */ f64 mouthStart;
     /* 0x38 */ Cue *cues;
     /* 0x3C */ CueSound *sounds;
-    /* 0x40 */ s32 flags; /* bit 0: finished */
-    /* 0x44 */ s32 unk44;
+    /* 0x40 */ s32 flags; /* 1: finished, 2: running, 4: it went back to the start */
+    /* 0x44 */ s32 moved; /* shown at the place of its node */
     /* 0x48 */ u16 frame;
     /* 0x4A */ u16 frameCount;
     /* 0x4C */ f32 frameTime;
     /* 0x50 */ f64 start;
     /* 0x58 */ f64 time;
-    /* 0x60 */ u16 unk60;
+    /* 0x60 */ u16 once; /* stops at the end */
 } MovieState; /* size 0x68 */
 
 /* Plays a list of flat shapes, frame by frame. */
@@ -403,6 +403,7 @@ f32 func_800117C4(Box *);               /* width */
 f32 func_800117F8(Box *);               /* height */
 void func_80011B48(Actor *, f32 *, f32 *); /* top left corner */
 s32 func_80011C5C(Actor *, Actor *, s32); /* 1 if they touch */
+s32 func_80013C60(Actor *, Actor *, s16); /* 1 if it touches any of the others */
 void func_8001182C(Point *);              /* set to zero */
 void func_80011848(Timer *, f32);        /* set the period */
 s32 func_80011858(Timer *, f32);         /* advance; 1 when the period ends */

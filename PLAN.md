@@ -437,6 +437,7 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 | `text` | Random numbers, strings, memory, printing, file calls |
 | `node`, `image`, `texture`, `grid`, `screens`, `events`, `input` | Tree of screen elements, pictures and fonts, tables, events, controllers |
 | `pause` | Pause screen and its pictures |
+| `pixels` | Bitmaps and conversion of pixels between formats of color |
 | `maths` | Logarithm, sines, angles, vectors, and 4x4 matrices with the position in the last row |
 
 Open functions, with equivalent C after their `INCLUDE_ASM`: `func_8001B838` (sound), `func_80071BFC` (node, swaps two
@@ -448,6 +449,8 @@ Facts about the executable:
   trapping arithmetic, coprocessor instructions, `k0`/`k1`/`gp`, unsaved registers, missing returns and unfilled delay
   slots. The one odd case is `func_8006D0EC`, the entry of the game: C that fills a new stack with 0xAA and sets `sp`
   and `fp` with inline assembly. So nothing had to go to `src/` as a `.s` file.
+- Locals of a struct or array type take a multiple of 64 bytes of stack: use `STACK_PAD`, or `rows[4 * 4]` for a small
+  array.
 - `maths.c` (0x8005190C to 0x80057F40) is the developers' own code, not a published library. Everything from 0x80056450
   on is a plain `inline` function, which the compiler moves to the end of the file, in the order of the prototypes in
   the header. Those functions call each other instead of repeating code. Ternaries match more often than `if` here.

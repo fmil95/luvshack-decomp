@@ -156,7 +156,7 @@ segments:
       - [0x3FF70, asm, psyq/libspu/s_sva]
       - [0x40570, asm, psyq/libspu/s_n2p]
       - [0x40770, asm, psyq/libspu/s_sca]
-      - [0x40AF0, asm]
+      - [0x40AF0, c, pixels]
       - [0x4210C, c, maths]
       - [0x48740, asm, psyq/libgte/geo_00]
       - [0x48810, asm, psyq/libgte/geo_01]

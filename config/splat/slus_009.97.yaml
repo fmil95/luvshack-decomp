@@ -52,6 +52,11 @@ segments:
       - [0x9380, asm]
       - [0xBF8C, c, sound]
       - [0xC390, asm]
+      - [0x31BF0, c, movement]
+      - [0x320D0, c, nopad]
+      - [0x32438, c, timeout]
+      - [0x32708, c, run]
+      - [0x32DE0, asm]
       - [0x357D4, c, topics]
       - [0x36274, c, game]
       - { start: 0x36C4C, type: data, linker_section_order: .text }  # overlay load address
@@ -211,6 +216,8 @@ segments:
       - [0x62860, asm]
       - [0x646C0, c, image]
       - [0x65178, asm]
+      - [0x679FC, c, events]
+      - [0x688C0, asm]
       - { start: 0x695A4, type: .rodata, name: actor, linker_section_order: .data }  # jump tables
       - [0x695B8, data]
       - { start: 0x6E1C0, type: rodata, linker_section_order: .data }  # jump tables
@@ -239,8 +246,9 @@ segments:
       - [0x6E53C, data]
       - { start: 0x6E54C, type: rodata, linker_section_order: .data }  # jump tables
       - [0x6E564, data]
-      - { start: 0x6E56C, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x6E59C, data]
+      - { start: 0x6E56C, type: .rodata, name: movement, linker_section_order: .data }  # jump tables
+      - { start: 0x6E59C, type: .rodata, name: nopad, linker_section_order: .data }
+      - [0x6E5AC, data]
       - { start: 0x6E9D8, type: rodata, linker_section_order: .data }  # jump tables
       - [0x6E9FC, data]
       - [0x6F024, data, psyq/6F024]

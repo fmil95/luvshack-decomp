@@ -17,7 +17,7 @@ typedef struct
 
 void *func_80059D14(void *, s32, char *, s32); /* realloc */
 Node *func_80075D14(s32);
-void func_80075E34(s32, s32, s32, s32, s32);
+s32 func_80075E34(s32, s32, s32, s32, s32);
 void func_80072058(void);
 void func_80078088(void);
 void func_80076B38(void);

@@ -3,7 +3,7 @@
 
 #include "engine.h"
 
-#include "slus_009.97/events.h"
+#include "slus_009.97/screens.h"
 #include "slus_009.97/sound.h"
 #include "slus_009.97/world.h"
 
@@ -30,12 +30,12 @@ void func_800142C8(s32);
 void func_8001431C(void);
 void func_800143A4(void);
 void func_80014E24(void);
-void func_80017194(void);
-void func_80017600(void);
-void func_8001769C(void);
-void func_80017BA0(void);
-void func_80017C44(void);
-void func_80018B80(void);
+void func_80017194(Node *, Draw);
+s32 func_80017600(Node *, s32, s32, s32, s32);
+void func_8001769C(Node *, Draw);
+s32 func_80017BA0(Node *, s32, s32, s32, s32);
+void func_80017C44(Node *, Draw);
+s32 func_80018B80(Node *, s32, s32, s32, s32);
 s32 func_80018C6C(s32, s32, s32, s32);
 void func_8001B3E4(SoundSystem *);
 void func_8001B64C(char *);
@@ -49,8 +49,6 @@ void func_8005E264(void);
 void func_8005E80C(void);
 void func_80072798(char *);
 void func_800739E8(void);
-void func_80075B48(s32, EventFunc (*)(s32));
-void func_80075FB4(s32, void (*)(void), void (*)(void), s32);
 void func_80076C44(void);
 
 extern void *D_8004644C; /* where the overlays go */

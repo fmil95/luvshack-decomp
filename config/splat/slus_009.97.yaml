@@ -218,6 +218,8 @@ segments:
       - [0x62860, asm]
       - [0x646C0, c, image]
       - [0x65178, asm]
+      - [0x66348, c, screens]
+      - [0x668B4, asm]
       - [0x67640, c, events]
       - [0x68064, asm]
       - [0x6871C, c, input]

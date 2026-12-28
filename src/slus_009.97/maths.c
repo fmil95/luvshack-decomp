@@ -1,5 +1,9 @@
 #include "slus_009.97/maths.h"
 
+s16 D_80106FC0[4096];
+
+f32 D_800BE058[] = { 0.0f, 3.1415927f, 0.0f, -3.1415927f };
+
 /* Adding 2 to the power of 52 leaves no room for the fraction */
 inline f64 func_80057E00(f64 value, s32 depth)
 {
@@ -614,6 +618,8 @@ f64 func_8005190C(f64 value, s32 power)
 
 #ifndef NON_MATCHING
 INCLUDE_ASM("asm/slus_009.97/nonmatchings/maths", func_80051B10);
+const f64 D_8007ECD8 = 1.7976931348623157e308;
+const f64 D_8007ECE0 = -1.7976931348623157e308;
 #else
 f64 func_80051B10(f64 value)
 {
@@ -684,6 +690,8 @@ f64 func_80051EB8(f64 value)
 
 #ifndef NON_MATCHING
 INCLUDE_ASM("asm/slus_009.97/nonmatchings/maths", func_800521AC);
+const f64 D_8007ECE8 = 1.7976931348623157e308;
+const f64 D_8007ECF0 = -1.7976931348623157e308;
 #else
 f64 func_800521AC(f64 value, f64 power)
 {

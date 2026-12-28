@@ -63,6 +63,7 @@ s32 func_800774DC(void);
 extern s32 D_800BBE78; /* the screens are not told */
 extern PressFunc D_801050A0;
 extern s32 D_801050A8[PLAYERS]; /* controls that each player uses */
+extern s32 D_801050B8[6]; /* unused */
 extern Controls D_801050D0[PLAYERS];
 extern s32 D_80105160[PORTS]; /* ports with a controller */
 

@@ -1,5 +1,26 @@
 #include "slus_009.97/acclaim.h"
 
+s16 D_80104FB8;
+Acclaim D_80104FC0;
+s32 D_80104FC8; /* unused; the layout leaves room for it */
+Acclaim *D_80104FCC;
+
+EventHandler D_800BB510[] =
+{
+    { 0xE07, 1, (EventFunc)func_8003F250 },
+    { 0xE08, 1, (EventFunc)func_8003F2C8 },
+    { 0xE03, 1, (EventFunc)func_8003F310 },
+    { 0x7, 1, (EventFunc)func_80042A30 },
+    { 0x8, 1, (EventFunc)func_80042A30 },
+    { 0x5, 1, (EventFunc)func_80042CD8 },
+    { 0x6, 1, (EventFunc)func_80042CD8 },
+    { 0xC, 1, (EventFunc)func_800437F8 },
+    { 0xE, 1, (EventFunc)func_800431F0 },
+    { 0x9, 1, (EventFunc)func_800430C4 },
+    { 0xB, 1, (EventFunc)func_80042F60 },
+    { 0, 0, NULL },
+};
+
 void func_8003F0FC(Node *root)
 {
     D_80104FCC = &D_80104FC0;

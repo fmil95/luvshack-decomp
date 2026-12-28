@@ -26,30 +26,11 @@ typedef struct Block
 #define NOTHING ((void *)-0x10)
 #define ALIGN_BLOCK(size) (((size) + 0xF) & ~0xF)
 
-extern char D_8007ECF8[]; /* "wt" */
-extern char D_8007ECFC[]; /* "\n" */
-extern char D_8007ED00[]; /* "B: Break   F: Front waste ..." */
-extern char D_8007ED3C[]; /* "-----..." */
-extern char D_8007ED9C[]; /* "Total Allocated Memory : %d \n" */
-extern char D_8007EDBC[]; /* "Total Free Memory      : %d \n" */
-extern char D_8007EDDC[];
-extern char D_8007EE1C[]; /* "BLOCKS IN GLOBAL HEAP" */
-extern char D_8007EE5C[]; /* "BFR |  Address   |  BSize  ..." */
-extern char D_8007EEB0[]; /* "B" */
-extern char D_8007EEB4[]; /* "." */
-extern char D_8007EEB8[]; /* ".. |" */
-extern char D_8007EEC0[]; /* "F" */
-extern char D_8007EEC4[]; /* "R |" */
-extern char D_8007EEC8[]; /* ". |" */
-extern char D_8007EECC[]; /* " 0x%8.8X | %7d | %7d |" */
-extern char D_8007EEE4[]; /* " FFFFFFFF | %2d |" */
-extern char D_8007EEF8[]; /* " AAAAAAAA | %2d |" */
-extern char D_8007EF0C[]; /* "HeapDump.txt" */
-extern char D_8007EF1C[]; /* "memfail.txt" */
-extern char D_8007EF28[]; /* "" */
 extern u8 D_800BE9F8;
 extern u8 D_800BE9F9;
 extern Block *D_80108FC0; /* first in memory */
+extern s32 D_80108FC4; /* unused */
+extern s32 D_80108FC8[2]; /* unused */
 extern MemoryLink D_80108FD0[]; /* unused blocks by size */
 extern MemoryLink D_80109080[]; /* ends of these lists */
 extern MemoryLink D_80109130[]; /* used blocks of each owner */

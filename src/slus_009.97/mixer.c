@@ -7,6 +7,49 @@
 /* Time in milliseconds */
 #define NOW() func_800701C4(func_8007006C())
 
+s32 D_800E0CE0[VOICE_COUNT];
+u32 D_800E0D40;
+s32 D_800E0D44; /* unused; the layout leaves room for it */
+s32 D_800E0D48[6]; /* unused; the layout leaves room for it */
+s32 D_800E0D60;
+s32 D_800E0D64; /* unused; the layout leaves room for it */
+s32 D_800E0D68[2]; /* unused; the layout leaves room for it */
+f32 D_800E0D70[4];
+s32 D_800E0D80[6]; /* unused; the layout leaves room for it */
+u8 D_800E0D98[2056];
+
+s32 D_80084B10 = 1024;
+s32 D_80084B14 = 0;
+s32 D_80084B18 = 0;
+u8 *D_80084B1C = NULL;
+s32 D_80084B20 = 0;
+s32 D_80084B24 = 0;
+u32 D_80084B28 = 0;
+SpuStEnv *D_80084B2C = NULL;
+s32 D_80084B30 = 0;
+s32 D_80084B34 = 1;
+s32 D_80084B38 = 0;
+void *D_80084B3C = (void *)-1;
+u32 D_80084B40 = 0;
+s32 D_80084B44 = 0;
+u32 D_80084B48 = 0;
+u16 D_80084B4C = 0;
+s32 D_80084B50 = 0;
+s32 D_80084B54 = 0;
+s32 D_80084B58 = 0;
+s32 D_80084B5C = 0;
+s32 D_80084B60 = 0;
+s32 D_80084B64 = 0;
+s32 D_80084B68 = 1;
+s32 D_80084B6C = 0;
+s32 D_80084B70 = 0; /* unused */
+s32 D_80084B74 = 0;
+s32 D_80084B78 = 0;
+s32 D_80084B7C = 0;
+char *D_80084B80 = NULL;
+s32 D_80084B84 = 0;
+u32 D_80084B88 = 1;
+
 /* The rate goes over what a s16 can hold */
 static inline f32 GetPitch(s16 rate)
 {
@@ -251,7 +294,7 @@ void func_80018D98(char *unused)
     }
     if (D_80084B1C == NULL)
     {
-        D_80084B1C = func_80059CE0(STREAM_SIZE, D_8007D910, 0);
+        D_80084B1C = func_80059CE0(STREAM_SIZE, "", 0);
     }
     if (D_80084B18 == 0)
     {
@@ -289,7 +332,7 @@ s32 func_80018F60(SoundSystem *system, char *name)
 
     D_80084B68 = 0;
     func_8001B080(system);
-    func_8005BD0C(path, D_8007D914, name);
+    func_8005BD0C(path, "%s.vag", name);
     D_80084B38 = 0;
     D_80084B14 = 0;
     D_80084B54 = 0;
@@ -331,6 +374,11 @@ s32 func_80018F60(SoundSystem *system, char *name)
     }
     return 0;
 }
+
+char *D_80084B8C = "NONE";
+s32 D_80084B90 = 0;
+s32 D_80084B94 = 0; /* unused */
+s32 D_80084B98 = 0; /* unused */
 
 void func_800191F8(void)
 {
@@ -398,12 +446,12 @@ void func_800193F0(SoundSystem *system, char *name)
     D_80084B8C = name;
     D_800E0D70[0] = (s32)NOW();
     system->requestCount = 0;
-    func_8005BD0C(path, D_8007D924, name);
+    func_8005BD0C(path, "%s", name);
     if (system->file != NO_FILE)
     {
         func_8005BF14(system->file);
     }
-    system->file = func_8005BEEC(path, D_8007D928);
+    system->file = func_8005BEEC(path, "r");
     if (system->file == NULL)
     {
         system->file = NO_FILE;
@@ -416,7 +464,7 @@ void func_800193F0(SoundSystem *system, char *name)
     size = func_8005C004(system->file);
     position = 2;
     func_8005BFDC(system->file, 0, 0);
-    buffer = func_80059CE0(0x4000, D_8007D910, 0);
+    buffer = func_80059CE0(0x4000, "", 0);
     func_8005BF3C(buffer, 1, 0x4000, system->file);
     func_8005B860(&system->entryCount, buffer, 2);
     while (count != system->entryCount)
@@ -427,7 +475,7 @@ void func_800193F0(SoundSystem *system, char *name)
         {
             path[length] = '\0';
             length++;
-            system->entries[count].name = func_80059CE0(length, D_8007D910, 0);
+            system->entries[count].name = func_80059CE0(length, "", 0);
             func_8005B860(system->entries[count].name, path, length);
             func_8005B860(&system->entries[count].offset, &buffer[position], 4);
             position += 4;
@@ -519,7 +567,7 @@ s32 func_800196F0(SoundSystem *system)
         }
         if (D_80084B1C == NULL)
         {
-            D_80084B1C = func_80059CE0(STREAM_SIZE, D_8007D910, 0);
+            D_80084B1C = func_80059CE0(STREAM_SIZE, "", 0);
         }
         SetCallbacks();
         SetBuffers();
@@ -540,7 +588,7 @@ s32 func_8001992C(SoundSystem *system, char *name)
     {
         return -1;
     }
-    func_8005BD0C(path, D_8007D914, name);
+    func_8005BD0C(path, "%s.vag", name);
     for (i = 0; i < (s32)func_8005B3C0(path); i++)
     {
         if (path[i] >= 'A' && path[i] <= 'Z')
@@ -622,7 +670,7 @@ void func_80019B14(void)
         D_800E0D40 = (s32)func_80059C04() > 0x80000 ? 0x80000 : func_80059C04();
         space = D_800E0D40;
         D_800E0D40 = space - 64;
-        buffer = func_80059CE0(space, D_8007D910, 0);
+        buffer = func_80059CE0(space, "", 0);
         func_8005BFDC(file, system->dataStart + system->entries[0].offset, 0);
         position = system->entries[0].offset;
         while (i < system->requestCount)
@@ -826,40 +874,40 @@ void func_8001A874(SoundSystem *system)
 {
     char text[128];
 
-    func_8005BC90(1, 25, D_8007D92C);
+    func_8005BC90(1, 25, "C");
     if ((u8)IsPlaying(0))
     {
-        func_8005BC90(0, 25, D_8007D930);
+        func_8005BC90(0, 25, "*");
     }
-    func_8005BC90(4, 25, D_8007D934, D_80084B4C);
+    func_8005BC90(4, 25, "%d", D_80084B4C);
     switch (SpuStGetStatus())
     {
         case 2:
-            sprintf(text, D_8007D938);
+            sprintf(text, "Stream: STOP\n");
             break;
         case 3:
-            sprintf(text, D_8007D948);
+            sprintf(text, "Stream: IDLE\n");
             break;
         case 4:
-            sprintf(text, D_8007D958);
+            sprintf(text, "Stream: PREP\n");
             break;
         case 5:
-            sprintf(text, D_8007D968);
+            sprintf(text, "Stream: START\n");
             break;
         case 6:
-            sprintf(text, D_8007D978);
+            sprintf(text, "Stream: PLAY\n");
             break;
         case 7:
-            sprintf(text, D_8007D988);
+            sprintf(text, "Stream: TRAN\n");
             break;
         case 8:
-            sprintf(text, D_8007D998);
+            sprintf(text, "Stream: FINAL\n");
             break;
         case 0:
-            sprintf(text, D_8007D9A8);
+            sprintf(text, "Stream: NA\n");
             break;
         default:
-            sprintf(D_8007D9B4);
+            sprintf("ERROR\n");
             break;
     }
     func_8005BC90(0, 26, text);
@@ -1164,30 +1212,4 @@ void func_8001B5AC(void)
 void func_8001B5F0(Request *a, Request *b)
 {
     Swap(a, b);
-}
-
-void func_8001B64C(char *file)
-{
-    SoundSystem *system = &D_800E15A0;
-    char *folder = func_80059CE0(0x200, D_8007D9E4, 0);
-    char *path = func_80059CE0(0x200, D_8007D9E4, 0);
-    s32 i = 0;
-    s32 length = func_8005B3C0(file);
-
-    for (; func_8005B4F4(&file[i], D_8007D9E8) && i <= length; i++)
-    {
-    }
-    func_8005B400(folder, file, i);
-    folder[i] = '\0';
-    if (func_8004608C() == 14)
-    {
-        func_8005BD0C(path, D_8007D9F4, folder, (func_8005B230() & 3) + 1);
-    }
-    else
-    {
-        func_8005BD0C(path, D_8007DA08, folder);
-    }
-    func_800193F0(system, path);
-    func_80059B40(folder);
-    func_80059B40(path);
 }

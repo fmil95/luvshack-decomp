@@ -51,6 +51,8 @@ extern s32 D_800BFA94; /* started */
 extern s32 D_800BFA98;
 extern Packet *D_800BFA9C[];
 extern Packet D_8010E7B8[]; /* written by the library */
+extern s32 D_8010E7FC; /* unused */
+extern s32 D_8010E800[2]; /* unused */
 extern s32 D_8010E808[]; /* buttons held */
 extern s32 D_8010E838[]; /* buttons pressed */
 extern s16 D_8010E868[]; /* sticks: x, y */
@@ -58,6 +60,7 @@ extern s16 D_8010E888[];
 extern s16 D_8010E8A8[];
 extern s16 D_8010E8C8[];
 extern Pad D_8010E8E8[]; /* now */
+extern s32 D_8010E9B0[2]; /* unused */
 extern Pad D_8010E9B8[]; /* in the last picture */
 
 void func_80068A30(void);

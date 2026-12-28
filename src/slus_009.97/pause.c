@@ -1,5 +1,8 @@
 #include "slus_009.97/pause.h"
 
+Texture D_800E0860;
+Texture D_800E0888;
+
 void func_80014E24(void)
 {
     Area area[4];
@@ -29,13 +32,19 @@ void func_80014E24(void)
     func_8005E76C();
 }
 
+inline void func_80015124(void)
+{
+    func_80014F70("data\\paused01.pcx", 128, 48, &D_800E0860);
+    func_80014F70("data\\paused02.pcx", 128, 48, &D_800E0888);
+}
+
 void func_80014F70(char *name, s16 width, s16 height, Texture *texture)
 {
     Bitmap bitmap;
     char pad[STACK_PAD(bitmap)];
-    u8 *pixels = func_80059CE0(width * height, &D_80078DF8, 0);
-    u8 *colors = func_80059CE0(256 * 3, &D_80078DF8, 0);
-    u16 *palette = func_80059CE0(256 * 3, &D_80078DF8, 0);
+    u8 *pixels = func_80059CE0(width * height, "", 0);
+    u8 *colors = func_80059CE0(256 * 3, "", 0);
+    u16 *palette = func_80059CE0(256 * 3, "", 0);
     u16 i;
     u16 red;
     u16 green;
@@ -66,61 +75,4 @@ void func_80014F70(char *name, s16 width, s16 height, Texture *texture)
     func_80059B40(pixels);
     func_80059B40(colors);
     func_80059B40(palette);
-}
-
-void func_80015124(void)
-{
-    func_80014F70(D_80078DD0, 128, 48, &D_800E0860);
-    func_80014F70(D_80078DE4, 128, 48, &D_800E0888);
-}
-
-void func_80015174(char *name, u8 *pixels, u8 *colors, s16 width, s16 height)
-{
-    void *file = func_8005BEEC(name, D_80078DFC);
-    u32 x;
-    u32 y;
-    u32 i;
-    s32 position;
-    s32 size;
-    u8 *data;
-
-    func_8005BFDC(file, 0, 2);
-    size = func_8005C004(file);
-    func_8005BFDC(file, 0, 0);
-    data = func_80059CE0(size, &D_80078E00, 0);
-    func_8005BF3C(data, size, 1, file);
-    func_8005BF14(file);
-    position = 128;
-    x = 0;
-    y = 0;
-    do
-    {
-        if (data[position] < 0xC0)
-        {
-            pixels[x + y * width] = data[position];
-            x++;
-            if (x >= width)
-            {
-                y++;
-                x = 0;
-            }
-        }
-        else
-        {
-            position++;
-            for (i = 0; i < data[position - 1] - 0xC0; i++)
-            {
-                pixels[x + y * width] = data[position];
-                x++;
-                if (x >= width)
-                {
-                    y++;
-                    x = 0;
-                }
-            }
-        }
-        position++;
-    } while (y < height);
-    func_8005B860(colors, &data[position + 1], 256 * 3);
-    func_80059B40(data);
 }

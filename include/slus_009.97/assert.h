@@ -8,16 +8,7 @@
 s32 func_80068A38(Press *);
 s32 func_80069414(s16, s16);
 
-extern char D_8007F430[]; /* "\r\n%s(%d)\r\n" */
-extern char D_8007F43C[]; /* "<file unknown>" */
 /* Messages with file, line and expression */
-extern char D_8007F44C[];
-extern char D_8007F47C[];
-extern char D_8007F4B8[];
-extern char D_8007F4EC[];
-extern char D_8007F52C[];
-extern char D_8007F55C[];
-extern char D_8007F58C[];
 extern s32 D_800BF60C; /* the program can go on */
 extern s32 D_800BFA7C; /* number of ignored lines */
 extern s32 D_800BFA80; /* a message is on the screen */

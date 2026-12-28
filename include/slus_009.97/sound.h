@@ -3,10 +3,11 @@
 
 #include "engine.h"
 
+#include "slus_009.97/names.h"
+
 typedef struct SoundSystem SoundSystem;
 
 extern SoundSystem D_800E15A0;
-extern char **D_800822BC[]; /* names of the sounds */
 
 void func_800192C4(void);
 s32 func_800196F0(SoundSystem *);
@@ -39,5 +40,6 @@ void func_8001B9FC(void);
 void func_8001BA90(void);
 void func_8001BB44(void);
 void func_8001BB6C(void);
+void func_8001B64C(char *);
 
 #endif

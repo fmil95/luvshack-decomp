@@ -11,8 +11,9 @@ extern s16 D_8007FA40[2][3];
 extern EventHandler D_8007FA4C[2];
 extern s32 D_8007FA64; /* the pictures of the loading are ready */
 extern s32 D_800E08C0; /* screen height, 16.16 fixed point */
+extern s32 D_800E08C4; /* unused */
+extern s32 D_800E08C8[260]; /* unused */
 extern s32 D_800E0CD8; /* screen width, 16.16 fixed point */
-extern char D_80078E08[]; /* "" */
 
 void func_80017C44(Movie *, Draw);
 void func_800184E4(ShapeSet *, u16);      /* add an image, once */

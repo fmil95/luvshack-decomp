@@ -16,7 +16,6 @@ typedef struct
 
 u32 func_8006D4AC(void);
 
-extern char D_8007F820[]; /* "%2d: %5d %2d %s" */
 extern Stopwatch D_80111110[];
 
 void func_8006FD8C(void);

@@ -72,6 +72,7 @@ typedef struct
     /* 0x11FE */ s16 sound11FE;
 } DoubleScreen; /* size 0x1200 */
 
+extern s32 D_80105228[4]; /* from the executable */
 extern s16 D_800C2B48[]; /* bets */
 extern s16 D_800C2B58[]; /* and the nodes that show them */
 extern s16 D_800C2B68[];

@@ -12,8 +12,6 @@ s32 MoveImage(void *, s32, s32);
 
 #define SLICES 20 /* of the round picture that fills up */
 
-extern char D_80078DB8; /* "" */
-extern char D_80078DBC[]; /* "data\\loadsmal.pcx" */
 extern s32 D_8007F9F0; /* the picture is ready */
 extern Corner D_800E0648[SLICES + 1]; /* the last one is the center */
 extern Texture D_800E0798;

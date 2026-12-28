@@ -1,5 +1,17 @@
 #include "slus_009.97/choosing.h"
 
+u16 D_800BBA58[MAX_ROWS] = { 52, 53, 54, 55, 56, 57, 58, 59, 60 };
+s16 D_800BBA6C[MAX_ROWS] = { 34, 35, 36, 37, 38, 39, 40, 41, 42 };
+u16 D_800BBA80[MAX_ROWS] = { 43, 44, 45, 46, 47, 48, 49, 50, 51 };
+s16 D_800BBA94[] = { 0, 1 };
+Anim D_800BBA98 = { 2, 400.0f, D_800BBA94, NULL };
+s16 D_800BBAA8[] = { 0, 1 };
+Anim D_800BBAAC = { 2, 400.0f, D_800BBAA8, NULL };
+s16 D_800BBABC[] = { 0 };
+Anim D_800BBAC0 = { 1, 999000.0f, D_800BBABC, NULL }; /* unused */
+s16 D_800BBAD0[] = { 0, 1 };
+Anim D_800BBAD4 = { 2, 400.0f, D_800BBAD0, NULL };
+
 static inline Minigame *GameAt(s16 number)
 {
     return &D_800BBE7C[D_80105198[number]];
@@ -116,6 +128,7 @@ void func_8003F800(GameMenu *menu, Node *root, Node *names, Node *unused)
 /* Fills the menu: every game that can be played, or five of them with some that are new */
 #ifndef NON_MATCHING
 INCLUDE_ASM("asm/slus_009.97/nonmatchings/choosing", func_8003FB74);
+const char D_8007DD3C[] = "NO SCRED NAME";
 #else
 void func_8003FB74(GameMenu *menu, Node *root, Node *names, Node *unused)
 {

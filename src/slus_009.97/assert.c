@@ -1,5 +1,11 @@
 #include "slus_009.97/assert.h"
 
+char *D_8010E738[8];
+s32 D_8010E758[8];
+
+s32 D_800BFA7C = 0;
+s32 D_800BFA80 = 0;
+
 /* Stops the program unless the level is 5 */
 static inline void Halt(s32 level)
 {
@@ -14,6 +20,27 @@ static inline void Halt(s32 level)
             return;
         }
     }
+}
+
+inline void func_80066DA0(s32 level, char *file, s32 line)
+{
+    char text[256];
+
+    D_800BF60C = 0;
+    func_8005BD0C(text, "\r\n%s(%d)\r\n", file != NULL ? file : "<file unknown>", line);
+    switch (level)
+    {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+            break;
+        case 5:
+            D_800BF60C = 1;
+            break;
+    }
+    Halt(level);
 }
 
 void func_800669D4(s32 kind, char *file, s32 line, char *expression, char *message)
@@ -56,25 +83,27 @@ void func_800669D4(s32 kind, char *file, s32 line, char *expression, char *messa
     switch (kind)
     {
         case 0:
-            func_8005BD0C(text, D_8007F44C, file, line, expression);
+            func_8005BD0C(text, "ASSERTION FAILURE\r\nFILE: %s\r\nLINE: %d\r\nEXPR: %s", file, line, expression);
             break;
         case 1:
-            func_8005BD0C(text, D_8007F47C, file, line, expression, message);
+            func_8005BD0C(text, "ASSERTION FAILURE\r\nFILE: %s\r\nLINE: %d\r\nEXPR: %s\r\nMSG : %s", file, line,
+                          expression, message);
             break;
         case 2:
-            func_8005BD0C(text, D_8007F4B8, file, line, expression);
+            func_8005BD0C(text, "VERIFICATION FAILURE\r\nFILE: %s\r\nLINE: %d\r\nEXPR: %s", file, line, expression);
             break;
         case 3:
-            func_8005BD0C(text, D_8007F4EC, file, line, expression, message);
+            func_8005BD0C(text, "VERIFICATION FAILURE\r\nFILE: %s\r\nLINE: %d\r\nEXPR: %s\r\nMSG : %s", file, line,
+                          expression, message);
             break;
         case 4:
-            func_8005BD0C(text, D_8007F52C, file, line, message);
+            func_8005BD0C(text, "ABORT\r\nFILE: %s\r\nLINE: %d\r\nEXPR: %s\r\nMSG : %s", file, line, message);
             break;
         case 5:
-            func_8005BD0C(text, D_8007F55C, file, line, message);
+            func_8005BD0C(text, "TRACE\r\nFILE: %s\r\nLINE: %d\r\nEXPR: %s\r\nMSG : %s", file, line, message);
             break;
         default:
-            func_8005BD0C(text, D_8007F58C, file, line);
+            func_8005BD0C(text, "Unknown Abort Vector Code\r\nFILE: %s\r\nLINE: %d", file, line);
             break;
     }
     do
@@ -110,28 +139,7 @@ void func_800669D4(s32 kind, char *file, s32 line, char *expression, char *messa
     D_800BFA80 = 0;
 }
 
-void func_80066DA0(s32 level, char *file, s32 line)
-{
-    char text[256];
-
-    D_800BF60C = 0;
-    func_8005BD0C(text, D_8007F430, file != NULL ? file : D_8007F43C, line);
-    switch (level)
-    {
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-            break;
-        case 5:
-            D_800BF60C = 1;
-            break;
-    }
-    Halt(level);
-}
-
-void func_80066E30(s32 level)
+inline void func_80066E30(s32 level)
 {
     Halt(level);
 }

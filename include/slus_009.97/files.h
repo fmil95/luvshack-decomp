@@ -61,8 +61,6 @@ s32 SpuSetTransferMode(s32);
 u32 SpuSetTransferStartAddr(u32);
 u32 SpuWrite(u8 *, u32);
 
-extern char D_8007F1A0[];
-extern char D_8007F1A4[]; /* "PSX_DATA\\" */
 extern u8 D_800BF6A4; /* started */
 extern Directory *D_800BF6A8;
 extern Directory *D_800BF6AC;

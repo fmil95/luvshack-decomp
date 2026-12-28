@@ -32,15 +32,6 @@ s32 StoreImage(void *, void *);
 
 s32 func_8006E3A0(s32, char *, ...); /* does nothing */
 
-extern char D_8007F728[]; /* "VRAM_SetAllocationState( %d, %d, %d, %d, %d )\n" */
-extern char D_8007F758[]; /* "VRAM Free = %d\n" */
-extern char D_8007F768[]; /* "VRAM_IsFree( %d, %d, %d, %d )\n" */
-extern char D_8007F788[]; /* "VRAM_AllocXYWH( %d, %d, %d, %d, %d )\n" */
-extern char D_8007F7B0[]; /* "VRAM_AllocWH( %d, %d, %d, %d )\n" */
-extern char D_8007F7D0[]; /* "VRAM_FreeXYWH( %d, %d, %d, %d, %d )\n" */
-extern char D_8007F7F8[]; /* "VRAM_Initialize( )\n" */
-extern char D_8007F80C[]; /* "VRAM_Kill( )\n" */
-extern char D_8007F81C[]; /* "" */
 extern s32 D_800C0398; /* started */
 extern s32 D_800C039C; /* unused pixels */
 extern s32 D_800C03A0; /* palettes in all the pools */

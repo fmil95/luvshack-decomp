@@ -3,7 +3,7 @@
 
 #include "engine.h"
 
-#include "slus_009.97/events.h"
+#include "slus_009.97/screens.h"
 #include "slus_009.97/topics.h"
 
 /* Screen of the publisher */
@@ -16,6 +16,7 @@ typedef struct
 extern EventHandler D_800BB510[];
 extern s16 D_80104FB8; /* updates to wait */
 extern Acclaim D_80104FC0;
+extern s32 D_80104FC8; /* unused */
 extern Acclaim *D_80104FCC;
 
 void func_8003F0FC(Node *);

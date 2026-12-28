@@ -1,4 +1,7 @@
 #include "slus_009.97/sound.h"
+#include "slus_009.97/mixer.h"
+
+SoundSystem D_800E15A0;
 
 static inline void SetVolume(SoundSystem *system, s16 sound, f32 volume)
 {
@@ -24,6 +27,32 @@ static inline void Stop(SoundSystem *system, s16 sound)
 static inline s32 Load(SoundSystem *system, s16 sound)
 {
     return func_8001992C(system, *D_800822BC[sound]);
+}
+
+void func_8001B64C(char *file)
+{
+    SoundSystem *system = &D_800E15A0;
+    char *folder = func_80059CE0(0x200, "", 0);
+    char *path = func_80059CE0(0x200, "", 0);
+    s32 i = 0;
+    s32 length = func_8005B3C0(file);
+
+    for (; func_8005B4F4(&file[i], "SONYPSX.EXP") && i <= length; i++)
+    {
+    }
+    func_8005B400(folder, file, i);
+    folder[i] = '\0';
+    if (func_8004608C() == 14)
+    {
+        func_8005BD0C(path, "%spack%d\\sounds.psx", folder, (func_8005B230() & 3) + 1);
+    }
+    else
+    {
+        func_8005BD0C(path, "%ssounds.psx", folder);
+    }
+    func_800193F0(system, path);
+    func_80059B40(folder);
+    func_80059B40(path);
 }
 
 void func_8001B78C(s32 unused)

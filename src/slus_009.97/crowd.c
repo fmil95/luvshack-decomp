@@ -1,5 +1,9 @@
 #include "slus_009.97/crowd.h"
 
+EventHandler D_8007FA20[1] = { 0 };
+s16 D_8007FA2C[2][3] = { { 0, 2, 1 }, { 0, 3, 2 } };
+s32 D_8007FA38 = 0; /* unused */
+
 /* Picture without rotation, where its node is */
 static inline void DrawFlat(Actor *actor)
 {

@@ -1,5 +1,21 @@
 #include "slus_009.97/text.h"
 
+char D_80109210[512];
+
+s32 D_800BE9FC = 1;
+s32 D_800BEA00 = 0;
+s32 D_800BEA04 = 0x12345678;
+s32 D_800BEA08 = 0;
+void (*D_800BEA0C)(char *) = NULL;
+void (*D_800BEA10)(char *, s32, s32) = NULL;
+void *(*D_800BEA14)(char *, char *) = NULL;
+void (*D_800BEA18)(void *) = NULL;
+s32 (*D_800BEA1C)(void *, void *, s32) = NULL;
+s32 (*D_800BEA20)(void *, void *, s32) = NULL;
+s32 (*D_800BEA24)(void *, s32, s32) = NULL;
+s32 (*D_800BEA28)(void *) = NULL;
+s32 (*D_800BEA2C)(void *) = NULL;
+
 static inline s32 Random(void)
 {
     D_800BE9FC = D_800BE9FC * 214013 + 2531011;
@@ -499,7 +515,7 @@ s32 func_8005BD44(void *file, char *format, ...)
                 length = 0;
                 line = at;
             }
-            func_8005BFCC(&D_8007EF2C, 1, 1, file);
+            func_8005BFCC("\r", 1, 1, file);
             written++;
         }
         at++;

@@ -154,26 +154,6 @@ struct SoundSystem
     /* 0x4918 */ u16 requestCount;
 }; /* size 0x491C */
 
-extern char D_8007D910[]; /* "" */
-extern char D_8007D914[]; /* "%s.vag" */
-extern char D_8007D924[]; /* "%s" */
-extern char D_8007D928[]; /* "r" */
-extern char D_8007D92C[]; /* "C" */
-extern char D_8007D930[]; /* "*" */
-extern char D_8007D934[]; /* "%d" */
-extern char D_8007D938[];
-extern char D_8007D948[];
-extern char D_8007D958[];
-extern char D_8007D968[];
-extern char D_8007D978[];
-extern char D_8007D988[];
-extern char D_8007D998[];
-extern char D_8007D9A8[];
-extern char D_8007D9B4[];
-extern char D_8007D9E4[]; /* "" */
-extern char D_8007D9E8[]; /* "SONYPSX.EXP" */
-extern char D_8007D9F4[]; /* "%spack%d\\sounds.psx" */
-extern char D_8007DA08[]; /* "%ssounds.psx" */
 extern s32 D_80084B10; /* rate of the music */
 extern s32 D_80084B14;
 extern s32 D_80084B18; /* buffer of the music in the sound chip */
@@ -209,8 +189,13 @@ extern s32 D_80084B90; /* the sound is ready */
 extern s32 D_800BF6B8;
 extern s32 D_800E0CE0[VOICE_COUNT]; /* voices that started in this picture */
 extern u32 D_800E0D40;              /* size of the pieces that are loaded */
+extern s32 D_800E0D44; /* unused */
+extern s32 D_800E0D48[6]; /* unused */
 extern s32 D_800E0D60;
+extern s32 D_800E0D64; /* unused */
+extern s32 D_800E0D68[2]; /* unused */
 extern f32 D_800E0D70[4]; /* times of the loading */
+extern s32 D_800E0D80[6]; /* unused */
 extern u8 D_800E0D98[];
 
 s32 func_80018CA4(u8 *, s32, s32);
@@ -231,6 +216,5 @@ s16 func_8001B490(void);
 s16 func_8001B574(SoundSystem *);
 void func_8001B5AC(void);
 void func_8001B5F0(Request *, Request *);
-void func_8001B64C(char *);
 
 #endif

@@ -1,5 +1,13 @@
 #include "slus_009.97/controls.h"
 
+PressFunc D_801050A0;
+s32 D_801050A8[PLAYERS];
+s32 D_801050B8[6]; /* unused; the layout leaves room for it */
+Controls D_801050D0[PLAYERS];
+s32 D_80105160[PORTS];
+
+s32 D_800BBE78 = 0;
+
 static inline s32 IsConnected(u8 port)
 {
     return D_80105160[port];

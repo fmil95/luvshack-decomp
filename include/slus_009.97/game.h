@@ -38,6 +38,7 @@ extern s16 D_80105220;
 extern s16 D_80105222;
 extern u16 D_80105224;
 extern u16 D_80105226;
+extern s32 D_80105228[4];
 extern u16 D_80105238;
 extern u16 D_8010523A;
 extern s32 D_80105240[4];
@@ -47,6 +48,7 @@ extern s32 D_80105254;
 extern u16 D_80105258[4];
 extern u16 D_80105260;
 extern s32 D_80105264;
+extern s32 D_80105268[4]; /* 1 for a player who is in the game */
 extern s32 D_80105278;
 extern s32 D_8010527C;
 extern s32 D_80105280;
@@ -56,12 +58,14 @@ extern s32 D_801052A0[4];
 extern s32 D_801052B0[4];
 extern u16 D_801052C0;
 extern s16 D_801052C2;
+extern s32 D_801052C4;
 extern s32 D_801052C8[4];
 extern u16 D_801052D8;
 extern u16 D_801052DA;
 extern s32 D_801052DC;
 extern u16 D_801052E0;
 extern s32 D_801052E4;
+extern s32 D_801052E8[2]; /* unused */
 extern s32 D_801052F0[4];
 
 void func_80045A90(u16);
@@ -133,8 +137,5 @@ void func_80046430(s32);
 s32 func_8004643C(void);
 
 /* Texts of the sign with the round, shared by the parts of the show */
-extern char D_800FA528[16]; /* level */
-extern char D_800FA538[16]; /* round */
-extern char D_80104F50[16]; /* part */
 
 #endif

@@ -4,7 +4,7 @@
 #include "slus_009.97/press.h"
 #include "engine.h"
 
-#include "slus_009.97/events.h"
+#include "slus_009.97/screens.h"
 
 /* Key of a controller and the event that it causes */
 typedef struct
@@ -38,7 +38,6 @@ typedef struct
 void func_80077864(Press *);
 void func_80077CB4(Press *);
 
-extern char D_8007F99C;
 extern KeyEvent D_800C03E0[];
 extern Input *D_80111A40;
 

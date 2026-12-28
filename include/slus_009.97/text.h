@@ -17,7 +17,6 @@ s32 func_80064810(void *);
 s32 func_8006481C(void *);
 f32 func_8006D60C(void);
 
-extern char D_8007EF2C; /* carriage return */
 extern s32 D_800BE9FC; /* state of the random numbers */
 extern s32 D_800BEA00;
 extern s32 D_800BEA04;

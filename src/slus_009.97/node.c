@@ -1,6 +1,14 @@
 #include "slus_009.97/node.h"
 
-#include "slus_009.97/events.h"
+#include "slus_009.97/screens.h"
+
+Area D_80111458;
+
+s32 D_800C03B4 = 1;
+s32 D_800C03B8 = 1;
+s32 D_800C03BC = 0;
+s32 D_800C03C0 = -1;
+Font *D_800C03C4 = NULL;
 
 static inline s32 GetFlags(Node *node)
 {

@@ -1,5 +1,7 @@
 #include "slus_009.97/world.h"
 
+View D_800E08B0;
+
 /* Put a body with the spare ones */
 #define RELEASE(world, body) \
     do \

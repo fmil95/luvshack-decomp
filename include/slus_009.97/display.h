@@ -59,8 +59,6 @@ void func_800602C0(s32, s32, s32, s32, s32, s32, void (*)(s32, s32, u8 *, s32));
 void func_80060614(void);
 void func_800606F4(void);
 void func_800610E4(void);
-void func_800669D4(void);
-void func_80066DA0(void);
 void func_80068A30(void);
 void func_80068C04(void);
 void func_80068E38(void);
@@ -70,7 +68,6 @@ void func_8006D370(s32, s32, u8 *, s32);
 void func_8006D46C(void);
 void func_8006FD8C(void);
 
-extern ScreenArea D_8007F0CC; /* all the video memory */
 extern f64 D_800BEA50; /* time of the last picture */
 extern f64 D_800BEA58; /* time of the start */
 extern FrameBuffer *D_800BEA60; /* the one shown */
@@ -78,8 +75,10 @@ extern s32 D_800BEA64;
 extern void (*D_800BF608)(void);
 extern f64 D_80109410[]; /* time of the last pictures */
 extern s32 D_80109450;
+extern s32 D_80109454; /* unused */
 extern u32 D_80109458; /* size of the screen */
 extern u32 D_8010945C;
+extern s32 D_80109460[2]; /* unused */
 extern Camera D_80109468;
 extern ScreenArea D_801095F0; /* part in use */
 extern u32 *D_801095F8; /* list of things to draw */

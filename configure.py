@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent
 CONFIGS = ROOT / "config" / "splat"
 MAIN = "slus_009.97"
 OVERLAY_VRAM = 0x800C04B0
+MAIN_VRAM = 0x8000F800  # where the start of the file would be: its 0x800 byte header is not loaded
 CC_DEPS = "tools/cc.sh tools/aspsx_fixes.py include/include_asm.h include/labels.inc"
 
 RULES = """\
@@ -51,20 +52,34 @@ def split(name):
         [sys.executable, "-m", "splat", "split", f"config/splat/{name}.yaml"],
         cwd=ROOT, capture_output=True, text=True,
     )
+    script = ROOT / "build" / f"{name}.ld"
+    if name == MAIN and r.returncode == 0:
+        # The variables of each file start at a multiple of 8. Its data and code, at one of 4.
+        text = script.read_text()
+        script.write_text(text.replace(".main_bss (NOLOAD) : SUBALIGN(4)", ".main_bss (NOLOAD) : SUBALIGN(8)"))
     return name, r.returncode, r.stdout + r.stderr
 
 
 def extract_shapes():
     """Write movie shapes from the user's disc as C initializers. They stay out of Git."""
+    binaries = {}
     for line in (ROOT / "config/shapes.txt").read_text().splitlines():
         if not line or line.startswith("#"):
             continue
-        overlay, symbol, count = line.split()
-        data = (ROOT / f"orig/OVERLAY/{overlay.upper()}.OVL").read_bytes()
-        rows = struct.iter_unpack("<i8h", data[int(symbol[2:], 16) - OVERLAY_VRAM:][:int(count) * 20])
-        text = "".join(f"{{ {r[0]}, {{ {{ {r[1]}, {r[2]} }}, {{ {r[3]}, {r[4]} }}, {{ {r[5]}, {r[6]} }}, "
-                       f"{{ {r[7]}, {r[8]} }} }} }},\n" for r in rows)
-        out = ROOT / "assets" / overlay / f"{symbol}.inc"
+        binary, symbol, count, *kind = line.split()
+        if binary not in binaries:
+            path = "orig/SLUS_009.97" if binary == MAIN else f"orig/OVERLAY/{binary.upper()}.OVL"
+            binaries[binary] = (ROOT / path).read_bytes()
+        start = int(symbol[2:], 16) - (MAIN_VRAM if binary == MAIN else OVERLAY_VRAM)
+        if kind == ["bytes"]:
+            data = binaries[binary][start:start + int(count)]
+            text = "".join("    " + ", ".join(f"0x{b:02X}" for b in data[i:i + 8]) + ",\n"
+                           for i in range(0, len(data), 8))
+        else:
+            rows = struct.iter_unpack("<i8h", binaries[binary][start:start + int(count) * 20])
+            text = "".join(f"{{ {r[0]}, {{ {{ {r[1]}, {r[2]} }}, {{ {r[3]}, {r[4]} }}, {{ {r[5]}, {r[6]} }}, "
+                           f"{{ {r[7]}, {r[8]} }} }} }},\n" for r in rows)
+        out = ROOT / "assets" / binary / f"{symbol}.inc"
         if not out.exists() or out.read_text() != text:
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(text)

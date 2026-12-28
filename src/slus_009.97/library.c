@@ -1,5 +1,10 @@
 #include "slus_009.97/library.h"
 
+s32 D_80109200;
+s32 D_80109204;
+s32 D_80109208;
+s32 (*D_8010920C)(void *, void *);
+
 static inline s32 Length(char *text)
 {
     char *end = text;

@@ -58,7 +58,6 @@ void SetRotMatrix(GteMatrix *);
 void SetTransMatrix(GteMatrix *);
 s32 RotTransPers(ScreenPoint *, ScreenPoint *, s32 *, s32 *);
 
-extern char D_8007F5D8[]; /* "DRAW_RotTransPers" */
 extern s32 D_800BFA84; /* half of the height */
 extern GteMatrix D_8010E778; /* place of what is drawn */
 extern PaintMode D_8010E798;

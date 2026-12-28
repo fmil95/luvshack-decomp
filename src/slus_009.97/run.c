@@ -1,10 +1,19 @@
 #include "slus_009.97/run.h"
+#include "slus_009.97/acclaim.h"
+#include "slus_009.97/comedy.h"
+#include "slus_009.97/legal.h"
+#include "slus_009.97/movement.h"
+#include "slus_009.97/nopad.h"
+#include "slus_009.97/quiz.h"
+#include "slus_009.97/trivia.h"
+
+Run *D_80105098;
 
 void func_80041F08(void)
 {
     s16 i;
 
-    D_80105098 = func_80059CE0(sizeof(Run), &D_8007DDAC, 0);
+    D_80105098 = func_80059CE0(sizeof(Run), "", 0);
     func_8005B888(D_80105098, 0, sizeof(Run));
     D_80105098->done = 0;
     func_8001532C(&D_80105098->world);
@@ -15,6 +24,30 @@ void func_80041F08(void)
         func_80045D4C(i, 0);
     }
 }
+
+Overlay D_800BBC98[20] =
+{
+    { 0, func_800418D0, LAYOUTS("NOCONT"), NULL },
+    { 1, func_8003E7E8, LAYOUTS("LEGAL"), NULL },
+    { 2, func_8003F200, LAYOUTS("ACCLAIM1"), NULL },
+    { 3, func_8003F3CC, LAYOUTS("COMEDY"), NULL },
+    { 4, func_800C08DC, LAYOUTS("INTRO"), "OVERLAY\\INTRO.OVL" },
+    { 5, func_800C0768, LAYOUTS("NUMPLYRS"), "OVERLAY\\NUMPLAY.OVL" },
+    { 6, func_800C40D0, LAYOUTS("CHARSEL"), "OVERLAY\\CHARSEL.OVL" },
+    { 7, func_800C0AA4, LAYOUTS("LUVMETER"), "OVERLAY\\LUVMETER.OVL" },
+    { 8, func_800C617C, LAYOUTS("WHEEL"), "OVERLAY\\WHEEL.OVL" },
+    { 10, func_800C0838, LAYOUTS("HOWTO"), "OVERLAY\\HOWTO.OVL" },
+    { 11, func_800C04B4, LAYOUTS("ANALPROB"), "OVERLAY\\ANAL.OVL" },
+    { 12, func_800418B4, LAYOUTS("MGMOD"), NULL },
+    { 13, func_800C0750, LAYOUTS("DOUBLE"), "OVERLAY\\DOUBLE.OVL" },
+    { 14, func_80033C04, LAYOUTS("TRIVIA"), NULL },
+    { 15, func_800C274C, LAYOUTS("MGOUT"), "OVERLAY\\MGOUT.OVL" },
+    { 16, func_8003DAB4, LAYOUTS("TRIVIAC"), NULL },
+    { 17, func_800C04B4, LAYOUTS("THEEND"), "OVERLAY\\THEEND.OVL" },
+    { 18, func_800C04B4, LAYOUTS("CREDITS"), "OVERLAY\\CREDITS.OVL" },
+    { 19, func_800C1C4C, LAYOUTS("SCORES"), "OVERLAY\\SCORE.OVL" },
+    { 20, func_800C2CC4, LAYOUTS("roy"), "OVERLAY\\ROY.OVL" },
+};
 
 void func_80041FC0(void)
 {
@@ -98,6 +131,20 @@ void func_800421D0(void)
 /* Runs the current screen until it ends. Two registers are swapped in the lookup */
 #ifndef NON_MATCHING
 INCLUDE_ASM("asm/slus_009.97/nonmatchings/run", func_800421D8);
+const char D_8007E1D0[] = "rb";
+char *const D_8007E1D4[] =
+{
+    NULL,
+    (char *)func_800421D8 + 0xC0,
+    (char *)func_800421D8 + 0xC0,
+    (char *)func_800421D8 + 0xC0,
+    (char *)func_800421D8 + 0xC0,
+    (char *)func_800421D8 + 0xD0,
+    (char *)func_800421D8 + 0xC0,
+    (char *)func_800421D8 + 0xC0,
+    (char *)func_800421D8 + 0xD0,
+    (char *)func_800421D8 + 0xC0,
+};
 #else
 /* Entry of a screen in the list of overlays */
 static inline Overlay *FindOverlay(s32 screen)

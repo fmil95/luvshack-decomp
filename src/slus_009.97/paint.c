@@ -1,5 +1,12 @@
 #include "slus_009.97/paint.h"
 
+GteMatrix D_8010E778;
+PaintMode D_8010E798;
+Texture *D_8010E7B0;
+
+s32 D_800BFA84 = 0;
+f32 D_800BFA88[3] = { 0.0f, 100000000.0f, -100000000.0f }; /* unused */
+
 /* Mixes an item when the mode allows it and its color has less than the whole brightness */
 #define SET_MIXED(item, from)                          \
     {                                                  \
@@ -42,7 +49,7 @@ ScreenPoint *func_80066E4C(Corner *corners, s32 count)
     s32 depth;
     s32 flags;
 
-    func_8006FE44(23, D_8007F5D8);
+    func_8006FE44(23, "DRAW_RotTransPers");
     func_8006CDC8(&SCRATCH->view);
     ApplyMatrixLV(&SCRATCH->view, D_8010E778.move, D_8010E778.move);
     SCRATCH->view.move[0] += D_8010E778.move[0];

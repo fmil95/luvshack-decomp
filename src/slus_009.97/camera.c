@@ -1,5 +1,15 @@
 #include "slus_009.97/camera.h"
 
+Side D_800BF644[] =
+{
+    { 3, 1, 5, 7 },
+    { 7, 5, 4, 6 },
+    { 6, 4, 0, 2 },
+    { 2, 0, 1, 3 },
+    { 2, 3, 7, 6 },
+    { 5, 1, 0, 4 },
+};
+
 static inline void ClearBorder(Camera *camera)
 {
     camera->rotation.m[3][0] = 0.0f;
@@ -589,7 +599,7 @@ inline void func_80063CA4(Camera *camera, f32 *angleX, f32 *angleY)
 {
     Vector origin = { 0 };
     char pad[STACK_PAD(origin)];
-    Vector ahead = D_8007F194;
+    Vector ahead = { 0.0f, 0.0f, 1.0f };
     char pad2[STACK_PAD(ahead)];
 
     func_800616D0(camera, SPACE_WORLD, &ahead, SPACE_CAMERA, &ahead);

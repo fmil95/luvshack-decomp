@@ -1,4 +1,21 @@
 #include "slus_009.97/geometry.h"
+#include "slus_009.97/assert.h"
+
+s32 D_80110898;
+u16 D_8011089C;
+u16 D_8011089E;
+s32 D_801108A0;
+
+s32 D_800BFB78 = 0;
+s32 D_800BFB7C = 0;
+u32 D_800BFB80 = 0x801FE000;
+u16 D_800BFB84[] = { 0, 0xFFFF };
+s32 D_800BFB88 = 0;
+
+u8 D_800BFB8C[] =
+{
+#include "slus_009.97/D_800BFB8C.inc"
+};
 
 void func_8006C9E0(GteMatrix *m)
 {
@@ -153,8 +170,8 @@ void func_8006D00C(void)
     func_800587B0(start, D_800BFB80 - start);
     func_8005BE58();
     func_800563D8();
-    func_8005BC20(D_8007F5EC, (D_800BFB80 - start) >> 10);
-    D_800BF608 = func_80066DA0;
+    func_8005BC20("Heap Initialized: %d kbytes\n", (D_800BFB80 - start) >> 10);
+    D_800BF608 = (void (*)(void))func_80066DA0;
     func_8006ED94(8, 384);
     func_80044644(0, 0);
 }
@@ -166,7 +183,7 @@ void func_8006D154(void)
     u8 *bits = D_800BFB8C;
     s32 x = 0;
     s32 y = 0;
-    u8 *pixels = func_80059CE0(0x2000, D_8007F60C, 0);
+    u8 *pixels = func_80059CE0(0x2000, "", 0);
     s32 left;
     s32 row;
     u8 *to;

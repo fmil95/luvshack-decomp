@@ -4,6 +4,7 @@
 #if !defined(M2CTX) && !defined(PERMUTER)
 
 #ifndef INCLUDE_ASM
+/* Goes back to the section before it, since the compiler does not know that it changed */
 #define INCLUDE_ASM(FOLDER, NAME) \
     __asm__( \
         ".section .text\n" \
@@ -12,6 +13,7 @@
         "    .include \"" FOLDER "/" #NAME ".s\"\n" \
         "    .set reorder\n" \
         "    .set at\n" \
+        ".previous\n" \
     )
 #endif
 #ifndef INCLUDE_RODATA

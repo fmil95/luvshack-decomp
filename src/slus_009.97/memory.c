@@ -1,5 +1,25 @@
 #include "slus_009.97/memory.h"
 
+/* Line of the list of blocks */
+#define LINE \
+    "---------------------------------------------------------------------------------------------\n"
+
+Block *D_80108FC0;
+s32 D_80108FC4; /* unused; the layout leaves room for it */
+s32 D_80108FC8[2]; /* unused; the layout leaves room for it */
+MemoryLink D_80108FD0[22];
+MemoryLink D_80109080[22];
+MemoryLink D_80109130[8];
+MemoryLink D_80109170[8];
+s32 D_801091B0[8];
+s32 D_801091D0[8];
+s32 D_801091F0;
+s32 D_801091F4;
+s32 D_801091F8;
+
+u8 D_800BE9F8 = 0;
+u8 D_800BE9F9 = 0;
+
 /* How often a size can be halved, at most 20 */
 static inline s32 SizeClass(s32 size)
 {
@@ -229,62 +249,81 @@ inline Block *func_8005A154(Block *block)
 
 #ifndef NON_MATCHING
 INCLUDE_ASM("asm/slus_009.97/nonmatchings/memory", func_80058910);
+const char D_8007ECF8[] = "wt";
+const char D_8007ECFC[] = "\n";
+const char D_8007ED00[] = "B: Break   F: Front waste   R: Rear waste   HI: Heap Index\n";
+const char D_8007ED3C[] = LINE;
+const char D_8007ED9C[] = "Total Allocated Memory : %d \n";
+const char D_8007EDBC[] = "Total Free Memory      : %d \n";
+const char D_8007EDDC[] = "                       /----------------------------------\\\n";
+const char D_8007EE1C[] = "                       |       BLOCKS IN GLOBAL HEAP      |\n";
+const char D_8007EE5C[] = "BFR |  Address   |  BSize  |  USize  |  State   | HI | SeqNum | LNum | FileName\n";
+const char D_8007EEB0[] = "B";
+const char D_8007EEB4[] = ".";
+const char D_8007EEB8[] = ".. |";
+const char D_8007EEC0[] = "F";
+const char D_8007EEC4[] = "R |";
+const char D_8007EEC8[] = ". |";
+const char D_8007EECC[] = " 0x%8.8X | %7d | %7d |";
+const char D_8007EEE4[] = " FFFFFFFF | %2d |";
+const char D_8007EEF8[] = " AAAAAAAA | %2d |";
 #else
 void func_80058910(char *name)
 {
     char line[512];
     char *text;
     u32 end = 0;
-    void *file = func_8005BEEC(name, D_8007ECF8);
+    void *file = func_8005BEEC(name, "wt");
     Block *block = D_80108FC0;
 
-    func_8005BD44(file, func_8005BBCC(D_8007ECFC));
-    func_8005BD44(file, func_8005BBCC(D_8007ED00));
-    func_8005BD44(file, func_8005BBCC(D_8007ED3C));
-    func_8005BD44(file, func_8005BBCC(D_8007ECFC));
-    func_8005BD44(file, func_8005BBCC(D_8007ED9C, Used()));
-    func_8005BD44(file, func_8005BBCC(D_8007EDBC, Unused()));
-    func_8005BD44(file, func_8005BBCC(D_8007ECFC));
-    func_8005BD44(file, func_8005BBCC(D_8007EDDC));
-    func_8005BD44(file, func_8005BBCC(D_8007EE1C));
-    func_8005BD44(file, func_8005BBCC(D_8007ED3C));
-    func_8005BD44(file, func_8005BBCC(D_8007EE5C));
-    func_8005BD44(file, func_8005BBCC(D_8007ED3C));
+    func_8005BD44(file, func_8005BBCC("\n"));
+    func_8005BD44(file, func_8005BBCC("B: Break   F: Front waste   R: Rear waste   HI: Heap Index\n"));
+    func_8005BD44(file, func_8005BBCC(LINE));
+    func_8005BD44(file, func_8005BBCC("\n"));
+    func_8005BD44(file, func_8005BBCC("Total Allocated Memory : %d \n", Used()));
+    func_8005BD44(file, func_8005BBCC("Total Free Memory      : %d \n", Unused()));
+    func_8005BD44(file, func_8005BBCC("\n"));
+    func_8005BD44(file, func_8005BBCC("                       /----------------------------------\\\n"));
+    func_8005BD44(file, func_8005BBCC("                       |       BLOCKS IN GLOBAL HEAP      |\n"));
+    func_8005BD44(file, func_8005BBCC(LINE));
+    func_8005BD44(
+        file, func_8005BBCC("BFR |  Address   |  BSize  |  USize  |  State   | HI | SeqNum | LNum | FileName\n"));
+    func_8005BD44(file, func_8005BBCC(LINE));
     for (; block != NULL; block = block->above)
     {
         line[0] = 0;
         if (end != block->start)
         {
-            func_8005B460(line, func_8005BBCC(D_8007EEB0));
+            func_8005B460(line, func_8005BBCC("B"));
         }
         else
         {
-            func_8005B460(line, func_8005BBCC(D_8007EEB4));
+            func_8005B460(line, func_8005BBCC("."));
         }
         if (block->unused)
         {
-            func_8005B460(line, func_8005BBCC(D_8007EEB8));
+            func_8005B460(line, func_8005BBCC(".. |"));
         }
         else
         {
             if (block->start != (u32)block)
             {
-                func_8005B460(line, func_8005BBCC(D_8007EEC0));
+                func_8005B460(line, func_8005BBCC("F"));
             }
             else
             {
-                func_8005B460(line, func_8005BBCC(D_8007EEB4));
+                func_8005B460(line, func_8005BBCC("."));
             }
             if (block->start + block->size != (u32)block + sizeof(Block) + ALIGN_BLOCK(block->used))
             {
-                func_8005B460(line, func_8005BBCC(D_8007EEC4));
+                func_8005B460(line, func_8005BBCC("R |"));
             }
             else
             {
-                func_8005B460(line, func_8005BBCC(D_8007EEC8));
+                func_8005B460(line, func_8005BBCC(". |"));
             }
         }
-        func_8005B460(line, func_8005BBCC(D_8007EECC, block->start, block->size, block->used));
+        func_8005B460(line, func_8005BBCC(" 0x%8.8X | %7d | %7d |", block->start, block->size, block->used));
         end = block->start + block->size;
         if (block->unused)
         {
@@ -297,20 +336,25 @@ void func_80058910(char *name)
                 class++;
                 size >>= 1;
             }
-            func_8005B460(line, func_8005BBCC(D_8007EEE4, class));
+            func_8005B460(line, func_8005BBCC(" FFFFFFFF | %2d |", class));
         }
         else
         {
-            func_8005B460(line, func_8005BBCC(D_8007EEF8, block->owner));
+            func_8005B460(line, func_8005BBCC(" AAAAAAAA | %2d |", block->owner));
             text = line;
         }
-        func_8005B460(line, func_8005BBCC(D_8007ECFC));
+        func_8005B460(line, func_8005BBCC("\n"));
         func_8005BD44(file, text);
     }
-    func_8005BD44(file, func_8005BBCC(D_8007ED3C));
+    func_8005BD44(file, func_8005BBCC(LINE));
     func_8005BF14(file);
 }
 #endif
+
+inline void func_80059CBC(void)
+{
+    func_80058910("HeapDump.txt");
+}
 
 #ifndef NON_MATCHING
 INCLUDE_ASM("asm/slus_009.97/nonmatchings/memory", func_80058D08);
@@ -440,14 +484,14 @@ void *func_800591E0(s32 owner, s32 size, char *name, s32 flag)
     func_8005A01C(&block, &address, size, 4);
     if (block == NULL)
     {
-        func_80058910(D_8007EF1C);
+        func_80058910("memfail.txt");
     }
     if (block != NULL)
     {
         block = func_80058D08(block, address, size, owner, name, flag);
         if (block == NULL)
         {
-            func_80058910(D_8007EF1C);
+            func_80058910("memfail.txt");
             if (block == NULL)
             {
                 return NULL;
@@ -469,7 +513,7 @@ void *func_800593C4(s32 size, s32 shift, s32 owner, char *name, s32 flag)
         block = func_80058D08(block, address, size, owner, name, flag);
         if (block == NULL)
         {
-            func_80058910(D_8007EF1C);
+            func_80058910("memfail.txt");
             if (block == NULL)
             {
                 return NULL;
@@ -541,6 +585,7 @@ void *func_80059584(Block *block, s32 size, char *name, s32 flag)
 }
 
 #ifndef NON_MATCHING
+const char D_8007EF28[] = "";
 INCLUDE_ASM("asm/slus_009.97/nonmatchings/memory", func_80059730);
 #else
 void *func_80059730(Block *block, s32 size, char *name, s32 flag)
@@ -580,7 +625,7 @@ void *func_80059730(Block *block, s32 size, char *name, s32 flag)
         }
     }
     D_801091D0[block->owner] -= block->used;
-    new = func_800591E0(block->owner, size, D_8007EF28, 0);
+    new = func_800591E0(block->owner, size, "", 0);
     D_801091D0[block->owner] += block->used;
     if (new != NULL)
     {
@@ -745,17 +790,12 @@ s32 func_80059C9C(void *data)
     return BLOCK(data)->used;
 }
 
-void func_80059CBC(void)
-{
-    func_80058910(D_8007EF0C);
-}
-
-void *func_80059CE0(s32 size, char *name, s32 flag)
+inline void *func_80059CE0(s32 size, char *name, s32 flag)
 {
     return func_800591E0(0, size, name, flag);
 }
 
-void *func_80059D14(void *data, s32 size, char *name, s32 flag)
+inline void *func_80059D14(void *data, s32 size, char *name, s32 flag)
 {
     Block *block;
     s32 more;
@@ -782,7 +822,7 @@ void *func_80059D14(void *data, s32 size, char *name, s32 flag)
     return data;
 }
 
-void *func_80059DB4(u32 address, s32 size, s32 owner, char *name, s32 flag)
+inline void *func_80059DB4(u32 address, s32 size, s32 owner, char *name, s32 flag)
 {
     Block *block;
     u32 end;
@@ -802,7 +842,7 @@ void *func_80059DB4(u32 address, s32 size, s32 owner, char *name, s32 flag)
                 block = func_80058D08(block, address, size, owner, name, flag);
                 if (block == NULL)
                 {
-                    func_80058910(D_8007EF1C);
+                    func_80058910("memfail.txt");
                     return NULL;
                 }
                 return block + 1;
@@ -812,12 +852,12 @@ void *func_80059DB4(u32 address, s32 size, s32 owner, char *name, s32 flag)
     return NULL;
 }
 
-Block *func_80059F14(void *data)
+inline Block *func_80059F14(void *data)
 {
     return BLOCK(data);
 }
 
-void func_80059F1C(Block *block, s32 size, u32 start)
+inline void func_80059F1C(Block *block, s32 size, u32 start)
 {
     block->link.next = NULL;
     block->link.previous = NULL;
@@ -830,22 +870,22 @@ void func_80059F1C(Block *block, s32 size, u32 start)
     block->owner = 0;
 }
 
-void func_80059F48(MemoryLink *list, MemoryLink *link)
+inline void func_80059F48(MemoryLink *list, MemoryLink *link)
 {
     Insert(list, link);
 }
 
-void func_80059F68(MemoryLink *link)
+inline void func_80059F68(MemoryLink *link)
 {
     Remove(link);
 }
 
-s32 func_80059F94(s32 size)
+inline s32 func_80059F94(s32 size)
 {
     return SizeClass(size);
 }
 
-void func_80059FC0(Block *block)
+inline void func_80059FC0(Block *block)
 {
     InsertUnused(block);
 }

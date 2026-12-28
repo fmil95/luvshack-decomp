@@ -1,5 +1,22 @@
 #include "slus_009.97/pads.h"
 
+Packet D_8010E7B8[2];
+s32 D_8010E7FC; /* unused; the layout leaves room for it */
+s32 D_8010E800[2]; /* unused; the layout leaves room for it */
+s32 D_8010E808[12];
+s32 D_8010E838[12];
+s16 D_8010E868[16];
+s16 D_8010E888[16];
+s16 D_8010E8A8[16];
+s16 D_8010E8C8[16];
+Pad D_8010E8E8[10];
+s32 D_8010E9B0[2]; /* unused; the layout leaves room for it */
+Pad D_8010E9B8[10];
+
+s32 D_800BFA94 = 0;
+s32 D_800BFA98 = 0;
+Packet *D_800BFA9C[] = { D_8010E7B8, &D_8010E7B8[1] };
+
 static inline void Send(s16 port, s16 kind, s16 key, s16 value)
 {
     Press press;

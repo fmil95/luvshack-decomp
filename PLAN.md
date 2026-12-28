@@ -423,12 +423,14 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 ## Next step
 
-**The main executable** (started 27 December). `src/slus_009.97/` holds the finished parts; the rest is still one
-`asm` entry after another in `config/splat/slus_009.97.yaml`. Files so far, each with a header in `include/slus_009.97/`:
+**The main executable** (27 and 28 December). Every function of the game is in `src/slus_009.97/`, and so are all its
+data, constants and variables. 1,248 of the 1,275 functions match; 26 are C under `NON_MATCHING` that does the same as the
+original, and `func_8006D0EC` is the only one written by hand. Each file has a header in `include/slus_009.97/`:
 
 | Files | What they do |
 |---|---|
 | `frame`, `path`, `box`, `timer`, `actor`, `body`, `world`, `view`, `point` | Moving figures: frames, animations, paths, physics |
+| `names` | List of the sounds: the files of each one |
 | `movie`, `sound` | Movies: drawing and playback calls; sound calls that the overlays use |
 | `figure`, `crowd` | Drawing of one actor, and of all the bodies of a node |
 | `controls`, `minigame`, `choice` | Buttons of the players, running a minigame, and choosing topics and questions |
@@ -442,9 +444,9 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 | `legal`, `acclaim`, `comedy`, `movement`, `nopad`, `timeout` | Screens inside the executable |
 | `quiz` | Small functions of the question screen; its large ones come right before, from 0x80032DE4 |
 | `topics`, `game` | Questions by topic; scores, lives, players and settings |
-| `text` | Random numbers, strings, memory, printing, file calls |
-| `node`, `image`, `texture`, `grid`, `screens`, `events`, `input` | Tree of screen elements, pictures and fonts, tables, events, controllers |
-| `pause` | Pause screen and its pictures |
+| `text`, `format` | Random numbers, strings, memory, printing, file calls; numbers and texts for `printf` |
+| `node`, `image`, `texture`, `grid`, `screens`, `input` | Tree of screen elements, pictures and fonts, tables, events, controllers |
+| `pause`, `pcx` | Pause screen and its pictures; reading of PCX files |
 | `pixels` | Bitmaps and conversion of pixels between formats of color |
 | `report` | Last error message, with its file and line |
 | `arena` | Memory that lasts one picture, with counters of its use |
@@ -461,13 +463,28 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 | `files` | Reading of files from the disc through a queue of requests, with interrupts |
 | `maths` | Logarithm, sines, angles, vectors, and 4x4 matrices with the position in the last row |
 
-Open functions, with C after their `INCLUDE_ASM`: `func_80019B14` (mixer: the loop that gathers the sounds), `func_8003F800`, `func_8003FB74` (choosing), `func_80021F30`, `func_800234CC`, `func_800236B0` (trivia), `func_8001769C` (crowd: two registers), `func_8001B838` (sound), `func_8007026C` (node, draws a picture:
-registers), `func_80071BFC` (node, swaps two list entries), `func_800421D8` (run, main loop: two registers), `func_8005BA18` (text, checksum), `func_80062890` (camera),
-`func_8006487C` (files), `func_80068E38` (pads), `func_8006C894` (queue), `func_8006E924` (vram: registers),
-`func_80058910`, `func_80058D08`, `func_80059730` and `func_800599C4` (memory), `func_80050564` and `func_8005066C`
-(pixels), `func_8005190C`, `func_80051B10`, `func_800521AC` and `func_80055DAC` (maths).
+Open functions, with C after their `INCLUDE_ASM` (the limit agreed for them is 50): `func_8001769C` (crowd),
+`func_80019B14` (mixer), `func_8001B838` (sound), `func_80023D60` (trivia), `func_8003F800` and `func_8003FB74` (choosing),
+`func_800421D8` (run), `func_80050564` and `func_8005066C` (pixels), `func_8005190C`, `func_80051B10`, `func_800521AC` and
+`func_80055DAC` (maths), `func_80058910`, `func_80058D08`, `func_80059730` and `func_800599C4` (memory), `func_8005BA18`
+(text), `func_800606F4` (console), `func_80062890` (camera), `func_8006487C` (files), `func_80068E38` (pads),
+`func_8006C894` (queue), `func_8006E924` (vram), `func_8007026C` and `func_80071BFC` (node).
+
+Each one was run in an emulator against the original, both from the same random registers and memory: same result, memory,
+saved registers and calls in hundreds to thousands of runs. Two real mistakes turned up that way and were corrected. Not
+every branch was reached in the largest ones, so this is strong evidence, not a proof.
 
 Facts about the executable:
+
+- **Overlay area:** 0x800C04B0 to 0x800E0640. The variables come after it, up to 0x80111A57. They are not in the file.
+- **Order of the variables:** that of their first declaration, so the headers list them by address. Each file starts at a
+  multiple of 8 (`configure.py` sets it in the link script).
+- **`inline` functions that are also public** are compiled after the rest of their file, but their texts stay where the
+  source had them. A text that is out of order gives such a function away. They are marked `inline` in the C files.
+- **Equal texts of one file are shared**, so a repeated one marks another file. That is how `pcx` and `names` were found,
+  that `func_8001B64C` belongs to `sound`, and that the events belong to `screens`.
+- `config/exe_texts.ld` gives addresses of texts to functions still in assembly, and the entry points of the overlays.
+- `config/shapes.txt` lists the tables of shapes, and the small font, that `configure.py` takes from the disc.
 
 - **No game function is handwritten assembly.** All 1,275 functions outside the Sony libraries were scanned for
   trapping arithmetic, coprocessor instructions, `k0`/`k1`/`gp`, unsaved registers, missing returns and unfilled delay

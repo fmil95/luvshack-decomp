@@ -125,6 +125,7 @@ typedef struct
     /* 0x23A4 */ AnimFrame resultSheets[2];
 } WheelScreen; /* size 0x23DC */
 
+extern s32 D_80105268[4]; /* from the executable */
 extern Shape D_800C6198[22];
 extern s16 D_800C6350[];
 extern s32 D_800C6354[];

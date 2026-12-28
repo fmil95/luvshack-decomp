@@ -22,10 +22,10 @@ extern s16 D_801051D8[4]; /* the topics before */
 extern s16 D_801051E0;
 extern s16 D_801051E8[4]; /* topics to choose from */
 extern s16 D_801051F0;
+extern s16 D_801051F2;    /* number of topics */
 extern s16 D_801051F4;
 extern Pack *D_801051F8; /* questions */
 extern Topic *D_801051FC;
-extern s32 D_801052C4;
 
 void func_80044FD4(void);
 s16 func_8004503C(void);

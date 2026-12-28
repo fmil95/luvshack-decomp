@@ -2,6 +2,22 @@
 
 #include "slus_009.97/loading.h"
 
+s32 D_800E08C0;
+s32 D_800E08C4; /* unused; the layout leaves room for it */
+s32 D_800E08C8[260]; /* unused; the layout leaves room for it */
+s32 D_800E0CD8;
+
+s32 D_8007FA3C = -1;
+s16 D_8007FA40[2][3] = { { 0, 1, 2 }, { 0, 2, 3 } };
+
+EventHandler D_8007FA4C[2] =
+{
+    { 0xE03, 30000, (EventFunc)func_80018C1C },
+    { 0, 0, NULL },
+};
+
+s32 D_8007FA64 = 0;
+
 /* Same as func_800184E4 */
 static inline void AddImage(ShapeSet *set, u16 id)
 {
@@ -17,7 +33,7 @@ static inline void AddImage(ShapeSet *set, u16 id)
         set = set->next;
     } while (set != NULL);
     set = last;
-    set->next = func_80059CE0(sizeof(ShapeSet), D_80078E08, 0);
+    set->next = func_80059CE0(sizeof(ShapeSet), "", 0);
     func_8005B888(set->next, 0, sizeof(ShapeSet));
     set = set->next;
     set->id = id;
@@ -200,7 +216,7 @@ void func_800184E4(ShapeSet *set, u16 id)
         set = set->next;
     } while (set != NULL);
     set = last;
-    set->next = func_80059CE0(sizeof(ShapeSet), D_80078E08, 0);
+    set->next = func_80059CE0(sizeof(ShapeSet), "", 0);
     func_8005B888(set->next, 0, sizeof(ShapeSet));
     set = set->next;
     set->id = id;
@@ -246,7 +262,7 @@ Movie *func_800186D0(Node *parent, s32 id, ShapeSet *shapes)
     Movie *movie = (Movie *)func_80071748(parent, id);
 
     movie->layer = 0xBEEF;
-    movie->state = func_80059CE0(sizeof(MovieState), D_80078E08, 0);
+    movie->state = func_80059CE0(sizeof(MovieState), "", 0);
     func_8005B888(movie->state, 0, sizeof(MovieState));
     movie->state->shapes = shapes;
     return movie;
@@ -311,7 +327,7 @@ void func_80018810(Movie *movie, Cue *cues)
             count++;
         }
     }
-    state->sounds = func_80059CE0((count + 1) * sizeof(CueSound), D_80078E08, 0);
+    state->sounds = func_80059CE0((count + 1) * sizeof(CueSound), "", 0);
     count = 0;
     for (cue = state->cues; cue->type != 0; cue++)
     {

@@ -3,7 +3,7 @@
 
 #include "engine.h"
 
-#include "slus_009.97/events.h"
+#include "slus_009.97/screens.h"
 #include "slus_009.97/movie.h"
 
 /* Screen of the television channel */

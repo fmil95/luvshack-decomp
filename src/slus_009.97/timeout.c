@@ -1,5 +1,24 @@
 #include "slus_009.97/timeout.h"
 
+Timeout D_80105080;
+Timeout *D_80105090;
+
+EventHandler D_800BBC08[] =
+{
+    { 0xE07, 1, (EventFunc)func_80041D8C },
+    { 0xE08, 1, (EventFunc)func_80041E04 },
+    { 0xE03, 1, (EventFunc)func_80041E4C },
+    { 0x7, 1, (EventFunc)func_80042A30 },
+    { 0x8, 1, (EventFunc)func_80042A30 },
+    { 0x5, 1, (EventFunc)func_80042CD8 },
+    { 0x6, 1, (EventFunc)func_80042CD8 },
+    { 0xC, 1, (EventFunc)func_800437F8 },
+    { 0xE, 1, (EventFunc)func_800431F0 },
+    { 0x9, 1, (EventFunc)func_800430C4 },
+    { 0xB, 1, (EventFunc)func_80042F60 },
+    { 0, 0, NULL },
+};
+
 void func_80041C38(Node *root)
 {
     D_80105090 = &D_80105080;

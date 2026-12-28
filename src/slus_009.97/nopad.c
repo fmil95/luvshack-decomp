@@ -1,5 +1,27 @@
 #include "slus_009.97/nopad.h"
 
+NoPad D_80105008;
+char D_80105018[100];
+NoPad *D_8010507C;
+
+EventHandler D_800BBB74[] =
+{
+    { 0xE07, 1, (EventFunc)func_80041920 },
+    { 0xE08, 1, (EventFunc)func_80041998 },
+    { 0xE03, 1, (EventFunc)func_800419DC },
+    { 0x7, 1, (EventFunc)func_80042A30 },
+    { 0x8, 1, (EventFunc)func_80042A30 },
+    { 0x5, 1, (EventFunc)func_80042CD8 },
+    { 0x6, 1, (EventFunc)func_80042CD8 },
+    { 0xC, 1, (EventFunc)func_800437F8 },
+    { 0xE, 1, (EventFunc)func_800431F0 },
+    { 0x9, 1, (EventFunc)func_800430C4 },
+    { 0xB, 1, (EventFunc)func_80042F60 },
+    { 0, 0, NULL },
+};
+
+s32 D_800BBC04 = 0;
+
 EventFunc func_800418D0(s32 which)
 {
     EventFunc func = NULL;

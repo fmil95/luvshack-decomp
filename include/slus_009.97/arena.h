@@ -15,7 +15,6 @@ typedef struct
 
 void func_8005E80C(void);
 
-extern char D_8007F18C[];
 extern s32 D_800BF610; /* the memory exists */
 extern u8 *D_800BF614[]; /* one for each picture */
 extern Gauge D_800BF61C; /* free */

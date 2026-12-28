@@ -1,5 +1,14 @@
 #include "slus_009.97/choice.h"
 
+s16 D_801051D8[4];
+s16 D_801051E0;
+s16 D_801051E8[4];
+s16 D_801051F0;
+s16 D_801051F2;
+s16 D_801051F4;
+Pack *D_801051F8;
+Topic *D_801051FC;
+
 /* 1 if the topic can be chosen, or could the time before */
 static inline s32 IsUsed(s16 topic)
 {
@@ -53,7 +62,7 @@ static inline void ForgetQuestions(s16 number)
 /* Reads the questions */
 void func_800447AC(void)
 {
-    void *file = func_8005BEEC(D_8007E80C, D_8007E81C);
+    void *file = func_8005BEEC("DATA\\QDATA.DAT", "rb");
     s32 size;
     s16 i;
     s16 j;
@@ -64,13 +73,13 @@ void func_800447AC(void)
     size = func_8005C004(file);
     func_8005BFDC(file, 0, 0);
     D_801051F8 = NULL;
-    D_801051F8 = func_80059CE0(size, D_8007E820, 0);
+    D_801051F8 = func_80059CE0(size, "", 0);
     func_8005B888(D_801051F8, 0, size);
     func_8005BF3C(D_801051F8, size, 1, file);
     func_8005BF14(file);
     D_801051F2 = *(u16 *)D_801051F8;
     D_801051FC = NULL;
-    D_801051FC = func_80059CE0(D_801051F2 * sizeof(Topic), D_8007E820, 0);
+    D_801051FC = func_80059CE0(D_801051F2 * sizeof(Topic), "", 0);
     func_8005B888(D_801051FC, 0, D_801051F2 * sizeof(Topic));
     func_80045134();
     func_8004516C();

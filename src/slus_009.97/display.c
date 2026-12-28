@@ -1,4 +1,27 @@
 #include "slus_009.97/display.h"
+#include "slus_009.97/assert.h"
+
+f64 D_80109410[8];
+s32 D_80109450;
+s32 D_80109454; /* unused; the layout leaves room for it */
+u32 D_80109458;
+u32 D_8010945C;
+s32 D_80109460[2]; /* unused; the layout leaves room for it */
+Camera D_80109468;
+ScreenArea D_801095F0;
+u32 *D_801095F8;
+s16 D_801095FC;
+s16 D_801095FE;
+GteMatrix D_80109600;
+u32 *D_80109620;
+FrameBuffer D_80109628[2];
+s32 D_80109708;
+u32 *D_8010970C;
+
+f64 D_800BEA50 = 0.0;
+f64 D_800BEA58 = 0.0;
+FrameBuffer *D_800BEA60 = NULL;
+s32 D_800BEA64 = 0;
 
 static inline void NewLists(void)
 {
@@ -44,7 +67,7 @@ f64 func_8005E000(void)
 
 s32 func_8005E03C(s32 width, s32 height, s32 colors, s32 memory)
 {
-    ScreenArea all = D_8007F0CC;
+    ScreenArea all = { 0, 0, 1024, 512 };
     char pad[STACK_PAD(all)];
 
     ResetCallback();
@@ -70,7 +93,7 @@ s32 func_8005E03C(s32 width, s32 height, s32 colors, s32 memory)
     InitGeom();
     D_800BEA60 = &D_80109628[0];
     VSyncCallback(func_8005E864);
-    D_800BF608 = func_800669D4;
+    D_800BF608 = (void (*)(void))func_800669D4;
     D_801095F0.x = 0;
     D_801095F0.y = 0;
     D_801095F0.width = width;
@@ -153,7 +176,7 @@ void func_8005E6A0(void)
     func_80069498();
     func_800610E4();
     func_800631B4(&D_80109468);
-    D_800BF608 = func_80066DA0;
+    D_800BF608 = (void (*)(void))func_80066DA0;
     StopCallback();
 }
 

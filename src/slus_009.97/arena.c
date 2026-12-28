@@ -1,5 +1,19 @@
 #include "slus_009.97/arena.h"
 
+s32 D_8010DD30;
+s32 D_8010DD34;
+s32 D_8010DD38;
+u8 *D_8010DD40[16];
+s32 D_8010DD80;
+u8 *D_8010DD84;
+u8 *D_8010DD88;
+
+s32 D_800BF610 = 0;
+u8 *D_800BF614[2] = { 0 };
+Gauge D_800BF61C = { 0.0f, 100000000.0f, -100000000.0f };
+Gauge D_800BF628 = { 0.0f, 100000000.0f, -100000000.0f };
+Gauge D_800BF634 = { 0.0f, 100000000.0f, -100000000.0f };
+
 static inline void AtLeast(f32 *value, f32 low)
 {
     if (*value < low)
@@ -92,8 +106,8 @@ void *func_8005FEEC(s32 size)
 void func_80060088(s32 size)
 {
     size = ALIGN(size);
-    D_800BF614[0] = func_80059CE0(size, D_8007F18C, 0);
-    D_800BF614[1] = func_80059CE0(size, D_8007F18C, 0);
+    D_800BF614[0] = func_80059CE0(size, "", 0);
+    D_800BF614[1] = func_80059CE0(size, "", 0);
     D_8010DD34 = size;
     D_8010DD38 = size;
     D_8010DD30 = 0;
@@ -121,8 +135,8 @@ void func_80060178(void)
         func_8005E80C();
         func_80059B40(D_800BF614[0]);
         func_80059B40(D_800BF614[1]);
-        D_800BF614[0] = func_80059CE0(D_8010DD38, D_8007F18C, 0);
-        D_800BF614[1] = func_80059CE0(D_8010DD38, D_8007F18C, 0);
+        D_800BF614[0] = func_80059CE0(D_8010DD38, "", 0);
+        D_800BF614[1] = func_80059CE0(D_8010DD38, "", 0);
         D_8010DD34 = D_8010DD38;
     }
     D_8010DD30 = 1 - D_8010DD30;

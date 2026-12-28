@@ -1,5 +1,7 @@
 #include "slus_009.97/profile.h"
 
+Stopwatch D_80111110[30];
+
 /* The timer counts the lines of the picture, about 15720 in a second */
 static inline u32 Microseconds(u32 ticks)
 {
@@ -55,7 +57,7 @@ void func_8006FEB0(s32 index)
 
 void func_8006FF2C(s32 index)
 {
-    func_8005BC90(0, index, D_8007F820, index, func_80070188(D_80111110[index].total), D_80111110[index].count,
+    func_8005BC90(0, index, "%2d: %5d %2d %s", index, func_80070188(D_80111110[index].total), D_80111110[index].count,
                   D_80111110[index].name);
 }
 
@@ -67,7 +69,7 @@ void func_8006FFB0(void)
     {
         if (D_80111110[i].start != 0)
         {
-            func_8005BC90(0, i, D_8007F820, i, func_80070188(D_80111110[i].total), D_80111110[i].count,
+            func_8005BC90(0, i, "%2d: %5d %2d %s", i, func_80070188(D_80111110[i].total), D_80111110[i].count,
                           D_80111110[i].name);
         }
     }

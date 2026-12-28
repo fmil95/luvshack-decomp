@@ -361,8 +361,8 @@ typedef struct
 
 extern View D_800E08B0;
 extern u16 D_80105188;
-extern s32 D_80105228[4];
-extern s32 D_80105268[4]; /* 1 for a player who is in the game */
+extern s16 D_8010518A;
+extern s32 D_8010518C;
 extern s16 D_80106FC0[]; /* sine: 4096 steps, 32000 for 1.0 */
 
 void func_80010000(AnimFrame *, s16);
@@ -603,6 +603,7 @@ s32 func_800462F0(void);                 /* 1 when paused? */
 void func_80046338(s32);                 /* set the leader */
 void func_80059B40(void *);
 f64 func_8005C180(void);                /* time */
+void func_80059CBC(void);
 void *func_80059CE0(s32, char *, s32);
 s32 func_8005B230(void);                 /* rand */
 s32 func_8005B27C(s32, s32);             /* random number in a range */

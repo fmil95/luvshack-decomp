@@ -13,7 +13,6 @@ void func_8005C16C(void (*)(u8 *), void (*)(u8 *, s32, s32));
 void *func_8005E6F0(void);
 void func_80063B80(void *, s32, Vector *, Vector *);
 
-extern char D_8007F190[];
 extern s32 D_800BF640; /* times started */
 extern u8 *D_8010DD90[]; /* text of each picture */
 extern u8 *D_8010DD98[]; /* the same for big letters */

@@ -1,5 +1,16 @@
 #include "slus_009.97/television.h"
 
+Television D_80104F80;
+Television *D_80104FB4;
+
+Shape D_800BB2A4[] =
+{
+#include "slus_009.97/D_800BB2A4.inc"
+};
+
+s16 D_800BB4D4[] = { 7, 14, 21, 28 };
+s32 D_800BB4DC[] = { 102, 3, 57, 9, 26, 16, 6, 4, 58, 8, 17, 5, 27 };
+
 void func_8003E9B4(Node *root)
 {
     D_80104FB4 = &D_80104F80;
@@ -37,7 +48,7 @@ void func_8003E9B4(Node *root)
     }
     D_80104FB4->text = func_80071748(root, 4);
     func_80071584(D_80104FB4->text, 0);
-    func_8005BD0C(D_80104FB4->text->text, D_8007DD18);
+    func_8005BD0C(D_80104FB4->text->text, "Press Start");
     D_80104FB4->blink = 0.0f;
     D_80104FB4->shown = 0;
 }

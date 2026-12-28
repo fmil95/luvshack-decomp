@@ -178,15 +178,13 @@ void func_800739E8(void);
 void func_80073C94(s32, Bitmap *);
 void func_800772B4(s32);
 
-extern char D_8007F850;
-extern char D_8007F854[]; /* "rb" */
+extern Graphics D_80111468;
 extern s32 D_80111710; /* how many fonts */
-extern s32 D_80111714; /* how many pages of letters */
 extern Page *D_800C03C8;
 extern void *D_800C03CC;
 extern Palette *D_800C03D0;
 extern s32 D_800C03D4;
-extern Graphics D_80111468;
+extern s32 D_80111714; /* how many pages of letters */
 extern Screens *D_80111718;
 
 void func_80073EC0(s32);

@@ -1,5 +1,12 @@
 #include "slus_009.97/queue.h"
 
+Message D_8010F488[256];
+s32 D_80110888;
+s32 D_8011088C;
+s32 D_80110890;
+
+s32 D_800BFB74 = 0;
+
 /* Stops the interrupts, unless this already runs in one */
 static inline void Lock(void)
 {

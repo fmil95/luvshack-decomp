@@ -24,7 +24,6 @@ typedef struct
     /* 0x2A */ s16 tileHeight;
 } Mosaic; /* size 0x2C */
 
-extern char D_80078E04; /* "" */
 extern s32 D_8007F9F4; /* width of the tiles */
 extern s32 D_8007F9F8; /* height of the tiles */
 extern s16 D_8007F9FC[2][3];

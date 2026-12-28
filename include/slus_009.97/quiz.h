@@ -293,6 +293,7 @@ extern Mouth D_800BB110[];
 extern s32 D_800BB178;
 extern EventHandler D_800BB184[];
 extern Quiz D_800FA548;
+extern char D_80104F50[16]; /* part */
 
 void func_8003D820(u8, u32);
 EventFunc func_8003DAB4(s32);

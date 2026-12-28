@@ -3,6 +3,15 @@
 #include "slus_009.97/loading.h"
 #include "slus_009.97/text.h"
 
+Graphics D_80111468;
+s32 D_80111710;
+s32 D_80111714;
+
+Page *D_800C03C8 = NULL;
+void *D_800C03CC = NULL;
+Palette *D_800C03D0 = NULL;
+s32 D_800C03D4 = 0;
+
 /* Go to some place of a file in memory */
 static inline void Seek(Reader *reader, s32 offset)
 {
@@ -155,10 +164,10 @@ void func_800723B8(s32 language)
     {
         size = D_80111468.header.texts.size - D_80111468.languages[language].start;
     }
-    D_80111468.texts = func_80059CE0(size, &D_8007F850, 0);
+    D_80111468.texts = func_80059CE0(size, "", 0);
     if (D_80111468.file == NULL)
     {
-        D_80111468.file = func_8005BEEC(D_80111468.name, D_8007F854);
+        D_80111468.file = func_8005BEEC(D_80111468.name, "rb");
         opened = 1;
     }
     func_8005BFDC(D_80111468.file, D_80111468.languages[language].start + D_80111468.header.texts.start, 0);
@@ -168,7 +177,7 @@ void func_800723B8(s32 language)
         func_8005BF14(D_80111468.file);
         D_80111468.file = NULL;
     }
-    D_80111468.strings = func_80059CE0(count * sizeof(char *), &D_8007F850, 0);
+    D_80111468.strings = func_80059CE0(count * sizeof(char *), "", 0);
     D_80111468.strings[0] = D_80111468.texts;
     number = 1;
     letter = D_80111468.texts + 1;
@@ -213,10 +222,10 @@ void func_800725BC(Reader *reader, s32 language)
     {
         size = D_80111468.header.texts.size - D_80111468.languages[language].start;
     }
-    D_80111468.texts = func_80059CE0(size, &D_8007F850, 0);
+    D_80111468.texts = func_80059CE0(size, "", 0);
     Seek(reader, D_80111468.languages[language].start + D_80111468.header.texts.start);
     Read(D_80111468.texts, size, 1, reader);
-    D_80111468.strings = func_80059CE0(count * sizeof(char *), &D_8007F850, 0);
+    D_80111468.strings = func_80059CE0(count * sizeof(char *), "", 0);
     D_80111468.strings[0] = D_80111468.texts;
     number = 1;
     letter = D_80111468.texts + 1;
@@ -260,17 +269,17 @@ void func_80072798(char *name)
     s32 paletteX;
     s32 paletteY;
 
-    D_80111468.file = func_8005BEEC(name, D_8007F854);
+    D_80111468.file = func_8005BEEC(name, "rb");
     func_8005BF3C(&D_80111468.header, sizeof(Header), 1, D_80111468.file);
     D_80111468.isLoaded = 1;
     D_80111468.imageCount = D_80111468.header.images.size / sizeof(ImageSize);
     if (D_80111468.imageCount > 0)
     {
-        D_80111468.imageSizes = func_80059CE0(D_80111468.header.images.size, &D_8007F850, 0);
+        D_80111468.imageSizes = func_80059CE0(D_80111468.header.images.size, "", 0);
         image = D_80111468.imageSizes;
         func_8005BFDC(D_80111468.file, D_80111468.header.images.start, 0);
         func_8005BF3C(image, sizeof(ImageSize), D_80111468.imageCount, D_80111468.file);
-        D_80111468.images = func_80059CE0(D_80111468.imageCount * sizeof(Texture), &D_8007F850, 0);
+        D_80111468.images = func_80059CE0(D_80111468.imageCount * sizeof(Texture), "", 0);
         for (i = 0; i < D_80111468.imageCount; i++, image++)
         {
             image->unk0 = 0;
@@ -278,7 +287,7 @@ void func_80072798(char *name)
             image->unk12 = 0;
         }
         {
-            char *part = func_80059CE0(D_80111468.header.imageData.size, &D_8007F850, 0);
+            char *part = func_80059CE0(D_80111468.header.imageData.size, "", 0);
 
             func_8005BFDC(D_80111468.file, D_80111468.header.imageData.start, 0);
             func_8005BF3C(part, D_80111468.header.imageData.size, 1, D_80111468.file);
@@ -311,7 +320,7 @@ void func_80072798(char *name)
     D_80111468.languageCount = D_80111468.header.languages.size / sizeof(Language);
     if (D_80111468.languageCount > 0)
     {
-        D_80111468.languages = func_80059CE0(D_80111468.header.languages.size, &D_8007F850, 0);
+        D_80111468.languages = func_80059CE0(D_80111468.header.languages.size, "", 0);
         func_8005BFDC(*file, D_80111468.header.languages.start, 0);
         func_8005BF3C(D_80111468.languages, D_80111468.header.languages.size, 1, *file);
         func_800723B8(0);
@@ -319,8 +328,8 @@ void func_80072798(char *name)
     D_80111468.sheetCount = D_80111468.header.sheets.size / sizeof(Sheet);
     if (D_80111468.sheetCount > 0)
     {
-        D_80111468.sheets = func_80059CE0(D_80111468.header.sheets.size, &D_8007F850, 0);
-        D_80111468.loaded = func_80059CE0(D_80111468.header.sheets.size, &D_8007F850, 0);
+        D_80111468.sheets = func_80059CE0(D_80111468.header.sheets.size, "", 0);
+        D_80111468.loaded = func_80059CE0(D_80111468.header.sheets.size, "", 0);
         func_8005BFDC(*file, D_80111468.header.sheets.start, 0);
         func_8005BF3C(D_80111468.sheets, D_80111468.header.sheets.size, 1, *file);
         for (i = 0; i < D_80111468.sheetCount; i++)
@@ -328,7 +337,7 @@ void func_80072798(char *name)
             D_80111468.sheets[i].data = NULL;
             D_80111468.loaded[i].data = NULL;
         }
-        D_800C03CC = func_80059CE0(D_80111468.header.nodes.size, &D_8007F850, 0);
+        D_800C03CC = func_80059CE0(D_80111468.header.nodes.size, "", 0);
         func_8005BFDC(*file, D_80111468.header.nodes.start, 0);
         func_8005BF3C(D_800C03CC, D_80111468.header.nodes.size, 1, *file);
         for (i = 0; i < D_80111468.sheetCount; i++)
@@ -340,7 +349,7 @@ void func_80072798(char *name)
             func_80072060(D_80111468.sheets[i].data, (s32)D_80111468.sheets[i].data,
                           D_80111468.sheets[i].start - D_80111468.sheets[0].start);
         }
-        D_80111468.useCounts = func_80059CE0(D_80111468.sheetCount * sizeof(s16), &D_8007F850, 0);
+        D_80111468.useCounts = func_80059CE0(D_80111468.sheetCount * sizeof(s16), "", 0);
         func_8005B888(D_80111468.useCounts, 0, D_80111468.sheetCount * sizeof(s16));
     }
     D_80111710 = D_80111468.header.fonts.size / sizeof(Font);
@@ -348,8 +357,8 @@ void func_80072798(char *name)
     if (D_80111710 > 0)
     {
         page = 0;
-        D_800C03D0 = func_80059CE0(D_80111710 * sizeof(Palette), &D_8007F850, 0);
-        D_800C03C4 = func_80059CE0(D_80111468.header.fonts.size, &D_8007F850, 0);
+        D_800C03D0 = func_80059CE0(D_80111710 * sizeof(Palette), "", 0);
+        D_800C03C4 = func_80059CE0(D_80111468.header.fonts.size, "", 0);
         func_8005BFDC(*file, D_80111468.header.fonts.start, 0);
         func_8005BF3C(D_800C03C4, D_80111468.header.fonts.size, 1, *file);
         D_80111714 = 0;
@@ -357,9 +366,9 @@ void func_80072798(char *name)
         {
             D_80111714 += D_800C03C4[i].pageCount;
         }
-        D_800C03C8 = func_80059CE0(D_80111714 * sizeof(Page), &D_8007F850, 0);
+        D_800C03C8 = func_80059CE0(D_80111714 * sizeof(Page), "", 0);
         {
-            char *part = func_80059CE0(D_80111468.header.fontData.size, &D_8007F850, 0);
+            char *part = func_80059CE0(D_80111468.header.fontData.size, "", 0);
 
             func_8005BFDC(*file, D_80111468.header.fontData.start, 0);
             func_8005BF3C(part, D_80111468.header.fontData.size, 1, *file);
@@ -375,7 +384,7 @@ void func_80072798(char *name)
             {
                 bits = 8;
             }
-            font->glyphs = func_80059CE0(96 * sizeof(Glyph), &D_8007F850, 0);
+            font->glyphs = func_80059CE0(96 * sizeof(Glyph), "", 0);
             func_8005B860(font->glyphs, image, 96 * sizeof(Glyph));
             (char *)image += 96 * sizeof(Glyph);
             if (bits == 4)
@@ -455,11 +464,11 @@ void func_80073090(Reader *reader, char *name)
     D_80111468.imageCount = D_80111468.header.images.size / sizeof(ImageSize);
     if (D_80111468.imageCount > 0)
     {
-        D_80111468.imageSizes = func_80059CE0(D_80111468.header.images.size, &D_8007F850, 0);
+        D_80111468.imageSizes = func_80059CE0(D_80111468.header.images.size, "", 0);
         image = D_80111468.imageSizes;
         Seek(reader, D_80111468.header.images.start);
         Read(image, sizeof(ImageSize), D_80111468.imageCount, reader);
-        D_80111468.images = func_80059CE0(D_80111468.imageCount * sizeof(Texture), &D_8007F850, 0);
+        D_80111468.images = func_80059CE0(D_80111468.imageCount * sizeof(Texture), "", 0);
         for (i = 0; i < D_80111468.imageCount; i++, image++)
         {
             image->unk0 = 0;
@@ -467,7 +476,7 @@ void func_80073090(Reader *reader, char *name)
             image->unk12 = 0;
         }
         {
-            char *part = func_80059CE0(D_80111468.header.imageData.size, &D_8007F850, 0);
+            char *part = func_80059CE0(D_80111468.header.imageData.size, "", 0);
 
             Seek(reader, D_80111468.header.imageData.start);
             Read(part, D_80111468.header.imageData.size, 1, reader);
@@ -499,7 +508,7 @@ void func_80073090(Reader *reader, char *name)
     D_80111468.languageCount = D_80111468.header.languages.size / sizeof(Language);
     if (D_80111468.languageCount > 0)
     {
-        D_80111468.languages = func_80059CE0(D_80111468.header.languages.size, &D_8007F850, 0);
+        D_80111468.languages = func_80059CE0(D_80111468.header.languages.size, "", 0);
         Seek(reader, D_80111468.header.languages.start);
         Read(D_80111468.languages, D_80111468.header.languages.size, 1, reader);
         func_800725BC(reader, 0);
@@ -507,8 +516,8 @@ void func_80073090(Reader *reader, char *name)
     D_80111468.sheetCount = D_80111468.header.sheets.size / sizeof(Sheet);
     if (D_80111468.sheetCount > 0)
     {
-        D_80111468.sheets = func_80059CE0(D_80111468.header.sheets.size, &D_8007F850, 0);
-        D_80111468.loaded = func_80059CE0(D_80111468.header.sheets.size, &D_8007F850, 0);
+        D_80111468.sheets = func_80059CE0(D_80111468.header.sheets.size, "", 0);
+        D_80111468.loaded = func_80059CE0(D_80111468.header.sheets.size, "", 0);
         Seek(reader, D_80111468.header.sheets.start);
         Read(D_80111468.sheets, D_80111468.header.sheets.size, 1, reader);
         for (i = 0; i < D_80111468.sheetCount; i++)
@@ -516,7 +525,7 @@ void func_80073090(Reader *reader, char *name)
             D_80111468.sheets[i].data = NULL;
             D_80111468.loaded[i].data = NULL;
         }
-        D_800C03CC = func_80059CE0(D_80111468.header.nodes.size, &D_8007F850, 0);
+        D_800C03CC = func_80059CE0(D_80111468.header.nodes.size, "", 0);
         Seek(reader, D_80111468.header.nodes.start);
         Read(D_800C03CC, D_80111468.header.nodes.size, 1, reader);
         for (i = 0; i < D_80111468.sheetCount; i++)
@@ -528,7 +537,7 @@ void func_80073090(Reader *reader, char *name)
             func_80072060(D_80111468.sheets[i].data, (s32)D_80111468.sheets[i].data,
                           D_80111468.sheets[i].start - D_80111468.sheets[0].start);
         }
-        D_80111468.useCounts = func_80059CE0(D_80111468.sheetCount * sizeof(s16), &D_8007F850, 0);
+        D_80111468.useCounts = func_80059CE0(D_80111468.sheetCount * sizeof(s16), "", 0);
         func_8005B888(D_80111468.useCounts, 0, D_80111468.sheetCount * sizeof(s16));
     }
     D_80111710 = D_80111468.header.fonts.size / sizeof(Font);
@@ -536,8 +545,8 @@ void func_80073090(Reader *reader, char *name)
     if (D_80111710 > 0)
     {
         page = 0;
-        D_800C03D0 = func_80059CE0(D_80111710 * sizeof(Palette), &D_8007F850, 0);
-        D_800C03C4 = func_80059CE0(D_80111468.header.fonts.size, &D_8007F850, 0);
+        D_800C03D0 = func_80059CE0(D_80111710 * sizeof(Palette), "", 0);
+        D_800C03C4 = func_80059CE0(D_80111468.header.fonts.size, "", 0);
         Seek(reader, D_80111468.header.fonts.start);
         Read(D_800C03C4, D_80111468.header.fonts.size, 1, reader);
         D_80111714 = 0;
@@ -545,9 +554,9 @@ void func_80073090(Reader *reader, char *name)
         {
             D_80111714 += D_800C03C4[i].pageCount;
         }
-        D_800C03C8 = func_80059CE0(D_80111714 * sizeof(Page), &D_8007F850, 0);
+        D_800C03C8 = func_80059CE0(D_80111714 * sizeof(Page), "", 0);
         {
-            char *part = func_80059CE0(D_80111468.header.fontData.size, &D_8007F850, 0);
+            char *part = func_80059CE0(D_80111468.header.fontData.size, "", 0);
 
             Seek(reader, D_80111468.header.fontData.start);
             Read(part, D_80111468.header.fontData.size, 1, reader);
@@ -563,7 +572,7 @@ void func_80073090(Reader *reader, char *name)
             {
                 bits = 8;
             }
-            font->glyphs = func_80059CE0(96 * sizeof(Glyph), &D_8007F850, 0);
+            font->glyphs = func_80059CE0(96 * sizeof(Glyph), "", 0);
             func_8005B860(font->glyphs, next, 96 * sizeof(Glyph));
             next += 96 * sizeof(Glyph);
             if (bits == 4)
@@ -740,11 +749,11 @@ void func_80073C94(s32 image, Bitmap *bitmap)
         format = 0x24;
         size = stride * texture->height / 4;
     }
-    pixels = func_80059CE0(size + 16, &D_8007F850, 0);
+    pixels = func_80059CE0(size + 16, "", 0);
     StoreImage(&area, pixels);
     colorSize = texture->colors * 2;
     colorSize = (colorSize + 3) / 4 * 4;
-    colors = func_80059CE0(colorSize, &D_8007F850, 0);
+    colors = func_80059CE0(colorSize, "", 0);
     func_8006F878(texture->palette, colors, texture->colors);
     func_80051298(bitmap, format, texture->width, texture->height, stride, texture->height, 1, size, pixels, 1,
                   colorSize, colors, texture->colors);
@@ -768,7 +777,7 @@ void func_80073FC0(s32 sheet)
     D_80111468.useCounts[sheet]++;
     if (D_80111468.loaded[sheet].data == NULL)
     {
-        D_80111468.loaded[sheet].data = func_80059CE0(D_80111468.sheets[sheet].size, &D_8007F850, 0);
+        D_80111468.loaded[sheet].data = func_80059CE0(D_80111468.sheets[sheet].size, "", 0);
         func_8005B860(D_80111468.loaded[sheet].data, D_80111468.sheets[sheet].data, D_80111468.sheets[sheet].size);
     }
 }

@@ -44,7 +44,7 @@ void func_800586E0(void);
 void func_800587B0(u32, s32);
 s32 func_8005BC20(char *, ...);
 void func_8005BE58(void);
-s32 func_80044644(s32, s32);
+s32 func_80044644(); /* called with two arguments that it does not take */
 s32 func_80068A38(Press *);
 s32 func_80069414(s16, s16);
 s32 func_8006E924(s32 *, s32 *, s32, s32, s32, s32);
@@ -53,8 +53,6 @@ s32 func_8006EF60(s32 *, s32 *, s32 *, u16 *, s32, s32);
 void func_8006F650(s32, s32, s32, s32, s32, void *);
 void func_8006F6C4(s32, u16 *, s32);
 
-extern char D_8007F5EC[]; /* "Heap Initialized: %d kbytes\n" */
-extern char D_8007F60C[];
 extern s32 D_800BFB78; /* part of the video memory shown */
 extern s32 D_800BFB7C;
 extern u32 D_800BFB80; /* end of the memory */

@@ -1,5 +1,23 @@
 #include "slus_009.97/console.h"
 
+u8 *D_8010DD90[2];
+u8 *D_8010DD98[2];
+u8 *D_8010DDA0;
+s32 D_8010DDA4;
+u8 *D_8010DDA8;
+s32 D_8010DDAC;
+s32 D_8010DDB0;
+s32 D_8010DDB4;
+s32 D_8010DDB8;
+s32 D_8010DDBC;
+s32 D_8010DDC0;
+s32 D_8010DDC4;
+s32 D_8010DDC8;
+s32 D_8010DDCC;
+void (*D_8010DDD0)(s32, s32, u8 *, s32);
+
+s32 D_800BF640 = 0;
+
 static inline void NewLine(void)
 {
     func_8005A2B4(D_8010DDA0, D_8010DDA0 + D_8010DDAC + 1, (D_8010DDAC + 1) * (LINES - 1));
@@ -54,11 +72,11 @@ void func_800602C0(s32 width, s32 height, s32 charWidth, s32 charHeight, s32 lef
         D_8010DDC0 = top;
         D_8010DDAC = (width - left * 2) / charWidth;
         D_8010DDB0 = (height - top * 2) / charHeight;
-        D_8010DD90[0] = func_80059CE0((D_8010DDAC + 1) * D_8010DDB0, D_8007F190, 0);
-        D_8010DD90[1] = func_80059CE0((D_8010DDAC + 1) * D_8010DDB0, D_8007F190, 0);
-        D_8010DD98[0] = func_80059CE0((D_8010DDAC / 2 + 1) * (D_8010DDB0 / 2), D_8007F190, 0);
-        D_8010DD98[1] = func_80059CE0((D_8010DDAC / 2 + 1) * (D_8010DDB0 / 2), D_8007F190, 0);
-        D_8010DDA0 = func_80059CE0((D_8010DDAC + 1) * LINES, D_8007F190, 0);
+        D_8010DD90[0] = func_80059CE0((D_8010DDAC + 1) * D_8010DDB0, "", 0);
+        D_8010DD90[1] = func_80059CE0((D_8010DDAC + 1) * D_8010DDB0, "", 0);
+        D_8010DD98[0] = func_80059CE0((D_8010DDAC / 2 + 1) * (D_8010DDB0 / 2), "", 0);
+        D_8010DD98[1] = func_80059CE0((D_8010DDAC / 2 + 1) * (D_8010DDB0 / 2), "", 0);
+        D_8010DDA0 = func_80059CE0((D_8010DDAC + 1) * LINES, "", 0);
         func_8005B888(D_8010DD90[0], 0, (D_8010DDAC + 1) * D_8010DDB0);
         func_8005B888(D_8010DD90[1], 0, (D_8010DDAC + 1) * D_8010DDB0);
         func_8005B888(D_8010DD98[0], 0, (D_8010DDAC / 2 + 1) * (D_8010DDB0 / 2));

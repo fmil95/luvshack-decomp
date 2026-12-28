@@ -1,5 +1,15 @@
 #include "slus_009.97/grid.h"
 
+EventHandler D_800C0468[] =
+{
+    { 0x5, 30000, (EventFunc)func_80078C28 },
+    { 0x6, 30000, (EventFunc)func_80078C74 },
+    { 0x7, 30000, (EventFunc)func_80078CC4 },
+    { 0x8, 30000, (EventFunc)func_80078D10 },
+    { 0xE03, 30000, (EventFunc)func_80078D60 },
+    { 0, 0, NULL },
+};
+
 void func_800780C0(Node *node, Draw draw)
 {
     Area visible[4];
@@ -208,7 +218,7 @@ s32 func_800787A0(s32 id, u8 shownRows, u8 shownColumns, u8 rowCount, u8 columnC
 {
     Node *node = func_80071748(func_800744A0(func_800771FC()), id);
     Node *root = func_800744A0(func_800771FC());
-    Grid *grid = func_80059CE0(sizeof(Grid), &D_8007F9D4, 0);
+    Grid *grid = func_80059CE0(sizeof(Grid), "", 0);
     s32 size;
 
     func_8005B888(grid, 0, sizeof(Grid));
@@ -225,7 +235,7 @@ s32 func_800787A0(s32 id, u8 shownRows, u8 shownColumns, u8 rowCount, u8 columnC
     grid->column = fixedColumns;
     grid->row = fixedRows;
     size = rowCount * columnCount * sizeof(GridCell);
-    grid->cells = func_80059CE0(size, &D_8007F9D4, 0);
+    grid->cells = func_80059CE0(size, "", 0);
     func_8005B888(grid->cells, 0, size);
     func_80071868(root, NULL, node, (Node *)grid);
     return 1;

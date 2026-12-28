@@ -1,5 +1,8 @@
 #include "slus_009.97/figure.h"
 
+EventHandler D_8007FA08[1] = { 0 };
+s16 D_8007FA14[2][3] = { { 0, 2, 1 }, { 0, 3, 2 } };
+
 void func_80017194(Node *node, Draw draw)
 {
     Actor *actor;

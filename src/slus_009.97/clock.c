@@ -1,5 +1,7 @@
 #include "slus_009.97/clock.h"
 
+u32 D_801108A8;
+
 /* Lines of the picture that were drawn since the start */
 static inline u32 Lines(void)
 {

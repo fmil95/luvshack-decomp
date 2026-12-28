@@ -1,5 +1,23 @@
 #include "slus_009.97/movement.h"
 
+GameMenu *D_80105000;
+
+EventHandler D_800BBAE4[] =
+{
+    { 0xE07, 3, (EventFunc)func_800416D8 },
+    { 0xE03, 3, (EventFunc)func_80041788 },
+    { 0xE08, 3, (EventFunc)func_800417C8 },
+    { 0x7, 3, (EventFunc)func_80042A30 },
+    { 0x8, 3, (EventFunc)func_80042A30 },
+    { 0x5, 3, (EventFunc)func_80042CD8 },
+    { 0x6, 3, (EventFunc)func_80042CD8 },
+    { 0xC, 3, (EventFunc)func_800437F8 },
+    { 0xE, 3, (EventFunc)func_800431F0 },
+    { 0x9, 3, (EventFunc)func_800430C4 },
+    { 0xB, 3, (EventFunc)func_80042F60 },
+    { 0, 0, NULL },
+};
+
 void func_800413F0(GameMenu *menu)
 {
     func_80011848(&menu->timer, 100.0f);
@@ -67,6 +85,17 @@ void func_80041620(void)
 {
 }
 
+inline s32 func_800416D8(Node *root)
+{
+    D_80105000 = func_80059CE0(sizeof(GameMenu), "", 0);
+    func_8005B888(D_80105000, 0, sizeof(GameMenu));
+    func_80042044();
+    func_80015B2C(&D_800E08B0, root->width, root->height);
+    func_80040F40(root, root->width, root->height);
+    func_80043DE4(func_80041628);
+    return 0;
+}
+
 void func_80041628(u8 player, u32 button)
 {
     GameMenu *it = D_80105000;
@@ -98,18 +127,7 @@ void func_80041628(u8 player, u32 button)
     }
 }
 
-s32 func_800416D8(Node *root)
-{
-    D_80105000 = func_80059CE0(sizeof(GameMenu), &D_8007DD64, 0);
-    func_8005B888(D_80105000, 0, sizeof(GameMenu));
-    func_80042044();
-    func_80015B2C(&D_800E08B0, root->width, root->height);
-    func_80040F40(root, root->width, root->height);
-    func_80043DE4(func_80041628);
-    return 0;
-}
-
-s32 func_80041788(void)
+inline s32 func_80041788(void)
 {
     func_80041050(D_80105000);
     func_80059B40(D_80105000);
@@ -117,7 +135,7 @@ s32 func_80041788(void)
     return 0;
 }
 
-s32 func_800417C8(Node *root, s32 type, s32 elapsed)
+inline s32 func_800417C8(Node *root, s32 type, s32 elapsed)
 {
     f32 time = elapsed;
 
@@ -126,7 +144,7 @@ s32 func_800417C8(Node *root, s32 type, s32 elapsed)
     return 0;
 }
 
-s32 func_80041818(Event *event, s32 type, s32 arg2, s32 arg3, s32 arg4)
+inline s32 func_80041818(Event *event, s32 type, s32 arg2, s32 arg3, s32 arg4)
 {
     s32 i;
 
@@ -140,7 +158,7 @@ s32 func_80041818(Event *event, s32 type, s32 arg2, s32 arg3, s32 arg4)
     return 0;
 }
 
-EventFunc func_800418B4(s32 which)
+inline EventFunc func_800418B4(s32 which)
 {
     if (which == 3)
     {

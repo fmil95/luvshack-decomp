@@ -25,6 +25,7 @@ options:
   ld_align_section_vram_end: false
   ld_align_segment_vram_end: false
   o_as_suffix: true
+  generate_asm_macros_files: false
   section_order: [".text", ".data", ".rodata", ".bss"]
   ld_bss_is_noload: false
 segments:

@@ -43,7 +43,6 @@ typedef struct
     /* 0x1C */ s32 unk1C;
 } Bitmap; /* size 0x20 */
 
-extern char D_8007ECD4[];
 extern PixelFormat D_800BD7D0[]; /* 42 formats */
 extern s32 D_80106EB8; /* color to read */
 extern void *D_80106EBC; /* colors to read */
@@ -75,12 +74,16 @@ extern void (*D_80106F20)(void); /* read a color */
 extern void (*D_80106F24)(void); /* write a color */
 extern void (*D_80106F28)(void); /* read a pixel */
 extern void (*D_80106F2C)(void); /* write a pixel */
+extern s32 D_80106F30[2]; /* unused */
 extern PixelFormat D_80106F38;
+extern s32 D_80106F6C; /* unused */
+extern s32 D_80106F70[2]; /* unused */
 extern PixelFormat D_80106F78;
 extern u8 *D_80106FAC; /* pixels to read */
 extern u8 *D_80106FB0; /* pixels to write */
 extern Bitmap *D_80106FB4; /* read from it */
 extern Bitmap *D_80106FB8; /* written to */
+extern s32 D_80106FBC; /* unused */
 
 s32 func_800502F0(Bitmap *, Bitmap *);
 s32 func_800504B4(PixelFormat *);

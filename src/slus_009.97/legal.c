@@ -1,5 +1,24 @@
 #include "slus_009.97/legal.h"
 
+Legal D_80104F60;
+Legal *D_80104F78;
+
+EventHandler D_800BB214[] =
+{
+    { 0xE07, 1, (EventFunc)func_8003E838 },
+    { 0xE08, 1, (EventFunc)func_8003E8B0 },
+    { 0xE03, 1, (EventFunc)func_8003E8F8 },
+    { 0x7, 3, (EventFunc)func_80042A30 },
+    { 0x8, 3, (EventFunc)func_80042A30 },
+    { 0x5, 3, (EventFunc)func_80042CD8 },
+    { 0x6, 3, (EventFunc)func_80042CD8 },
+    { 0xC, 3, (EventFunc)func_800437F8 },
+    { 0xE, 3, (EventFunc)func_800431F0 },
+    { 0x9, 3, (EventFunc)func_800430C4 },
+    { 0xB, 3, (EventFunc)func_80042F60 },
+    { 0, 0, NULL },
+};
+
 void func_8003E644(f32 elapsed)
 {
     if (D_80104F78->waiting && D_80104F78->updates >= 2)
@@ -9,7 +28,7 @@ void func_8003E644(f32 elapsed)
         D_80104F78->root = func_800744A0(D_80104F78->sheet);
         func_80076FB4();
         D_80104F78->text = func_80071748(D_80104F78->root, 6);
-        func_8005BD0C(D_80104F78->text->text, &D_8007DD14);
+        func_8005BD0C(D_80104F78->text->text, "   ");
         D_80104F78->waiting = 0;
     }
     D_80104F78->updates++;

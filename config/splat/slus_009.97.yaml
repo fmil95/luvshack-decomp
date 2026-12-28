@@ -24,7 +24,9 @@ options:
   ld_align_section_vram_end: false
   ld_align_segment_vram_end: false
   o_as_suffix: true
+  generate_asm_macros_files: false
   section_order: [".text", ".data", ".rodata", ".bss"]
+  ld_bss_is_noload: true
 segments:
   - name: header
     type: header
@@ -33,6 +35,7 @@ segments:
     type: code
     start: 0x800
     vram: 0x80010000
+    bss_size: 0x51260
     subsegments:
       - [0x800, c, frame]
       - [0xA14, c, path]
@@ -42,6 +45,7 @@ segments:
       - [0x450C, c, loading]
       - [0x4BBC, c, body]
       - [0x5624, c, pause]
+      - [0x5974, c, pcx]
       - [0x5B2C, c, world]
       - [0x6040, c, sorting]
       - [0x632C, c, view]
@@ -51,7 +55,7 @@ segments:
       - [0x7E9C, c, crowd]
       - [0x8444, c, movie]
       - [0x94A4, c, mixer]
-      - [0xBF8C, c, sound]
+      - [0xBE4C, c, sound]
       - [0xC390, c, trivia]
       - [0x24FA8, c, quiz]
       - [0x2EE44, c, legal]
@@ -238,25 +242,28 @@ segments:
       - [0x60A6C, c, node]
       - [0x62860, c, image]
       - [0x65178, c, screens]
-      - [0x67640, c, events]
       - [0x68064, c, input]
       - [0x688C0, c, grid]
       - { start: 0x695A4, type: .rodata, name: actor, linker_section_order: .data }  # jump tables
-      - [0x695B8, data]
-      - { start: 0x6E1C0, type: .rodata, name: mixer, linker_section_order: .data }  # jump tables
-      - [0x6E1E4, data]
-      - { start: 0x6E218, type: .rodata, name: trivia, linker_section_order: .data }  # texts and jump tables
-      - { start: 0x6E3C4, type: .rodata, name: quiz, linker_section_order: .data }  # texts and jump tables
-      - [0x6E514, data]
-      - { start: 0x6E528, type: .rodata, name: television, linker_section_order: .data }  # jump tables
-      - [0x6E53C, data]
-      - { start: 0x6E54C, type: .rodata, name: choosing, linker_section_order: .data }  # jump tables
-      - [0x6E564, data]
-      - { start: 0x6E56C, type: .rodata, name: movement, linker_section_order: .data }  # jump tables
+      - { start: 0x695B8, type: .rodata, name: loading, linker_section_order: .data }
+      - { start: 0x695D0, type: .rodata, name: pause, linker_section_order: .data }
+      - { start: 0x695FC, type: .rodata, name: pcx, linker_section_order: .data }
+      - { start: 0x69604, type: .rodata, name: mosaic, linker_section_order: .data }
+      - { start: 0x69608, type: .rodata, name: movie, linker_section_order: .data }
+      - { start: 0x6960C, type: .rodata, name: names, linker_section_order: .data }
+      - { start: 0x6E110, type: .rodata, name: mixer, linker_section_order: .data }
+      - { start: 0x6E1E4, type: .rodata, name: sound, linker_section_order: .data }
+      - { start: 0x6E218, type: .rodata, name: trivia, linker_section_order: .data }
+      - { start: 0x6E3C4, type: .rodata, name: quiz, linker_section_order: .data }
+      - { start: 0x6E514, type: .rodata, name: legal, linker_section_order: .data }
+      - { start: 0x6E518, type: .rodata, name: television, linker_section_order: .data }
+      - { start: 0x6E53C, type: .rodata, name: choosing, linker_section_order: .data }
+      - { start: 0x6E564, type: .rodata, name: movement, linker_section_order: .data }
       - { start: 0x6E59C, type: .rodata, name: nopad, linker_section_order: .data }
-      - [0x6E5AC, data]
-      - { start: 0x6E9D8, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x6E9FC, data]
+      - { start: 0x6E5AC, type: .rodata, name: run, linker_section_order: .data }
+      - { start: 0x6E9FC, type: .rodata, name: start, linker_section_order: .data }
+      - { start: 0x6F008, type: .rodata, name: minigame, linker_section_order: .data }
+      - { start: 0x6F00C, type: .rodata, name: choice, linker_section_order: .data }
       - [0x6F024, data, psyq/6F024]
       - { start: 0x6F04C, type: rodata, name: psyq/6F04C, linker_section_order: .data }  # jump tables
       - [0x6F100, data, psyq/6F100]
@@ -265,35 +272,133 @@ segments:
       - { start: 0x6F474, type: rodata, name: psyq/6F474, linker_section_order: .data }  # jump tables
       - [0x6F490, data, psyq/6F490]
       - { start: 0x6F494, type: rodata, name: psyq/6F494, linker_section_order: .data }  # jump tables
-      - [0x6F4D4, data]
+      - { start: 0x6F4D4, type: .rodata, name: pixels, linker_section_order: .data }
+      - { start: 0x6F4D8, type: .rodata, name: maths, linker_section_order: .data }
+      - { start: 0x6F4F8, type: .rodata, name: memory, linker_section_order: .data }
+      - { start: 0x6F72C, type: .rodata, name: text, linker_section_order: .data }
       - { start: 0x6F730, type: .rodata, name: format, linker_section_order: .data }
-      - [0x6F8CC, data]
+      - { start: 0x6F8CC, type: .rodata, name: display, linker_section_order: .data }
+      - [0x6F8D4, data, psyq/6F8D4]
       - { start: 0x6F8EC, type: rodata, name: psyq/6F8EC, linker_section_order: .data }  # jump tables
       - [0x6F970, data, psyq/6F970]
-      - [0x6F974, data]
+      - { start: 0x6F974, type: .rodata, name: report, linker_section_order: .data }
+      - { start: 0x6F98C, type: .rodata, name: arena, linker_section_order: .data }
+      - { start: 0x6F990, type: .rodata, name: console, linker_section_order: .data }
+      - { start: 0x6F994, type: .rodata, name: camera, linker_section_order: .data }
+      - { start: 0x6F9A0, type: .rodata, name: files, linker_section_order: .data }
       - [0x6F9B0, data, psyq/6F9B0]
       - { start: 0x6FB80, type: rodata, name: psyq/6FB80, linker_section_order: .data }  # jump tables
       - [0x6FB94, data, psyq/6FB94]
-      - [0x6FC30, data]
-      - { start: 0x6FDC0, type: .rodata, name: assert, linker_section_order: .data }  # jump tables
-      - [0x6FDD8, data]
+      - { start: 0x6FC30, type: .rodata, name: assert, linker_section_order: .data }
+      - { start: 0x6FDD8, type: .rodata, name: paint, linker_section_order: .data }
+      - { start: 0x6FDEC, type: .rodata, name: geometry, linker_section_order: .data }
       - [0x6FE10, data, psyq/6FE10]
-      - { start: 0x6FF10, type: .rodata, name: texture, linker_section_order: .data }  # jump tables
-      - [0x6FF28, data]
-      - { start: 0x70030, type: .rodata, name: node, linker_section_order: .data }  # jump tables
-      - [0x70050, data]
-      - { start: 0x70058, type: .rodata, name: screens, linker_section_order: .data }  # jump tables
-      - [0x70198, data]
-      - { start: 0x701A4, type: .rodata, name: input, linker_section_order: .data }  # jump tables
-      - [0x701D4, data]
+      - { start: 0x6FF10, type: .rodata, name: texture, linker_section_order: .data }
+      - { start: 0x6FF28, type: .rodata, name: vram, linker_section_order: .data }
+      - { start: 0x70020, type: .rodata, name: profile, linker_section_order: .data }
+      - { start: 0x70030, type: .rodata, name: node, linker_section_order: .data }
+      - { start: 0x70050, type: .rodata, name: image, linker_section_order: .data }
+      - { start: 0x70058, type: .rodata, name: screens, linker_section_order: .data }
+      - { start: 0x7019C, type: .rodata, name: input, linker_section_order: .data }
+      - { start: 0x701D4, type: .rodata, name: grid, linker_section_order: .data }
+      - [0x701D8, data, 701D8]
+      - [0x701F0, .data, loading]
+      - [0x701F4, .data, mosaic]
+      - [0x70208, .data, figure]
+      - [0x70220, .data, crowd]
+      - [0x7023C, .data, movie]
+      - [0x70268, .data, names]
+      - [0x75310, .data, mixer]
+      - [0x7539C, .data, trivia]
+      - [0x97D4C, .data, quiz]
+      - [0xABA14, .data, legal]
+      - [0xABAA4, .data, television]
+      - [0xABD10, .data, acclaim]
+      - [0xABDA0, .data, comedy]
+      - [0xAC258, .data, choosing]
+      - [0xAC2E4, .data, movement]
+      - [0xAC374, .data, nopad]
+      - [0xAC408, .data, timeout]
+      - [0xAC498, .data, run]
+      - [0xAC678, .data, controls]
+      - [0xAC67C, .data, start]
+      - [0xAC9BC, .data, game]
       - [0xAC9E4, data, psyq/AC9E4]
-      - [0xADFD0, data]
+      - [0xADFD0, .data, pixels]
+      - [0xAE858, .data, maths]
       - [0xAE868, data, psyq/AE868]
-      - [0xAF1F8, data]
+      - [0xAF1F8, .data, memory]
+      - [0xAF1FC, .data, text]
+      - [0xAF230, .data, format]
+      - [0xAF250, .data, display]
       - [0xAF268, data, psyq/AF268]
-      - [0xAFE08, data]
+      - [0xAFE08, .data, report]
+      - [0xAFE10, .data, arena]
+      - [0xAFE40, .data, console]
+      - [0xAFE44, .data, camera]
+      - [0xAFEA4, .data, files]
       - [0xAFEBC, data, psyq/AFEBC]
-      - [0xB027C, data]
+      - [0xB027C, .data, assert]
+      - [0xB0284, .data, paint]
+      - [0xB0294, .data, pads]
       - [0xB02A4, data, psyq/B02A4]
-      - [0xB0374, data]
+      - [0xB0374, .data, queue]
+      - [0xB0378, .data, geometry]
+      - [0xB0B8C, .data, texture]
+      - [0xB0B98, .data, vram]
+      - [0xB0BB4, .data, node]
+      - [0xB0BC8, .data, image]
+      - [0xB0BD8, .data, screens]
+      - [0xB0BE0, .data, input]
+      - [0xB0C68, .data, grid]
+      - [0xB0CB0, data, B0CB0]
+      - { type: bss, vram: 0x800C0800, name: overlays }
+      - { type: bss, vram: 0x800E0640, name: psyq/800E0640 }
+      - { type: .bss, vram: 0x800E0648, name: loading }
+      - { type: .bss, vram: 0x800E0860, name: pause }
+      - { type: .bss, vram: 0x800E08B0, name: world }
+      - { type: .bss, vram: 0x800E08C0, name: movie }
+      - { type: .bss, vram: 0x800E0CE0, name: mixer }
+      - { type: .bss, vram: 0x800E15A0, name: sound }
+      - { type: .bss, vram: 0x800E5EC0, name: trivia }
+      - { type: .bss, vram: 0x800FA548, name: quiz }
+      - { type: .bss, vram: 0x80104F60, name: legal }
+      - { type: .bss, vram: 0x80104F80, name: television }
+      - { type: .bss, vram: 0x80104FB8, name: acclaim }
+      - { type: .bss, vram: 0x80104FD0, name: comedy }
+      - { type: .bss, vram: 0x80105000, name: movement }
+      - { type: .bss, vram: 0x80105008, name: nopad }
+      - { type: .bss, vram: 0x80105080, name: timeout }
+      - { type: .bss, vram: 0x80105098, name: run }
+      - { type: .bss, vram: 0x801050A0, name: controls }
+      - { type: .bss, vram: 0x80105188, name: start }
+      - { type: .bss, vram: 0x801051D8, name: choice }
+      - { type: .bss, vram: 0x80105200, name: game }
+      - { type: bss, vram: 0x80105300, name: psyq/80105300 }
+      - { type: .bss, vram: 0x80106EB8, name: pixels }
+      - { type: .bss, vram: 0x80106FC0, name: maths }
+      - { type: .bss, vram: 0x80108FC0, name: memory }
+      - { type: .bss, vram: 0x80109200, name: library }
+      - { type: .bss, vram: 0x80109210, name: text }
+      - { type: .bss, vram: 0x80109410, name: display }
+      - { type: bss, vram: 0x80109710, name: psyq/80109710 }
+      - { type: .bss, vram: 0x8010DB30, name: report }
+      - { type: .bss, vram: 0x8010DD30, name: arena }
+      - { type: .bss, vram: 0x8010DD90, name: console }
+      - { type: .bss, vram: 0x8010DDD8, name: files }
+      - { type: bss, vram: 0x8010E700, name: psyq/8010E700 }
+      - { type: .bss, vram: 0x8010E738, name: assert }
+      - { type: .bss, vram: 0x8010E778, name: paint }
+      - { type: .bss, vram: 0x8010E7B8, name: pads }
+      - { type: bss, vram: 0x8010EA80, name: psyq/8010EA80 }
+      - { type: .bss, vram: 0x8010F488, name: queue }
+      - { type: .bss, vram: 0x80110898, name: geometry }
+      - { type: .bss, vram: 0x801108A8, name: clock }
+      - { type: .bss, vram: 0x801108B0, name: vram }
+      - { type: .bss, vram: 0x80111110, name: profile }
+      - { type: .bss, vram: 0x80111458, name: node }
+      - { type: .bss, vram: 0x80111468, name: image }
+      - { type: .bss, vram: 0x80111718, name: screens }
+      - { type: .bss, vram: 0x80111A40, name: input }
+      - { type: bss, vram: 0x80111A48, name: psyq/80111A48 }
   - [0xB1000]

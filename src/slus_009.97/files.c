@@ -1,5 +1,18 @@
 #include "slus_009.97/files.h"
 
+u8 D_8010DDD8[2048];
+File D_8010E5D8[4];
+Request D_8010E5F8[8];
+volatile s32 D_8010E6F8;
+volatile s32 D_8010E6FC;
+
+u8 D_800BF6A4 = 0;
+Directory *D_800BF6A8 = NULL;
+Directory *D_800BF6AC = NULL;
+Entry *D_800BF6B0 = NULL;
+volatile s32 D_800BF6B4 = -1;
+s32 D_800BF6B8 = 1;
+
 static inline void NextRequest(void)
 {
     if (D_8010E6FC != D_8010E6F8)
@@ -67,10 +80,10 @@ void func_80063F54(void)
     D_8010E6FC = 0;
     D_800BF6A4 = 1;
     D_800BF6B8 = 1;
-    header = func_80059CE0(0x2000, D_8007F1A0, 0);
+    header = func_80059CE0(0x2000, "", 0);
     func_80064838(header, 23, 0, 0x2000);
     func_8006487C(1);
-    D_800BF6A8 = func_80059CE0(header->size, D_8007F1A0, 0);
+    D_800BF6A8 = func_80059CE0(header->size, "", 0);
     func_8005B860(D_800BF6A8, header, header->size);
     D_800BF6AC = D_800BF6A8;
     D_800BF6B0 = D_800BF6A8->entries;
@@ -352,7 +365,7 @@ void func_80064A70(char *path, char *name)
             letter += (u8)('A' - 'a');
         }
         *to++ = letter;
-        if ((to - path == 1 && *path == '\\') || (to - 9 >= path && func_8005B970(to - 9, D_8007F1A4, 9) == 0))
+        if ((to - path == 1 && *path == '\\') || (to - 9 >= path && func_8005B970(to - 9, "PSX_DATA\\", 9) == 0))
         {
             to = path;
         }

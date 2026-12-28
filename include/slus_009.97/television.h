@@ -28,7 +28,6 @@ typedef struct
     /* 0x2A */ s16 sounds[4]; /* the last one is chosen at random */
 } Television;
 
-extern char D_8007DD18[]; /* "Press Start" */
 extern Shape D_800BB2A4[];
 extern s16 D_800BB4D4[];
 extern s32 D_800BB4DC[];

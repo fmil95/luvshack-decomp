@@ -8,6 +8,18 @@
 #define ROUND_DOWN(place) ((place) - (place) % 4)
 #define ROUND_UP(size) ((size) + (4 - (size) % 4) % 4)
 
+u32 D_801108B0[512];
+Pool D_801110B0;
+Pool D_801110E0;
+
+s32 D_800C0398 = 0;
+s32 D_800C039C = 0;
+s32 D_800C03A0 = 0;
+Pool *D_800C03A4 = NULL;
+Pool *D_800C03A8 = NULL;
+s32 D_800C03AC = 0;
+s32 D_800C03B0 = 0;
+
 static inline s32 Hash(u16 *colors, s32 count)
 {
     s32 hash = count;
@@ -72,7 +84,7 @@ void func_8006E3B4(s32 x, s32 y, s32 width, s32 height, u8 used)
     s32 i;
     s32 j;
 
-    func_8006E3A0(1, D_8007F728, x, y, width, height, used);
+    func_8006E3A0(1, "VRAM_SetAllocationState( %d, %d, %d, %d, %d )\n", x, y, width, height, used);
     startX = ROUND_DOWN(x);
     startY = ROUND_DOWN(y);
     wide = ROUND_UP(width);
@@ -139,7 +151,7 @@ void func_8006E3B4(s32 x, s32 y, s32 width, s32 height, u8 used)
     {
         D_800C039C -= columns * rows * 32;
     }
-    func_8006E3A0(1, D_8007F758, D_800C039C);
+    func_8006E3A0(1, "VRAM Free = %d\n", D_800C039C);
 }
 
 s32 func_8006E6FC(s32 x, s32 y, s32 width, s32 height)
@@ -163,7 +175,7 @@ s32 func_8006E6FC(s32 x, s32 y, s32 width, s32 height)
     u32 bits;
     s32 unused = 1;
 
-    func_8006E3A0(1, D_8007F768, x, y, width, height);
+    func_8006E3A0(1, "VRAM_IsFree( %d, %d, %d, %d )\n", x, y, width, height);
     startX = ROUND_DOWN(x);
     startY = ROUND_DOWN(y);
     wide = ROUND_UP(width);
@@ -204,7 +216,28 @@ s32 func_8006E6FC(s32 x, s32 y, s32 width, s32 height)
     return unused;
 }
 
+inline void func_8006F3DC(s32 x, s32 y, s32 width, s32 height, s32 mode)
+{
+    s32 left;
+    s32 top;
+    s32 wide;
+    s32 high;
+
+    func_8006E3A0(1, "VRAM_AllocXYWH( %d, %d, %d, %d, %d )\n", x, y, width, height, mode);
+    left = ROUND_DOWN(x);
+    do
+    {
+    } while (0);
+    top = ROUND_DOWN(y);
+    wide = (width + (3 >> mode)) >> (2 - mode);
+    high = height;
+    wide = ROUND_UP(wide);
+    high = ROUND_UP(high);
+    func_8006E3B4(left - 512, top, wide, high, 1);
+}
+
 #ifndef NON_MATCHING
+const char D_8007F7B0[] = "VRAM_AllocWH( %d, %d, %d, %d )\n";
 INCLUDE_ASM("asm/slus_009.97/nonmatchings/vram", func_8006E924);
 #else
 s32 func_8006E924(s32 *x, s32 *y, s32 width, s32 height, s32 mode, s32 across)
@@ -226,7 +259,7 @@ s32 func_8006E924(s32 *x, s32 *y, s32 width, s32 height, s32 mode, s32 across)
     s32 i;
     s32 j;
 
-    func_8006E3A0(1, D_8007F7B0, width, height, mode, across);
+    func_8006E3A0(1, "VRAM_AllocWH( %d, %d, %d, %d )\n", width, height, mode, across);
     wide = (width + (3 >> mode)) >> (2 - mode);
     high = height;
     wide = ROUND_UP(wide);
@@ -309,6 +342,26 @@ end:
 }
 #endif
 
+inline void func_8006F518(s32 x, s32 y, s32 width, s32 height, s32 mode)
+{
+    s32 left;
+    s32 top;
+    s32 wide;
+    s32 high;
+
+    func_8006E3A0(1, "VRAM_FreeXYWH( %d, %d, %d, %d, %d )\n", x, y, width, height, mode);
+    left = ROUND_DOWN(x);
+    do
+    {
+    } while (0);
+    top = ROUND_DOWN(y);
+    wide = (width + (3 >> mode)) >> (2 - mode);
+    high = height;
+    wide = ROUND_UP(wide);
+    high = ROUND_UP(high);
+    func_8006E3B4(left - 512, top, wide, high, 0);
+}
+
 void func_8006ED94(s32 large, s32 small)
 {
     ScreenArea area;
@@ -323,7 +376,7 @@ void func_8006ED94(s32 large, s32 small)
     {
         func_8006F390();
     }
-    func_8006E3A0(1, D_8007F7F8);
+    func_8006E3A0(1, "VRAM_Initialize( )\n");
     D_800C0398 = 1;
     func_8005B888(D_801108B0, 0, 0x800);
     func_8006E3B4(0, 0, 512, 512, 0);
@@ -416,7 +469,7 @@ void func_8006F298(s32 palette)
 
 void func_8006F390(void)
 {
-    func_8006E3A0(1, D_8007F80C);
+    func_8006E3A0(1, "VRAM_Kill( )\n");
     D_800C0398 = 0;
     D_800C039C = 0;
     D_800C03A8 = NULL;
@@ -424,47 +477,7 @@ void func_8006F390(void)
     D_800C03A0 = 0;
 }
 
-void func_8006F3DC(s32 x, s32 y, s32 width, s32 height, s32 mode)
-{
-    s32 left;
-    s32 top;
-    s32 wide;
-    s32 high;
-
-    func_8006E3A0(1, D_8007F788, x, y, width, height, mode);
-    left = ROUND_DOWN(x);
-    do
-    {
-    } while (0);
-    top = ROUND_DOWN(y);
-    wide = (width + (3 >> mode)) >> (2 - mode);
-    high = height;
-    wide = ROUND_UP(wide);
-    high = ROUND_UP(high);
-    func_8006E3B4(left - 512, top, wide, high, 1);
-}
-
-void func_8006F518(s32 x, s32 y, s32 width, s32 height, s32 mode)
-{
-    s32 left;
-    s32 top;
-    s32 wide;
-    s32 high;
-
-    func_8006E3A0(1, D_8007F7D0, x, y, width, height, mode);
-    left = ROUND_DOWN(x);
-    do
-    {
-    } while (0);
-    top = ROUND_DOWN(y);
-    wide = (width + (3 >> mode)) >> (2 - mode);
-    high = height;
-    wide = ROUND_UP(wide);
-    high = ROUND_UP(high);
-    func_8006E3B4(left - 512, top, wide, high, 0);
-}
-
-void func_8006F650(s32 x, s32 y, s32 width, s32 height, s32 mode, void *data)
+inline void func_8006F650(s32 x, s32 y, s32 width, s32 height, s32 mode, void *data)
 {
     ScreenArea area;
     char pad[STACK_PAD(area)];
@@ -480,7 +493,7 @@ void func_8006F650(s32 x, s32 y, s32 width, s32 height, s32 mode, void *data)
     LoadImage(&area, data);
 }
 
-void func_8006F6C4(s32 palette, u16 *colors, s32 count)
+inline void func_8006F6C4(s32 palette, u16 *colors, s32 count)
 {
     ScreenArea area;
     char pad[STACK_PAD(area)];
@@ -495,7 +508,7 @@ void func_8006F6C4(s32 palette, u16 *colors, s32 count)
     LoadImage(&area, colors);
 }
 
-void func_8006F878(s32 palette, u16 *colors, s32 count)
+inline void func_8006F878(s32 palette, u16 *colors, s32 count)
 {
     ScreenArea area;
     char pad[STACK_PAD(area)];
@@ -510,12 +523,12 @@ void func_8006F878(s32 palette, u16 *colors, s32 count)
     StoreImage(&area, colors);
 }
 
-void func_8006FA2C(Pool *pool)
+inline void func_8006FA2C(Pool *pool)
 {
     func_8005B888(pool, 0, sizeof(Pool));
 }
 
-s32 func_8006FA50(Pool *pool, s32 colors, s32 x, s32 y, s32 width, s32 height)
+inline s32 func_8006FA50(Pool *pool, s32 colors, s32 x, s32 y, s32 width, s32 height)
 {
     s32 found = 0;
     s32 done = 0;
@@ -555,14 +568,14 @@ s32 func_8006FA50(Pool *pool, s32 colors, s32 x, s32 y, s32 width, s32 height)
         pool->y = y;
         done = 1;
     }
-    pool->uses = func_80059CE0(pool->count * sizeof(s32), D_8007F81C, 0);
-    pool->sizes = func_80059CE0(pool->count * sizeof(s32), D_8007F81C, 0);
-    pool->hashes = func_80059CE0(pool->count * sizeof(s32), D_8007F81C, 0);
+    pool->uses = func_80059CE0(pool->count * sizeof(s32), "", 0);
+    pool->sizes = func_80059CE0(pool->count * sizeof(s32), "", 0);
+    pool->hashes = func_80059CE0(pool->count * sizeof(s32), "", 0);
     func_8005B888(pool->uses, 0, pool->count * sizeof(s32));
     return done;
 }
 
-void func_8006FD38(Pool *pool)
+inline void func_8006FD38(Pool *pool)
 {
     pool->first = D_800C03A0;
     D_800C03A0 += pool->count;

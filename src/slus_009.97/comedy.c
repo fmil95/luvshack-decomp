@@ -1,5 +1,40 @@
 #include "slus_009.97/comedy.h"
 
+s16 D_80104FD0;
+Comedy *D_80104FD4;
+s16 D_80104FD8;
+Comedy D_80104FE0;
+
+EventHandler D_800BB5A0[] =
+{
+    { 0xE07, 1, (EventFunc)func_8003F41C },
+    { 0xE08, 1, (EventFunc)func_8003F494 },
+    { 0xE03, 1, (EventFunc)func_8003F4D8 },
+    { 0x7, 1, (EventFunc)func_80042A30 },
+    { 0x8, 1, (EventFunc)func_80042A30 },
+    { 0x5, 1, (EventFunc)func_80042CD8 },
+    { 0x6, 1, (EventFunc)func_80042CD8 },
+    { 0xC, 1, (EventFunc)func_800437F8 },
+    { 0xE, 1, (EventFunc)func_800431F0 },
+    { 0x9, 1, (EventFunc)func_800430C4 },
+    { 0xB, 1, (EventFunc)func_80042F60 },
+    { 0, 0, NULL },
+};
+
+Shape D_800BB630[] =
+{
+#include "slus_009.97/D_800BB630.inc"
+};
+
+Cue D_800BB9F0[] =
+{
+    { 0, 1, 1627, "\n" },
+    { 0, 0, 0 },
+};
+
+s16 D_800BBA20[] = { 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48 };
+s32 D_800BBA40[] = { 0, 3, 16, 14, 15, 17 };
+
 EventFunc func_8003F3CC(s32 which)
 {
     EventFunc func = NULL;

@@ -1,5 +1,8 @@
 #include "slus_009.97/format.h"
 
+char D_800BEA30[PAD_SIZE] = "                ";
+char D_800BEA40[PAD_SIZE] = "0000000000000000";
+
 /* Printing of numbers and texts, after the vfprintf of BSD */
 
 static inline f64 Power(f64 base, s32 exponent)

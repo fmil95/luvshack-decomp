@@ -30,7 +30,6 @@ s32 func_80068A38(Press *);
 void func_80069484(void);
 
 extern Minigame D_800BBE7C[26];
-extern s16 D_8010518A;
 extern s16 D_80105190;
 extern s16 D_80105198[]; /* order of the minigames */
 

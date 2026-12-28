@@ -42,7 +42,6 @@ void func_8005E6FC(s32, s32, s32, s32);
 void func_8005E704(s32 *, s32 *, s32 *, s32 *);
 void func_8007085C(TextNode *, Draw);
 
-extern char D_8007F9D4;
 extern EventHandler D_800C0468[];
 
 void func_800780C0(Node *, Draw);

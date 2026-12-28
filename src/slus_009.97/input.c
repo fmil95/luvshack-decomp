@@ -1,5 +1,28 @@
 #include "slus_009.97/input.h"
 
+Input *D_80111A40;
+
+KeyEvent D_800C03E0[] =
+{
+    { 363, 0 },
+    { 366, 1 },
+    { 367, 2 },
+    { 368, 3 },
+    { 369, 4 },
+    { 370, 5 },
+    { 371, 6 },
+    { 372, 7 },
+    { 373, 8 },
+    { 374, 9 },
+    { 375, 10 },
+    { 376, 11 },
+    { 377, 12 },
+    { 378, 13 },
+    { 364, 14 },
+    { 365, 15 },
+    { -1, -1 },
+};
+
 /* Button that a key stands for, or -1 */
 static inline s32 FindButton(s16 key)
 {
@@ -36,6 +59,13 @@ static inline void SetDown(s16 port, s16 button, u16 down)
     {
         D_80111A40->down[port][byte] &= ~(bit);
     }
+}
+
+inline void func_80078030(void)
+{
+    D_80111A40 = func_80059CE0(sizeof(Input), "", 0);
+    func_8005B888(D_80111A40, 0, sizeof(Input));
+    D_80111A40->keys = D_800C03E0;
 }
 
 /* Turn a button into events; those of the directions come only once */
@@ -243,20 +273,13 @@ void func_80078020(s32 (*filter)(void))
     D_80111A40->filter = filter;
 }
 
-void func_80078030(void)
-{
-    D_80111A40 = func_80059CE0(sizeof(Input), &D_8007F99C, 0);
-    func_8005B888(D_80111A40, 0, sizeof(Input));
-    D_80111A40->keys = D_800C03E0;
-}
-
-void func_80078088(void)
+inline void func_80078088(void)
 {
     func_80059B40(D_80111A40);
     D_80111A40 = NULL;
 }
 
-s32 func_800780B8(Node *node, s32 type, s32 arg2, s32 arg3, s32 arg4)
+inline s32 func_800780B8(Node *node, s32 type, s32 arg2, s32 arg3, s32 arg4)
 {
     return 0;
 }

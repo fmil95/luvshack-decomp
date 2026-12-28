@@ -1,5 +1,9 @@
 #include "slus_009.97/mosaic.h"
 
+s32 D_8007F9F4 = 128;
+s32 D_8007F9F8 = 128;
+s16 D_8007F9FC[2][3] = { { 0, 2, 1 }, { 0, 3, 2 } };
+
 Mosaic *func_80015CE0(Bitmap *picture)
 {
     s32 width;
@@ -19,7 +23,7 @@ Mosaic *func_80015CE0(Bitmap *picture)
     s32 size;
     u16 color;
 
-    mosaic = func_80059CE0(sizeof(Mosaic), &D_80078E04, 0);
+    mosaic = func_80059CE0(sizeof(Mosaic), "", 0);
     func_8005B888(mosaic, 0, sizeof(Mosaic));
     mosaic->tileWidth = D_8007F9F4;
     mosaic->tileHeight = D_8007F9F8;
@@ -42,8 +46,8 @@ Mosaic *func_80015CE0(Bitmap *picture)
     size = (columns + 1) * (rows + 1) * sizeof(f32);
     mosaic->columns = columns;
     mosaic->rows = rows;
-    mosaic->x = func_80059CE0(size, &D_80078E04, 0);
-    mosaic->y = func_80059CE0(size, &D_80078E04, 0);
+    mosaic->x = func_80059CE0(size, "", 0);
+    mosaic->y = func_80059CE0(size, "", 0);
     func_8005B888(mosaic->x, 0, size);
     func_8005B888(mosaic->y, 0, size);
     bits = func_80051170(picture);
@@ -64,7 +68,7 @@ Mosaic *func_80015CE0(Bitmap *picture)
     }
     tiles = 0;
     mosaic->count = columns * rows;
-    mosaic->tiles = func_80059CE0(mosaic->count * sizeof(Texture *), &D_80078E04, 0);
+    mosaic->tiles = func_80059CE0(mosaic->count * sizeof(Texture *), "", 0);
     color = 0;
     func_8005B888(mosaic->tiles, 0, mosaic->count * sizeof(Texture *));
     func_800510B4(&tile);
@@ -82,7 +86,7 @@ Mosaic *func_80015CE0(Bitmap *picture)
     {
         for (column = 0; column < columns; column++)
         {
-            u8 *pixels = func_80059CE0(tileSize, &D_80078E04, 0);
+            u8 *pixels = func_80059CE0(tileSize, "", 0);
             void *colors;
             s32 wide;
             s32 high;
@@ -96,7 +100,7 @@ Mosaic *func_80015CE0(Bitmap *picture)
             func_8005066C(NULL, picture);
             if (bits < 16)
             {
-                colors = func_80059CE0(func_8005120C(picture), &D_80078E04, 0);
+                colors = func_80059CE0(func_8005120C(picture), "", 0);
                 func_8005B860(colors, func_80051230(picture), func_8005120C(picture));
                 if (empty != -1)
                 {
@@ -152,7 +156,7 @@ Mosaic *func_80015CE0(Bitmap *picture)
                     }
                 }
             }
-            mosaic->tiles[tiles] = func_80059CE0(sizeof(Texture), &D_80078E04, 0);
+            mosaic->tiles[tiles] = func_80059CE0(sizeof(Texture), "", 0);
             func_8006E200(mosaic->tiles[tiles]);
             func_8006DCDC(mosaic->tiles[tiles], &tile);
             func_8006E2C8(mosaic->tiles[tiles++]);

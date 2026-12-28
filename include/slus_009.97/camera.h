@@ -73,7 +73,6 @@ typedef struct
 
 void *memset(void *, s32, u32);
 
-extern Vector D_8007F194; /* { 0, 0, 1 } */
 extern Side D_800BF644[]; /* sides of a box */
 
 void func_800614E4(Camera *);

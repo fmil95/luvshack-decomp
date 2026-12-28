@@ -17,7 +17,6 @@ typedef struct
     /* 0x14 */ Node *text;
 } Legal; /* size 0x18 */
 
-extern char D_8007DD14;
 extern EventHandler D_800BB214[];
 extern Legal D_80104F60;
 extern Legal *D_80104F78;

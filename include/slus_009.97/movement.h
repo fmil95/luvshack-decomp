@@ -86,8 +86,6 @@ void func_80041224(GameMenu *);
 void func_80041268(GameMenu *, s32, s32);
 void func_80041300(GameMenu *, s16);
 
-extern char D_8007DD3C[14]; /* "NO SCRED NAME" */
-extern char D_8007DD64;
 extern u16 D_800BBA58[MAX_ROWS]; /* nodes of the names */
 extern s16 D_800BBA6C[MAX_ROWS]; /* nodes of the rows */
 extern u16 D_800BBA80[MAX_ROWS];

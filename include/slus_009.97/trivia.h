@@ -575,6 +575,9 @@ extern char D_800E5EC0[5][128];
 extern char D_800E6140[4][16];
 extern Trivia D_800E6180;
 extern char D_800FA2A8[4][128];
+extern s32 D_800FA4A8[32]; /* unused */
+extern char D_800FA528[16]; /* level */
+extern char D_800FA538[16]; /* round */
 
 void func_8001BB90(Trivia *, f32);
 void func_8001FBA4(Trivia *, f32);

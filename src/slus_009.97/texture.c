@@ -2,6 +2,10 @@
 
 #include "slus_009.97/display.h"
 
+Texture *D_800C038C = NULL;
+s32 D_800C0390 = 0;
+s32 D_800C0394 = 0;
+
 static inline s32 Mode(s32 bits)
 {
     switch (bits)

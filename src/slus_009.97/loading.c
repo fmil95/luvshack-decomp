@@ -2,16 +2,24 @@
 
 #include "slus_009.97/display.h"
 
+Corner D_800E0648[SLICES + 1];
+Texture D_800E0798;
+f32 D_800E07C0;
+s16 D_800E07C8[SLICES * 3];
+Bitmap D_800E0840;
+
+s32 D_8007F9F0 = 0;
+
 void func_80013D0C(void)
 {
-    u8 *pixels = func_80059CE0(64 * 64, &D_80078DB8, 0);
-    u8 *palette = func_80059CE0(256 * 3, &D_80078DB8, 0);
-    u16 *colors = func_80059CE0(256 * 3, &D_80078DB8, 0);
+    u8 *pixels = func_80059CE0(64 * 64, "", 0);
+    u8 *palette = func_80059CE0(256 * 3, "", 0);
+    u16 *colors = func_80059CE0(256 * 3, "", 0);
     u32 color;
     u16 entry;
     s16 i;
 
-    func_80015174(D_80078DBC, pixels, palette, 64, 64);
+    func_80015174("data\\loadsmal.pcx", pixels, palette, 64, 64);
     for (entry = 0; entry < 256; entry++)
     {
         s32 red = palette[entry * 3] >> 3;

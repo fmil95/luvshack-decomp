@@ -1,4 +1,5 @@
 #include "slus_009.97/minigame.h"
+#include "slus_009.97/movie.h"
 
 #include "slus_009.97/actor.h"
 
@@ -19,7 +20,7 @@ static inline Minigame *FindMinigame(u16 id)
 
 static inline void LoadOverlay(char *name)
 {
-    void *file = func_8005BEEC(name, D_8007E808);
+    void *file = func_8005BEEC(name, "rb");
     s32 size;
 
     func_8005BFDC(file, 0, 2);

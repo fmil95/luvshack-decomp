@@ -11,21 +11,6 @@
 
 #define PROPS 159
 
-/* Thing on the stage */
-typedef struct
-{
-    /* 0x000 */ u32 id;
-    /* 0x004 */ Node *node;
-    /* 0x008 */ Actor actor;
-    /* 0x0CC */ s32 boxCount;
-    /* 0x0D0 */ Box boxes[16];
-    /* 0x1D0 */ AnimFrame *frames;
-    /* 0x1D4 */ s32 frameCount;
-    /* 0x1D8 */ void *images;
-    /* 0x1DC */ Anim anim;
-    /* 0x1EC */ s32 shown;
-} Prop; /* size 0x1F0 */
-
 /* Movie of one of the characters */
 typedef struct
 {

@@ -1694,14 +1694,6 @@ void func_8001FBA4(Trivia *trivia, f32 elapsed)
     }
 }
 
-#ifndef NON_MATCHING
-INCLUDE_ASM("asm/slus_009.97/nonmatchings/trivia", func_8001FD48);
-const u32 jtbl_8007DAD0[12] __attribute__((aligned(8))) = {
-    0x80021D6C, 0x80021D6C, 0x80021D6C, 0x80021CFC, 0x80021D6C, 0x80021D6C,
-    0x80021D6C, 0x80021D6C, 0x80021D6C, 0x80021C98, 0x80021D6C, 0x80021D6C
-};
-#else
-/* Same instructions, but the addresses of the sounds take other places of the stack */
 void func_8001FD48(Trivia *trivia, f32 elapsed)
 {
     Node *root = func_800744A0(1);
@@ -1997,75 +1989,145 @@ void func_8001FD48(Trivia *trivia, f32 elapsed)
         }
     }
     trivia->chosen = func_80046150();
-    LoadSound(trivia, 0, 0x66A);
-    LoadSound(trivia, 1, 0x66C);
-    LoadSound(trivia, 2, 0x66E);
-    LoadSound(trivia, 3, 0x670);
-    LoadSound(trivia, 4, 0x672);
-    LoadSound(trivia, 5, 0x674);
-    LoadSound(trivia, 6, 0x676);
-    LoadSound(trivia, 7, 0x678);
-    LoadSound(trivia, 8, 0x67A);
-    LoadSound(trivia, 9, 0x67C);
-    LoadSound(trivia, 10, 0x67E);
-    LoadSound(trivia, 11, 0x680);
-    LoadSound(trivia, 12, 0x682);
-    LoadSound(trivia, 13, 0x684);
-    LoadSound(trivia, 14, 0x686);
-    LoadSound(trivia, 15, 0x660);
-    LoadSound(trivia, 16, 0x662);
-    LoadSound(trivia, 17, 0x664);
-    LoadSound(trivia, 18, 0x666);
-    LoadSound(trivia, 19, 0x668);
-    LoadSound(trivia, 20, 0x6AF);
-    LoadSound(trivia, 21, 0x6B3);
-    LoadSound(trivia, 22, 0x6C3);
-    LoadSound(trivia, 23, 0x610);
-    LoadSound(trivia, 24, 0x6E4);
-    LoadSound(trivia, 25, 0x6E7);
-    LoadSound(trivia, 26, 0x6EB);
-    LoadSound(trivia, 27, 0x6F3);
-    LoadSound(trivia, 28, 0x6F7);
-    LoadSound(trivia, 29, 0x6FF);
-    LoadSound(trivia, 30, 0x703);
-    LoadSound(trivia, 31, 0x70B);
-    LoadSound(trivia, 32, 0x70F);
-    LoadSound(trivia, 33, 0x6E5);
-    LoadSound(trivia, 34, 0x6E6);
-    LoadSound(trivia, 35, 0x719);
-    LoadSound(trivia, 36, 0x71A);
-    LoadSound(trivia, 37, 0x71B);
-    LoadSound(trivia, 38, 0x71C);
-    LoadSound(trivia, 39, 0x71D);
-    LoadSound(trivia, 40, 0x71F);
-    LoadSound(trivia, 41, 0x720);
-    LoadSound(trivia, 42, 0x721);
-    LoadSound(trivia, 43, 0x723);
-    LoadSound(trivia, 44, 0x724);
-    LoadSound(trivia, 45, 0x725);
-    LoadSound(trivia, 46, 0x726);
-    LoadSound(trivia, 47, 0x727);
-    LoadSound(trivia, 48, 0x728);
-    LoadSound(trivia, 49, 0x729);
-    LoadSound(trivia, 50, 0x72A);
-    LoadSound(trivia, 51, 0x72B);
-    LoadSound(trivia, 52, 0x72C);
-    LoadSound(trivia, 53, 0x72D);
-    LoadSound(trivia, 54, 0x72E);
-    LoadSound(trivia, 55, 0x72F);
-    LoadSound(trivia, 56, 0x732);
-    LoadSound(trivia, 57, 0x742);
-    LoadSound(trivia, 58, 0x751);
-    LoadSound(trivia, 59, 0x767);
-    LoadSound(trivia, 60, 0x769);
-    LoadSound(trivia, 61, 0x76B);
-    LoadSound(trivia, 62, 0x76E);
-    LoadSound(trivia, 63, 0x68E);
-    LoadSound(trivia, 64, 0x773);
-    LoadSound(trivia, 65, 0x611);
-    LoadSound(trivia, 66, 0x6BD);
-    LoadSound(trivia, 67, 0x6BF);
-    LoadSound(trivia, 68, 0x6C1);
+    i = 0;
+    LoadSound(trivia, i, 0x66A);
+    i++;
+    LoadSound(trivia, i, 0x66C);
+    i++;
+    LoadSound(trivia, i, 0x66E);
+    i++;
+    LoadSound(trivia, i, 0x670);
+    i++;
+    LoadSound(trivia, i, 0x672);
+    i++;
+    LoadSound(trivia, i, 0x674);
+    i++;
+    LoadSound(trivia, i, 0x676);
+    i++;
+    LoadSound(trivia, i, 0x678);
+    i++;
+    LoadSound(trivia, i, 0x67A);
+    i++;
+    LoadSound(trivia, i, 0x67C);
+    i++;
+    LoadSound(trivia, i, 0x67E);
+    i++;
+    LoadSound(trivia, i, 0x680);
+    i++;
+    LoadSound(trivia, i, 0x682);
+    i++;
+    LoadSound(trivia, i, 0x684);
+    i++;
+    LoadSound(trivia, i, 0x686);
+    i++;
+    LoadSound(trivia, i, 0x660);
+    i++;
+    LoadSound(trivia, i, 0x662);
+    i++;
+    LoadSound(trivia, i, 0x664);
+    i++;
+    LoadSound(trivia, i, 0x666);
+    i++;
+    LoadSound(trivia, i, 0x668);
+    i++;
+    LoadSound(trivia, i, 0x6AF);
+    i++;
+    LoadSound(trivia, i, 0x6B3);
+    i++;
+    LoadSound(trivia, i, 0x6C3);
+    i++;
+    LoadSound(trivia, i, 0x610);
+    i++;
+    LoadSound(trivia, i, 0x6E4);
+    i++;
+    LoadSound(trivia, i, 0x6E7);
+    i++;
+    LoadSound(trivia, i, 0x6EB);
+    i++;
+    LoadSound(trivia, i, 0x6F3);
+    i++;
+    LoadSound(trivia, i, 0x6F7);
+    i++;
+    LoadSound(trivia, i, 0x6FF);
+    i++;
+    LoadSound(trivia, i, 0x703);
+    i++;
+    LoadSound(trivia, i, 0x70B);
+    i++;
+    LoadSound(trivia, i, 0x70F);
+    i++;
+    LoadSound(trivia, i, 0x6E5);
+    i++;
+    LoadSound(trivia, i, 0x6E6);
+    i++;
+    LoadSound(trivia, i, 0x719);
+    i++;
+    LoadSound(trivia, i, 0x71A);
+    i++;
+    LoadSound(trivia, i, 0x71B);
+    i++;
+    LoadSound(trivia, i, 0x71C);
+    i++;
+    LoadSound(trivia, i, 0x71D);
+    i++;
+    LoadSound(trivia, i, 0x71F);
+    i++;
+    LoadSound(trivia, i, 0x720);
+    i++;
+    LoadSound(trivia, i, 0x721);
+    i++;
+    LoadSound(trivia, i, 0x723);
+    i++;
+    LoadSound(trivia, i, 0x724);
+    i++;
+    LoadSound(trivia, i, 0x725);
+    i++;
+    LoadSound(trivia, i, 0x726);
+    i++;
+    LoadSound(trivia, i, 0x727);
+    i++;
+    LoadSound(trivia, i, 0x728);
+    i++;
+    LoadSound(trivia, i, 0x729);
+    i++;
+    LoadSound(trivia, i, 0x72A);
+    i++;
+    LoadSound(trivia, i, 0x72B);
+    i++;
+    LoadSound(trivia, i, 0x72C);
+    i++;
+    LoadSound(trivia, i, 0x72D);
+    i++;
+    LoadSound(trivia, i, 0x72E);
+    i++;
+    LoadSound(trivia, i, 0x72F);
+    i++;
+    LoadSound(trivia, i, 0x732);
+    i++;
+    LoadSound(trivia, i, 0x742);
+    i++;
+    LoadSound(trivia, i, 0x751);
+    i++;
+    LoadSound(trivia, i, 0x767);
+    i++;
+    LoadSound(trivia, i, 0x769);
+    i++;
+    LoadSound(trivia, i, 0x76B);
+    i++;
+    LoadSound(trivia, i, 0x76E);
+    i++;
+    LoadSound(trivia, i, 0x68E);
+    i++;
+    LoadSound(trivia, i, 0x773);
+    i++;
+    LoadSound(trivia, i, 0x611);
+    i++;
+    LoadSound(trivia, i, 0x6BD);
+    i++;
+    LoadSound(trivia, i, 0x6BF);
+    i++;
+    LoadSound(trivia, i, 0x6C1);
+    i++;
     PlayClip(trivia, 4, 3, 0);
     for (player = 0; player < func_80045E4C(); player++)
     {
@@ -2250,7 +2312,6 @@ void func_8001FD48(Trivia *trivia, f32 elapsed)
         }
     }
 }
-#endif
 
 void func_80021F30(Trivia *trivia, f32 ticks)
 {
@@ -2704,11 +2765,6 @@ void func_800234C0(Trivia *trivia, f32 elapsed)
     s32 unused[4];
 }
 
-#ifndef NON_MATCHING
-INCLUDE_ASM("asm/slus_009.97/nonmatchings/trivia", func_800234CC);
-const char D_8007DB00[] = "WARNING: Answer too long";
-#else
-/* The address of the letter is loaded an instruction earlier in the original */
 void func_800234CC(Trivia *trivia, s32 answer, char *text)
 {
     char letter[2];
@@ -2740,18 +2796,19 @@ void func_800234CC(Trivia *trivia, s32 answer, char *text)
             end = in;
             for (; c != '\0' && IsGraph(c); c = *end)
             {
-                letter[0] = *end++;
+                letter[0] = *end;
                 rest -= func_80071D40((s8)trivia->answers[0]->dimmed, letter, func_8005B3C0(letter));
+                end++;
             }
             if (end - in > left || rest <= 0)
             {
                 break;
             }
-            left--;
             *out++ = *in;
             letter[0] = *in;
             func_80071D40((s8)trivia->answers[0]->dimmed, letter, func_8005B3C0(letter));
             width -= func_80071D40((s8)trivia->answers[0]->dimmed, letter, func_8005B3C0(letter));
+            left--;
             *out = '\0';
             if (left == 0 || width <= 0)
             {
@@ -2760,18 +2817,14 @@ void func_800234CC(Trivia *trivia, s32 answer, char *text)
         }
     }
 }
-#endif
 
-#ifndef NON_MATCHING
-INCLUDE_ASM("asm/slus_009.97/nonmatchings/trivia", func_800236B0);
-#else
-/* Other registers, since the trivia is kept in memory */
 void func_800236B0(Trivia *trivia, char *text)
 {
     char letter[2];
     char pad[STACK_PAD(letter)];
     char *in;
     u8 c;
+    u8 next;
     char *out;
     char *end;
     s32 width;
@@ -2807,15 +2860,16 @@ void func_800236B0(Trivia *trivia, char *text)
         {
             rest = width;
             end = in;
-            for (; c != '\0' && IsGraph(c); c = *end)
+            for (next = c; next != '\0' && IsGraph(next); next = *end)
             {
-                letter[0] = *end++;
+                letter[0] = *end;
                 rest -= func_80071D40((s8)trivia->lines[0]->dimmed, letter, func_8005B3C0(letter));
+                end++;
             }
             if (end - in > left || rest <= 0)
             {
-                line++;
                 left = 64;
+                line++;
                 *out = '\0';
                 if (line == 5 && total > 0)
                 {
@@ -2843,11 +2897,12 @@ void func_800236B0(Trivia *trivia, char *text)
                 out = trivia->text[line];
                 *out = '\0';
                 width = trivia->lines[line]->width;
+                rest = width;
+                end = in;
             }
         }
     }
 }
-#endif
 
 void func_80023980(Trivia *trivia)
 {

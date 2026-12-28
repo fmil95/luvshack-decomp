@@ -572,7 +572,7 @@ void func_800460D4(s32);                 /* set the bet */
 void func_800460F0(s32);
 s32 func_800460FC(void);
 s32 func_80046188(void);                 /* player whose turn it is */
-s16 func_80046198(void);
+s32 func_80046198(void);
 s32 func_800462F0(void);                 /* 1 when paused? */
 void func_80046338(s32);                 /* set the leader */
 f32 func_800531A0(f32);                  /* arc sine */

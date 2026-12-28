@@ -52,6 +52,8 @@ segments:
       - [0x9380, asm]
       - [0xBF8C, c, sound]
       - [0xC390, asm]
+      - [0x357D4, c, topics]
+      - [0x36274, c, game]
       - { start: 0x36C4C, type: data, linker_section_order: .text }  # overlay load address
       - [0x36C50, asm, psyq/libc/c43]
       - [0x36C60, asm, psyq/libc/sprintf]

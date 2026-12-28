@@ -19,48 +19,95 @@ typedef struct
 
 typedef struct
 {
-    /* 0x00 */ char pad0[0xA];
+    /* 0x0 */ s16 x;
+    /* 0x2 */ s16 y;
+    /* 0x4 */ s16 w;
+    /* 0x6 */ s16 h;
+} Rect; /* size 0x8 */
+
+/* Image as it is in a file */
+typedef struct
+{
+    /* 0x00 */ s16 unk0;
+    /* 0x02 */ s16 unk2;
+    /* 0x04 */ char pad4[4];
+    /* 0x08 */ s16 bits; /* of each pixel */
     /* 0x0A */ s16 width;
     /* 0x0C */ s16 height;
-    /* 0x0E */ char padE[0xE];
+    /* 0x0E */ s16 colorCount;
+    /* 0x10 */ char pad10[2];
+    /* 0x12 */ s16 unk12;
+    /* 0x14 */ s32 pixels; /* where they are */
+    /* 0x18 */ s32 colors;
 } ImageSize; /* size 0x1C */
 
 typedef struct
 {
-    /* 0x0 */ s32 unk0;
+    /* 0x0 */ s32 start; /* place among all the nodes */
     /* 0x4 */ s32 size;
     /* 0x8 */ void *data;
 } Sheet; /* size 0xC */
 
+/* Texts in some language */
+typedef struct
+{
+    /* 0x0 */ s32 start;
+    /* 0x4 */ s32 count;
+} Language; /* size 0x8 */
+
+/* Part of a file */
+typedef struct
+{
+    /* 0x0 */ s32 start;
+    /* 0x4 */ u32 size;
+} Part; /* size 0x8 */
+
+/* Start of a file with the things that a screen needs */
+typedef struct
+{
+    /* 0x00 */ Part images;
+    /* 0x08 */ Part fonts;
+    /* 0x10 */ Part unk10[2];
+    /* 0x20 */ Part languages;
+    /* 0x28 */ Part texts;
+    /* 0x30 */ Part sheets;
+    /* 0x38 */ Part nodes;
+    /* 0x40 */ Part imageData;
+    /* 0x48 */ Part fontData;
+    /* 0x50 */ s32 unk50;
+} Header; /* size 0x54 */
+
 /* What a screen loads: pictures, fonts and sheets of nodes */
 typedef struct
 {
-    /* 0x000 */ char pad0[0x258];
-    /* 0x258 */ s32 unk258;
+    /* 0x000 */ void *file;
+    /* 0x004 */ char name[0x200];
+    /* 0x204 */ s32 isLoaded;
+    /* 0x208 */ Header header;
     /* 0x25C */ s16 imageCount;
     /* 0x260 */ ImageSize *imageSizes;
     /* 0x264 */ s32 *unk264;
-    /* 0x268 */ s32 unk268;
+    /* 0x268 */ void *unk268;
     /* 0x26C */ Texture *images;
     /* 0x270 */ s16 fontCount;
-    /* 0x274 */ s32 unk274[2];
-    /* 0x27C */ s16 unk27C;
-    /* 0x280 */ Page *unk280;
-    /* 0x284 */ s32 unk284;
-    /* 0x288 */ s32 unk288;
-    /* 0x28C */ s32 *unk28C;
+    /* 0x274 */ void *unk274[2];
+    /* 0x27C */ s16 languageCount;
+    /* 0x280 */ Language *languages;
+    /* 0x284 */ s32 language;
+    /* 0x288 */ char *texts;
+    /* 0x28C */ char **strings;
     /* 0x290 */ s16 sheetCount;
     /* 0x294 */ Sheet *sheets;
     /* 0x298 */ Sheet *loaded; /* copies of the sheets in use */
-    /* 0x29C */ s32 unk29C;
+    /* 0x29C */ u16 *unk29C;
     /* 0x2A0 */ s16 *useCounts;
     /* 0x2A4 */ s32 unk2A4;
 } Graphics; /* size 0x2A8 */
 
 typedef struct
 {
-    /* 0x0 */ char *start;
-    /* 0x4 */ char *position;
+    /* 0x0 */ u8 *start;
+    /* 0x4 */ u8 *position;
 } Reader;
 
 /* Where the focus goes from a button in each direction */
@@ -122,10 +169,19 @@ typedef struct
     /* 0x538 */ s32 y;
 } Screens;
 
-void func_800723B8(void);
+void func_80072060(Button *, s32, s32);
+void func_800723B8(s32);
+void func_800725BC(Reader *, s32);
+void func_80072798(char *);
+void func_80073090(Reader *, char *);
+void func_800739E8(void);
+void func_80073C94(s32, Bitmap *);
 void func_800772B4(s32);
 
 extern char D_8007F850;
+extern char D_8007F854[]; /* "rb" */
+extern s32 D_80111710; /* how many fonts */
+extern s32 D_80111714; /* how many pages of letters */
 extern Page *D_800C03C8;
 extern void *D_800C03CC;
 extern Palette *D_800C03D0;
@@ -142,7 +198,7 @@ s16 func_80074134(void);
 s32 func_80074144(void);
 s32 func_800741B8(s32);
 s32 func_800741D4(void);
-void func_80074210(void);
+void func_80074210(s32);
 s32 func_80074280(void);
 u8 func_80074288(u8, s32);
 u8 func_800742BC(u8, s32);
@@ -155,7 +211,7 @@ s32 func_80074388(void);
 void func_80074390(void);
 s32 func_800743FC(s32);
 s16 func_80074464(void);
-void func_80074474(void);
+void func_80074474(s32);
 s32 func_800744C4(s32);
 void func_800744EC(s32);
 void func_800745A4(void);

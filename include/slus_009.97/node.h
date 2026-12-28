@@ -78,12 +78,13 @@ typedef struct
 
 typedef struct
 {
-    /* 0x00 */ char pad0[4];
+    /* 0x00 */ s16 pageWidth;
+    /* 0x02 */ s16 pageHeight;
     /* 0x04 */ s16 top; /* empty rows above a letter */
     /* 0x06 */ s16 height;
     /* 0x08 */ s16 spacing;
     /* 0x0A */ s16 pageCount;
-    /* 0x0C */ char padC[2];
+    /* 0x0C */ s16 colorCount;
     /* 0x0E */ u16 texture;
     /* 0x10 */ s32 firstPage;
     /* 0x14 */ Glyph *glyphs; /* from the space on */

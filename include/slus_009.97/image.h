@@ -1,0 +1,145 @@
+#ifndef IMAGE_H
+#define IMAGE_H
+
+#include "engine.h"
+
+#include "slus_009.97/node.h"
+
+typedef struct
+{
+    /* 0x00 */ s32 unk0[5];
+} Palette; /* size 0x14 */
+
+typedef struct
+{
+    /* 0x0 */ s32 unk0;
+    /* 0x4 */ s32 unk4;
+} Page; /* size 0x8 */
+
+typedef struct
+{
+    /* 0x00 */ char pad0[0x28];
+} Image; /* size 0x28 */
+
+typedef struct
+{
+    /* 0x00 */ char pad0[0xA];
+    /* 0x0A */ s16 width;
+    /* 0x0C */ s16 height;
+    /* 0x0E */ char padE[0xE];
+} ImageSize; /* size 0x1C */
+
+typedef struct
+{
+    /* 0x0 */ s32 unk0;
+    /* 0x4 */ s32 size;
+    /* 0x8 */ void *data;
+} Sheet; /* size 0xC */
+
+/* What a screen loads: pictures, fonts and sheets of nodes */
+typedef struct
+{
+    /* 0x000 */ char pad0[0x258];
+    /* 0x258 */ s32 unk258;
+    /* 0x25C */ s16 imageCount;
+    /* 0x260 */ ImageSize *imageSizes;
+    /* 0x264 */ s32 *unk264;
+    /* 0x268 */ s32 unk268;
+    /* 0x26C */ Image *images;
+    /* 0x270 */ s16 fontCount;
+    /* 0x274 */ s32 unk274[2];
+    /* 0x27C */ s16 unk27C;
+    /* 0x280 */ Page *unk280;
+    /* 0x284 */ s32 unk284;
+    /* 0x288 */ s32 unk288;
+    /* 0x28C */ s32 *unk28C;
+    /* 0x290 */ s16 sheetCount;
+    /* 0x294 */ Sheet *sheets;
+    /* 0x298 */ Sheet *loaded; /* copies of the sheets in use */
+    /* 0x29C */ s32 unk29C;
+    /* 0x2A0 */ s16 *useCounts;
+    /* 0x2A4 */ s32 unk2A4;
+} Graphics; /* size 0x2A8 */
+
+typedef struct
+{
+    /* 0x0 */ char *start;
+    /* 0x4 */ char *position;
+} Reader;
+
+/* Where the focus goes from a button in each direction */
+typedef struct
+{
+    /* 0x0 */ Node *left;
+    /* 0x4 */ Node *right;
+    /* 0x8 */ Node *up;
+    /* 0xC */ Node *down;
+} Links;
+
+#define LINKS(node) ((Links *)&(node)->image)
+
+typedef struct
+{
+    /* 0x00 */ char pad0[8];
+    /* 0x08 */ Node *focus;
+    /* 0x0C */ char padC[0x10];
+} Screen; /* size 0x1C */
+
+typedef struct
+{
+    /* 0x0 */ s32 unk0;
+    /* 0x4 */ s32 current;
+    /* 0x8 */ s32 unk8;
+    /* 0xC */ Screen *screens;
+} Screens;
+
+void func_8006E238(Image *);
+void func_8006F298(s32);
+void func_8006F518(Palette);
+void func_800723B8(void);
+void func_800772B4(s32);
+
+extern char D_8007F850;
+extern Page *D_800C03C8;
+extern void *D_800C03CC;
+extern Palette *D_800C03D0;
+extern s32 D_800C03D4;
+extern Graphics D_80111468;
+extern Screens *D_80111718;
+
+void func_80073EC0(s32);
+void func_80074104(void);
+void func_8007410C(void);
+s16 func_80074114(void);
+s16 func_80074124(void);
+s16 func_80074134(void);
+s32 func_80074144(void);
+s32 func_800741B8(s32);
+s32 func_800741D4(void);
+void func_80074210(void);
+s32 func_80074280(void);
+u8 func_80074288(u8, s32);
+u8 func_800742BC(u8, s32);
+s16 func_800742F0(s32);
+s16 func_80074314(s32);
+s16 func_80074338(s32);
+s16 func_8007435C(s32);
+s32 func_80074380(void);
+s32 func_80074388(void);
+void func_80074390(void);
+s32 func_800743FC(s32);
+s16 func_80074464(void);
+void func_80074474(void);
+s32 func_800744C4(s32);
+void func_800744EC(s32);
+void func_800745A4(void);
+void func_800745D8(void);
+void func_800745E4(void);
+s32 func_800745EC(void);
+void func_800745F4(Reader *, s32);
+s32 func_80074608(void *, s32, s32, Reader *);
+void func_8007466C(Button *, s32, s32);
+void func_80074794(void);
+void func_8007479C(s32);
+
+#endif

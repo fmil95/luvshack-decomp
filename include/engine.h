@@ -25,7 +25,9 @@ typedef struct
 typedef struct Node
 {
     /* 0x00 */ struct Node *parent;
-    /* 0x04 */ char pad4[0xA];
+    /* 0x04 */ struct Node *next;
+    /* 0x08 */ struct Node *child;
+    /* 0x0C */ s16 id;
     /* 0x0E */ u16 layer;
     /* 0x10 */ char pad10[2];
     /* 0x12 */ u16 flags;

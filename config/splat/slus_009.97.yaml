@@ -207,6 +207,10 @@ segments:
       - [0x5DEAC, asm, psyq/libsn/_udivdi3]
       - [0x5DECC, asm, psyq/libsn/_udivmod]
       - [0x5E4DC, asm]
+      - [0x61D58, c, node]
+      - [0x62860, asm]
+      - [0x646C0, c, image]
+      - [0x65178, asm]
       - { start: 0x695A4, type: .rodata, name: actor, linker_section_order: .data }  # jump tables
       - [0x695B8, data]
       - { start: 0x6E1C0, type: rodata, linker_section_order: .data }  # jump tables

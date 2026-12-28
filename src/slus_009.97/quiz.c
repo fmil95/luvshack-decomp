@@ -108,7 +108,513 @@ static inline f32 Random(void)
     return func_8005B230() % 10000 / 10000.0f;
 }
 
-INCLUDE_ASM("asm/slus_009.97/nonmatchings/quiz", func_800347A8);
+static inline Actor *GetActor(Quiz *quiz, s32 id)
+{
+    return &quiz->props[func_8003DB08(quiz, id)].actor;
+}
+
+static inline s32 IsClip(Quiz *quiz, s32 movie, s32 clip)
+{
+    return func_800187FC(quiz->movies[movie].movie) == quiz->clips[movie][clip].order;
+}
+
+static inline s32 GetFlags(Quiz *quiz, s32 movie)
+{
+    return func_80018740(quiz->movies[movie].movie);
+}
+
+/* Go on with another part of the show */
+static inline void Leave(s32 screen)
+{
+    func_80046080(screen);
+    func_80045B8C(-1);
+    func_80042008();
+    func_80076FB4();
+}
+
+/* Change the music */
+static inline void PlayMusic(Quiz *quiz, s16 music)
+{
+    if (quiz->music != -1)
+    {
+        func_8001B8FC(quiz->music);
+    }
+    quiz->music = music;
+}
+
+void func_800347A8(Quiz *quiz, f32 elapsed)
+{
+    Node *root;
+    s32 i;
+    s32 j;
+
+    func_80039E90(quiz, elapsed);
+    func_80039BC8(quiz, elapsed);
+    root = func_800744A0(1);
+    switch (quiz->state)
+    {
+        case 0x12F:
+            if (quiz->target == quiz->movies->x)
+            {
+                quiz->state = 0x130;
+            }
+            break;
+        case 0x130:
+            quiz->sound = func_8003A120(quiz, 0x68E);
+            func_8001B8C0((s16)func_8003DBB8(quiz, 0x728), 0.7f);
+            quiz->state = 0x131;
+            break;
+        case 0x131:
+            if (!func_8001B970(quiz->sound))
+            {
+                quiz->sound = -1;
+                quiz->state = 0x132;
+            }
+            break;
+        case 0xCA:
+            if (!func_8001B970(quiz->sound))
+            {
+                quiz->sound = -1;
+                quiz->state = 0xCC;
+                quiz->player = func_80046150();
+            }
+            break;
+        case 0xCB:
+            if (!func_8001B970(quiz->sound))
+            {
+                quiz->state = 0xCC;
+            }
+            break;
+        case 0xCC:
+            quiz->state = 0xF;
+            break;
+        case 0xC9:
+            if (quiz->target == quiz->movies->x)
+            {
+                quiz->state = 0xCA;
+                func_8001B8C0((s16)func_8003DBB8(quiz, 0x728), 0.7f);
+                quiz->sound = func_8003A120(quiz, 0x68E);
+            }
+            break;
+        case 0x12D:
+            if (quiz->target == quiz->movies->x)
+            {
+                quiz->state = 0x12E;
+                func_8001B8C0((s16)func_8003DBB8(quiz, 0x728), 0.7f);
+                quiz->sound = func_8003A120(quiz, 0x68E);
+            }
+            break;
+        case 0x12E:
+            if (!func_8001B970(quiz->sound))
+            {
+                quiz->state = 0xF;
+                quiz->player = func_80046150();
+            }
+            break;
+        case 0x132:
+            quiz->state = 0xF;
+            quiz->player = func_80046150();
+            break;
+        case 0x11:
+            if (quiz->target == quiz->movies->x)
+            {
+                quiz->state = 0x13;
+                quiz->sound = func_8003DBB8(quiz, 0x688);
+                func_8003DB90(quiz, 0x6B, 0);
+            }
+            break;
+        case 0x13:
+            if (!func_8001B970(quiz->sound))
+            {
+                quiz->state = 0x12;
+                quiz->target = quiz->unkA8D4;
+            }
+            break;
+        case 0x12:
+            if (quiz->target == quiz->movies->x)
+            {
+                func_80046128(0);
+                Leave(0xE);
+            }
+            break;
+        case 0xF:
+            if (quiz->target == quiz->movies->x)
+            {
+                func_80046160(func_8004616C() - 1);
+                if (func_8004616C() < 0)
+                {
+                    func_80046128(5);
+                    Leave(0xE);
+                }
+                else if (!func_80046394())
+                {
+                    if (func_80045BD0() == func_80045BB4() - 1)
+                    {
+                        func_80046388(1);
+                        quiz->unkA9D4 = 1;
+                        quiz->state = 0x29;
+                        quiz->wait = 5.0f;
+                    }
+                    else
+                    {
+                        quiz->state = 0x2BA;
+                    }
+                }
+                else
+                {
+                    quiz->state = 0x2BA;
+                }
+            }
+            break;
+        case 0x29:
+            func_8003DB90(quiz, 0x6B, 0);
+            func_8003DBA4(quiz, 0xCD, 0);
+            quiz->wait -= elapsed;
+            if (quiz->wait <= 0.0f)
+            {
+                quiz->state = 0x2BB;
+                func_8003DBA4(quiz, 0xC8, 0);
+            }
+            break;
+        case 0x2BB:
+            if (quiz->target == quiz->movies->x)
+            {
+                quiz->state = 0x2BA;
+            }
+            break;
+        case 0x2B9:
+            quiz->wait -= elapsed;
+            if (quiz->wait <= 0.0f)
+            {
+                func_8003E37C(quiz, 0);
+                func_8003DB90(quiz, 0x65, 0);
+                quiz->state = 0x2BA;
+            }
+            break;
+        case 0x2BA:
+            if (quiz->target == quiz->movies->x)
+            {
+                func_80038FAC(quiz, 3);
+                func_8003DDB4(quiz);
+                quiz->board = 1;
+                quiz->state = 0x25A;
+                quiz->timeLeft = 10.0f;
+                quiz->sound = func_8003A120(quiz, 0x696);
+                func_8003DB90(quiz, 0x6B, 0);
+            }
+            break;
+        case 0x25A:
+            if (!func_8001B970(quiz->sound))
+            {
+                quiz->state = 0xC;
+            }
+            break;
+        case 0xC:
+            func_8003DB90(quiz, 0x65, 0);
+            quiz->blinkLeft -= elapsed;
+            if (quiz->blinkLeft <= 0.0f)
+            {
+                quiz->blinkLeft = 0.25f;
+                if (quiz->clockShown == 1)
+                {
+                    quiz->clockShown = 0;
+                }
+                else
+                {
+                    quiz->clockShown = 1;
+                }
+            }
+            quiz->timeLeft -= elapsed;
+            if (quiz->timeLeft < 4.0f && !quiz->unkA9DC)
+            {
+                func_8003A120(quiz, 0x6A3);
+                func_8003DB90(quiz, 0x66, 0);
+                quiz->unkA9DC = 1;
+                func_80038FAC(quiz, quiz->lights);
+            }
+            if (quiz->timeLeft <= 0.0f)
+            {
+                func_8003A120(quiz, 0x6A7);
+                quiz->clockShown = 0;
+                func_80071584((Node *)quiz->clock, 0);
+                quiz->state = 0x27;
+                quiz->wait = 3.0f;
+                quiz->unkA5AC = 0.1f;
+            }
+            func_80071584((Node *)quiz->clock, quiz->clockShown);
+            if (quiz->timeLeft > 8.0f)
+            {
+                func_8005BD0C(quiz->clock->text, "");
+            }
+            else
+            {
+                func_8005BD0C(quiz->clock->text, "%d", (s32)quiz->timeLeft);
+            }
+            break;
+        case 0x27:
+            quiz->unkA5AC -= elapsed;
+            if (quiz->unkA5AC <= 0.0f)
+            {
+                quiz->unkA5AC = 0.1f;
+                quiz->topic++;
+                func_8003DBB8(quiz, 0x610);
+                if (quiz->topic == 3)
+                {
+                    quiz->topic = 0;
+                }
+            }
+            func_80038FAC(quiz, 0);
+            quiz->wait -= elapsed;
+            if (quiz->wait <= 0.0f)
+            {
+                func_8003DBB8(quiz, 0x611);
+                quiz->unkA9DC = 0;
+                func_80038FAC(quiz, 4);
+                for (i = 0; i < func_80045E4C(); i++)
+                {
+                    quiz->times[i] = 0.0f;
+                }
+                quiz->unkA634 = 0;
+                quiz->state = 0x10;
+                quiz->unkA62C = 2.25f;
+                quiz->unkA630 = 0.1f;
+                func_80045A90(func_80045080(quiz->topic));
+                for (i = 0; i < 3; i++)
+                {
+                    if (i != quiz->topic)
+                    {
+                        func_80071584((Node *)quiz->lines[i], 0);
+                    }
+                }
+            }
+            break;
+        case 0x258:
+            if (quiz->target == quiz->movies->x)
+            {
+                func_80046128(2);
+                Leave(0xE);
+            }
+            break;
+        case 0x10:
+            quiz->clockShown = 0;
+            func_80071584((Node *)quiz->clock, 0);
+            quiz->unkA630 -= elapsed;
+            if (quiz->unkA630 <= 0.0f)
+            {
+                quiz->unkA630 = 0.25f;
+                quiz->unkA634++;
+                if (quiz->unkA634 >= 2)
+                {
+                    quiz->unkA634 = 0;
+                }
+            }
+            if (quiz->unkA634 == 1)
+            {
+                func_80071584(quiz->cursor, 1);
+            }
+            else
+            {
+                func_80071584(quiz->cursor, 0);
+            }
+            quiz->unkA62C -= elapsed;
+            if (quiz->unkA62C <= 0.0f)
+            {
+                func_80071584(quiz->cursor, 0);
+                switch (func_8003A770(quiz))
+                {
+                    case 0:
+                        quiz->state = 0x258;
+                        break;
+                    case 0x1B:
+                        quiz->state = 0x1C;
+                        quiz->target = quiz->unkA8CC;
+                        quiz->wait = 5.0f;
+                        PlayMusic(quiz, func_8003DBB8(quiz, 0x730));
+                        break;
+                    case 0x1A:
+                        quiz->state = 0x1E;
+                        quiz->target = quiz->unkA8CC;
+                        quiz->wait = 5.0f;
+                        func_8003DBB8(quiz, 0x771);
+                        if (quiz->music != -1)
+                        {
+                            func_8001B8FC(quiz->music);
+                        }
+                        break;
+                    case 0x19:
+                        quiz->state = 0x1D;
+                        quiz->target = quiz->unkA8CC;
+                        quiz->wait = 5.0f;
+                        PlayMusic(quiz, func_8003DBB8(quiz, 0x731));
+                        break;
+                }
+            }
+            break;
+        case 0x28:
+            if (quiz->target == quiz->movies->x)
+            {
+                quiz->state = 0x2A;
+                func_8003DB90(quiz, 0x6B, 0);
+                quiz->sound = func_8003DBB8(quiz, 0x6B9);
+            }
+            break;
+        case 0x2A:
+            if (!func_8001B970(quiz->sound))
+            {
+                func_8003DB90(quiz, 0x65, 0);
+                quiz->state = 0x259;
+            }
+            break;
+        case 0x259:
+            Leave(0x11);
+            break;
+        case 0x19:
+            func_8003E074(quiz, 1);
+            break;
+        case 0x1A:
+            func_8003E074(quiz, 2);
+            break;
+        case 0x1B:
+            func_8003E074(quiz, 3);
+            break;
+        case 0x1C:
+            func_8003DBA4(quiz, 0xCB, 1);
+            func_80071584(func_80071748(root, 0x5A), 1);
+            quiz->wait -= elapsed;
+            if (quiz->wait <= 0.0f)
+            {
+                quiz->state = 0x1B;
+            }
+            break;
+        case 0x1D:
+            func_8003DBA4(quiz, 0xC9, 1);
+            func_80071584(func_80071748(root, 0x5A), 1);
+            quiz->wait -= elapsed;
+            if (quiz->wait <= 0.0f)
+            {
+                quiz->state = 0x19;
+            }
+            break;
+        case 0x1E:
+            func_8003DBA4(quiz, 0xCA, 1);
+            func_80071584(func_80071748(root, 0x5A), 1);
+            quiz->wait -= elapsed;
+            if (quiz->wait <= 0.0f)
+            {
+                for (j = 0; j < func_80045E4C(); j++)
+                {
+                    if (func_80045E08(func_8003E180(j)) == 1)
+                    {
+                        break;
+                    }
+                }
+                if (j == func_80045E4C())
+                {
+                    quiz->state = 0x1A;
+                }
+                else
+                {
+                    quiz->state = 0x20;
+                }
+            }
+            break;
+        case 0x20:
+            func_80046128(3);
+            Leave(0xE);
+            break;
+    }
+    switch (quiz->board)
+    {
+        case 0:
+            break;
+        case 1:
+            if (quiz->heights[0] > func_800133A8(GetActor(quiz, 11)))
+            {
+                for (i = 0; i < 44; i++)
+                {
+                    func_80013394(GetActor(quiz, D_800BAFC0[i]),
+                                  func_800133A8(GetActor(quiz, D_800BAFC0[i])) + elapsed * 2.0f);
+                }
+                quiz->unkA9F0 += elapsed * 2.0f;
+                func_80071748(root, 0x37)->y = quiz->unkA9F0 * D_800E08B0.height;
+                func_80013394(GetActor(quiz, 0x38),
+                              func_800133A8(GetActor(quiz, 0x38)) + elapsed * 2.0f);
+                func_80013394(GetActor(quiz, 0x39),
+                              func_800133A8(GetActor(quiz, 0x39)) + elapsed * 2.0f);
+                func_80013394(GetActor(quiz, 0x3A),
+                              func_800133A8(GetActor(quiz, 0x3A)) + elapsed * 2.0f);
+                func_80013394(GetActor(quiz, 0x3B),
+                              func_800133A8(GetActor(quiz, 0x3B)) + elapsed * 2.0f);
+                quiz->unkA5DC -= elapsed * 2.0f;
+            }
+            else
+            {
+                for (i = 0; i < 44; i++)
+                {
+                    func_80013394(GetActor(quiz, D_800BAFC0[i]), quiz->heights[i]);
+                }
+                quiz->unkA9F0 = quiz->unkA5A0;
+                func_80071748(root, 0x37)->y = quiz->unkA9F0 * D_800E08B0.height;
+                func_80013394(GetActor(quiz, 0x38), quiz->unkA5A4);
+                func_80013394(GetActor(quiz, 0x39), quiz->unkA5A4);
+                func_80013394(GetActor(quiz, 0x3A), quiz->unkA5A4);
+                func_80013394(GetActor(quiz, 0x3B), quiz->unkA5A4);
+                func_80071584(func_80071748(root, 10), 1);
+                quiz->unkA5DC = 0.0f;
+                quiz->board = 2;
+                func_80071584(quiz->cursor, 1);
+                for (i = 0; i < 3; i++)
+                {
+                    func_80071584((Node *)quiz->lines[i], 1);
+                }
+            }
+            break;
+        case 2:
+            break;
+        case 3:
+            func_80071584(quiz->cursor, 0);
+            for (i = 0; i < 3; i++)
+            {
+                func_80071584((Node *)quiz->lines[i], 0);
+            }
+            if (quiz->heights[0] - 1.0f < func_800133A8(GetActor(quiz, 11)))
+            {
+                for (i = 0; i < 44; i++)
+                {
+                    func_80013394(GetActor(quiz, D_800BAFC0[i]),
+                                  func_800133A8(GetActor(quiz, D_800BAFC0[i])) - elapsed * 2.0f);
+                }
+                quiz->unkA9F0 -= elapsed * 2.0f;
+                func_80071748(root, 0x37)->y = quiz->unkA9F0 * D_800E08B0.height;
+                func_80013394(GetActor(quiz, 0x38),
+                              func_800133A8(GetActor(quiz, 0x38)) - elapsed * 2.0f);
+                func_80013394(GetActor(quiz, 0x39),
+                              func_800133A8(GetActor(quiz, 0x39)) - elapsed * 2.0f);
+                func_80013394(GetActor(quiz, 0x3A),
+                              func_800133A8(GetActor(quiz, 0x3A)) - elapsed * 2.0f);
+                func_80013394(GetActor(quiz, 0x3B),
+                              func_800133A8(GetActor(quiz, 0x3B)) - elapsed * 2.0f);
+                quiz->unkA5DC += elapsed * 2.0f;
+            }
+            else
+            {
+                for (i = 0; i < 44; i++)
+                {
+                    func_80013394(GetActor(quiz, D_800BAFC0[i]), quiz->heights[i] - 1.0f);
+                }
+                quiz->unkA9F0 = quiz->unkA5A0 - 1.0f;
+                func_80071748(root, 0x37)->y = quiz->unkA9F0 * D_800E08B0.height;
+                func_80013394(GetActor(quiz, 0x38), quiz->unkA5A4 - 1.0f);
+                func_80013394(GetActor(quiz, 0x39), quiz->unkA5A4 - 1.0f);
+                func_80013394(GetActor(quiz, 0x3A), quiz->unkA5A4 - 1.0f);
+                func_80013394(GetActor(quiz, 0x3B), quiz->unkA5A4 - 1.0f);
+                quiz->board = 0;
+                quiz->unkA5DC = -1.0f;
+            }
+            break;
+    }
+    func_80035E60(quiz, elapsed);
+}
 
 void func_80035E60(Quiz *quiz, f32 elapsed)
 {
@@ -155,8 +661,8 @@ void func_80035FF8(Quiz *quiz, f32 ticks)
         quiz->voice = -1;
     }
     quiz->time += ticks;
-    quiz->cursor->x = quiz->cursorX - (s32)(quiz->unkA3D4 * D_800E08B0.width);
-    y = quiz->cursorY - (s32)(quiz->unkA3D8 * D_800E08B0.height);
+    quiz->cursor->x = quiz->cursorX - (s32)(quiz->scroll.x * D_800E08B0.width);
+    y = quiz->cursorY - (s32)(quiz->scroll.y * D_800E08B0.height);
     top = (s32)(quiz->unkA5DC * D_800E08B0.height) + y;
     quiz->cursor->y = (s32)((f32)quiz->topic * quiz->cursor->height * 1.1f) + top;
     for (i = 0; i < 2; i++)
@@ -172,9 +678,914 @@ void func_80035FF8(Quiz *quiz, f32 ticks)
     }
 }
 
-INCLUDE_ASM("asm/slus_009.97/nonmatchings/quiz", func_800361F0);
+/* Change the animations of the two movies */
+void func_800361F0(Quiz *quiz, f32 elapsed)
+{
+    Node *root = func_800744A0(1);
+    f32 number;
 
-INCLUDE_ASM("asm/slus_009.97/nonmatchings/quiz", func_8003729C);
+    switch (quiz->unkA908)
+    {
+        case 200:
+            func_80071584(func_80071748(root, 0x5B), 0);
+            break;
+        case 205:
+            func_80071584(func_80071748(root, 0x5B), 1);
+            func_8003DCE0(quiz, 1, 15, 0);
+            break;
+        case 206:
+            func_80071584(func_80071748(root, 0x5B), 1);
+            if (!IsClip(quiz, 1, 16) && !IsClip(quiz, 1, 17) && !IsClip(quiz, 1, 18) && !IsClip(quiz, 1, 19))
+            {
+                number = func_8003DC60(1.0f);
+                if (number > 0.8f)
+                {
+                    func_8003DCE0(quiz, 1, 16, 0);
+                }
+                else if (number > 0.6f)
+                {
+                    func_8003DCE0(quiz, 1, 17, 0);
+                }
+                else if (number > 0.4f)
+                {
+                    func_8003DCE0(quiz, 1, 18, 0);
+                }
+                else if (number > 0.2f)
+                {
+                    func_8003DCE0(quiz, 1, 19, 0);
+                }
+                else
+                {
+                    func_8003DCE0(quiz, 1, 20, 0);
+                }
+            }
+            break;
+        case 202:
+            func_80071584(func_80071748(root, 0x5B), 1);
+            if (!IsClip(quiz, 1, 4) && !IsClip(quiz, 1, 5) && !IsClip(quiz, 1, 6))
+            {
+                number = func_8003DC60(1.0f);
+                if (number > 0.7f)
+                {
+                    func_8003DCE0(quiz, 1, 4, 0);
+                }
+                else if (number > 0.3f)
+                {
+                    func_8003DCE0(quiz, 1, 5, 0);
+                }
+                else
+                {
+                    func_8003DCE0(quiz, 1, 6, 0);
+                }
+            }
+            break;
+        case 203:
+            func_80071584(func_80071748(root, 0x5B), 1);
+            if (!IsClip(quiz, 1, 0) && !IsClip(quiz, 1, 1))
+            {
+                if (func_8003DC60(1.0f) > 0.5f)
+                {
+                    func_8003DCE0(quiz, 1, 0, 0);
+                }
+                else
+                {
+                    func_8003DCE0(quiz, 1, 1, 0);
+                }
+            }
+            break;
+        case 201:
+            func_80071584(func_80071748(root, 0x5B), 1);
+            if (!IsClip(quiz, 1, 2) && !IsClip(quiz, 1, 3))
+            {
+                if (func_8003DC60(1.0f) > 0.5f)
+                {
+                    func_8003DCE0(quiz, 1, 2, 0);
+                }
+                else
+                {
+                    func_8003DCE0(quiz, 1, 3, 0);
+                }
+            }
+            break;
+        case 204:
+            break;
+    }
+    quiz->unkA9E4 -= elapsed;
+    if (quiz->unkA9E4 <= 0.0f)
+    {
+        quiz->unkA9E4 = 0.0f;
+    }
+    switch (quiz->unkA900)
+    {
+        case 100:
+            if (IsClip(quiz, 0, 0))
+            {
+                if (GetFlags(quiz, 0) == 1)
+                {
+                    func_8003DCE0(quiz, 0, 1, 0);
+                }
+            }
+            else if (IsClip(quiz, 0, 1))
+            {
+                if (GetFlags(quiz, 0) == 1)
+                {
+                    func_8003DCE0(quiz, 0, 2, 0);
+                }
+            }
+            else if (IsClip(quiz, 0, 2))
+            {
+                if (GetFlags(quiz, 0) == 1)
+                {
+                    func_8003DCE0(quiz, 0, 0, 0);
+                }
+            }
+            else
+            {
+                func_8003DCE0(quiz, 0, 0, 0);
+            }
+            break;
+        case 101:
+            if (IsClip(quiz, 0, 3))
+            {
+                if (GetFlags(quiz, 0) == 1)
+                {
+                    if (quiz->unkA9E4 <= 0.0f)
+                    {
+                        quiz->unkA9E4 = func_8003DC60(1.0f) + 1.0f;
+                        func_8003DCE0(quiz, 0, 4, 0);
+                    }
+                }
+            }
+            else if (IsClip(quiz, 0, 4))
+            {
+                if (GetFlags(quiz, 0) == 1)
+                {
+                    if (func_8003DC60(1.0f) > 0.5f)
+                    {
+                        func_8003DCE0(quiz, 0, 5, 0);
+                    }
+                    else
+                    {
+                        quiz->unkA9E4 = func_8003DC60(2.0f) + 1.0f;
+                        func_8003DCE0(quiz, 0, 3, 0);
+                    }
+                }
+            }
+            else if (IsClip(quiz, 0, 5))
+            {
+                if (GetFlags(quiz, 0) == 1)
+                {
+                    func_8003DCE0(quiz, 0, 6, 0);
+                }
+            }
+            else if (IsClip(quiz, 0, 6))
+            {
+                if (GetFlags(quiz, 0) == 1)
+                {
+                    quiz->unkA9E4 = func_8003DC60(3.0f) + 2.0f;
+                    func_8003DCE0(quiz, 0, 3, 0);
+                }
+            }
+            else
+            {
+                quiz->unkA9E4 = func_8003DC60(2.0f) + 1.0f;
+                func_8003DCE0(quiz, 0, 3, 0);
+            }
+            break;
+        case 102:
+            if (IsClip(quiz, 0, 7))
+            {
+                if (GetFlags(quiz, 0) == 1)
+                {
+                    func_8003DCE0(quiz, 0, 8, 0);
+                }
+            }
+            else if (IsClip(quiz, 0, 8))
+            {
+                if (GetFlags(quiz, 0) == 1)
+                {
+                    func_8003DCE0(quiz, 0, 9, 0);
+                }
+            }
+            else if (IsClip(quiz, 0, 9))
+            {
+                if (GetFlags(quiz, 0) == 1)
+                {
+                    func_8003DCE0(quiz, 0, 10, 0);
+                }
+            }
+            else if (IsClip(quiz, 0, 10))
+            {
+                if (GetFlags(quiz, 0) == 1)
+                {
+                    func_8003DCE0(quiz, 0, 7, 0);
+                }
+            }
+            else
+            {
+                func_8003DCE0(quiz, 0, 7, 0);
+            }
+            break;
+        case 103:
+            func_8003DCE0(quiz, 0, 11, 1);
+            break;
+        case 104:
+            func_8003DCE0(quiz, 0, 12, 1);
+            break;
+        case 105:
+            func_8003DCE0(quiz, 0, 13, 1);
+            break;
+        case 106:
+            if (IsClip(quiz, 0, 14))
+            {
+                if (GetFlags(quiz, 0) == 1)
+                {
+                    func_8003DCE0(quiz, 0, 15, 0);
+                }
+            }
+            else if (IsClip(quiz, 0, 15))
+            {
+                if (GetFlags(quiz, 0) == 1)
+                {
+                    func_8003DCE0(quiz, 0, 16, 0);
+                }
+            }
+            else if (IsClip(quiz, 0, 16))
+            {
+                if (GetFlags(quiz, 0) == 1)
+                {
+                    func_8003DCE0(quiz, 0, 17, 0);
+                }
+            }
+            else if (IsClip(quiz, 0, 17))
+            {
+                if (GetFlags(quiz, 0) == 1)
+                {
+                    func_8003DCE0(quiz, 0, 18, 0);
+                }
+            }
+            else if (IsClip(quiz, 0, 18))
+            {
+                if (GetFlags(quiz, 0) == 1)
+                {
+                    func_8003DCE0(quiz, 0, 14, 0);
+                }
+            }
+            else
+            {
+                func_8003DCE0(quiz, 0, 14, 0);
+            }
+            break;
+        case 107:
+            if (IsClip(quiz, 0, 19))
+            {
+                if (GetFlags(quiz, 0) == 1)
+                {
+                    func_8003DCE0(quiz, 0, 20, 0);
+                }
+            }
+            else if (IsClip(quiz, 0, 20))
+            {
+                if (GetFlags(quiz, 0) == 1)
+                {
+                    func_8003DCE0(quiz, 0, 21, 0);
+                }
+            }
+            else if (IsClip(quiz, 0, 21))
+            {
+                if (GetFlags(quiz, 0) == 1)
+                {
+                    func_8003DCE0(quiz, 0, 22, 0);
+                }
+            }
+            else if (IsClip(quiz, 0, 22))
+            {
+                if (GetFlags(quiz, 0) == 1)
+                {
+                    func_8003DCE0(quiz, 0, 23, 0);
+                }
+            }
+            else if (IsClip(quiz, 0, 23))
+            {
+                if (GetFlags(quiz, 0) == 1)
+                {
+                    func_8003DCE0(quiz, 0, 24, 0);
+                }
+            }
+            else if (IsClip(quiz, 0, 24))
+            {
+                if (GetFlags(quiz, 0) == 1)
+                {
+                    func_8003DCE0(quiz, 0, 25, 0);
+                }
+            }
+            else if (IsClip(quiz, 0, 25))
+            {
+                if (GetFlags(quiz, 0) == 1)
+                {
+                    func_8003DCE0(quiz, 0, 26, 0);
+                }
+            }
+            else if (IsClip(quiz, 0, 26))
+            {
+                if (GetFlags(quiz, 0) == 1)
+                {
+                    func_8003DCE0(quiz, 0, 27, 0);
+                }
+            }
+            else if (IsClip(quiz, 0, 27))
+            {
+                if (GetFlags(quiz, 0) == 1)
+                {
+                    func_8003DCE0(quiz, 0, 28, 0);
+                }
+            }
+            else if (IsClip(quiz, 0, 28))
+            {
+                if (GetFlags(quiz, 0) == 1)
+                {
+                    func_8003DCE0(quiz, 0, 19, 0);
+                }
+            }
+            else
+            {
+                func_8003DCE0(quiz, 0, 19, 0);
+            }
+            break;
+        case 108:
+            func_8003DCE0(quiz, 0, 29, 1);
+            break;
+        case 109:
+            func_8003DCE0(quiz, 0, 30, 1);
+            break;
+        case 110:
+            func_8003DCE0(quiz, 0, 31, 1);
+            break;
+    }
+}
+
+void func_8003729C(Quiz *quiz, f32 elapsed)
+{
+    Node *root = func_800744A0(1);
+    s32 i;
+    s32 j;
+    s32 k;
+    f32 number;
+
+    quiz->running = 1;
+    func_8001182C(&quiz->scroll);
+    func_80011624(&quiz->bounds, -1.0f, 3.0f, -1.0f, 2.0f);
+    for (i = 0; i < QUIZ_PROPS; i++)
+    {
+        if (quiz->props[i].id != 2 && quiz->props[i].shown)
+        {
+            quiz->props[i].frames = func_80059CE0(quiz->props[i].frameCount * sizeof(AnimFrame), "", 0);
+            for (j = 0; j < quiz->props[i].frameCount; j++)
+            {
+                func_800118B4(&quiz->props[i].actor, quiz->props[i].frames, quiz->props[i].boxes,
+                              quiz->props[i].boxCount);
+                func_80013044(&quiz->props[i].actor, quiz->props[i].node);
+                func_800130D0(&quiz->props[i].actor);
+                func_800134BC(&quiz->props[i].actor, 1);
+                func_800134A8(&quiz->props[i].actor, 1);
+                func_80013528(&quiz->props[i].actor, 2, 0);
+                if (quiz->props[i].id == 3 || quiz->props[i].id == 9 || quiz->props[i].id == 0x40 ||
+                    quiz->props[i].id == 0x46 || quiz->props[i].id == 0x47 || quiz->props[i].id == 0x48 ||
+                    quiz->props[i].id == 0x49 || quiz->props[i].id == 0x4A || quiz->props[i].id == 0x4B ||
+                    quiz->props[i].id == 0x4C || quiz->props[i].id == 0x4D || quiz->props[i].id == 0x4E ||
+                    quiz->props[i].id == 0x4F || quiz->props[i].id == 0x50 || quiz->props[i].id == 0x51 ||
+                    quiz->props[i].id == 0x52 || quiz->props[i].id == 0x38 || quiz->props[i].id == 0x39 ||
+                    quiz->props[i].id == 0x3A || quiz->props[i].id == 0x3B)
+                {
+                    func_80010098(&quiz->props[i].frames[j], ((s32 *)quiz->props[i].images)[j], 1, 1);
+                    if (quiz->props[i].id == 0x40)
+                    {
+                        func_80012FA4(&quiz->props[i].actor, 1, 1);
+                    }
+                    else
+                    {
+                        func_80012FA4(&quiz->props[i].actor, 4, 1);
+                    }
+                }
+                else if (quiz->props[i].id >= 4 && quiz->props[i].id <= 8)
+                {
+                    quiz->props[i].frames[j] = quiz->props[func_8003DB08(quiz, 3)].frames[j];
+                    func_80012FA4(&quiz->props[i].actor, 4, 1);
+                }
+                else
+                {
+                    func_80010000(&quiz->props[i].frames[j], ((s32 *)quiz->props[i].images)[j]);
+                }
+            }
+            quiz->props[i].anim.frameCount = quiz->props[i].frameCount;
+            quiz->props[i].anim.speed = 100000.0f;
+            quiz->props[i].anim.frames = func_80059CE0(quiz->props[i].anim.frameCount * sizeof(s16), "", 0);
+            for (j = 0; j < quiz->props[i].anim.frameCount; j++)
+            {
+                quiz->props[i].anim.frames[j] = j;
+            }
+            quiz->props[i].anim.next = NULL;
+            func_80013220(&quiz->props[i].actor, &quiz->props[i].anim, 0);
+            func_8001391C(&quiz->props[i].actor, &quiz->scroll);
+            func_80013914(&quiz->props[i].actor, &quiz->bounds);
+        }
+    }
+    func_800134BC(GetActor(quiz, 0x4E), 0);
+    func_800134BC(GetActor(quiz, 0x4F), 0);
+    func_800134BC(GetActor(quiz, 0x50), 0);
+    func_800134BC(GetActor(quiz, 0x51), 0);
+    func_800134BC(GetActor(quiz, 0x52), 0);
+    func_800134BC(GetActor(quiz, 0x47), 0);
+    func_800134BC(GetActor(quiz, 0x48), 0);
+    func_800134BC(GetActor(quiz, 0x49), 0);
+    func_800134BC(GetActor(quiz, 0x4A), 0);
+    func_800134BC(GetActor(quiz, 0x4B), 0);
+    func_800134BC(GetActor(quiz, 0x4C), 0);
+    func_800134BC(GetActor(quiz, 0x4D), 0);
+    func_8003E37C(quiz, 0);
+    func_800134BC(GetActor(quiz, 0x38), 0);
+    func_800134BC(GetActor(quiz, 0x39), 0);
+    func_800134BC(GetActor(quiz, 0x3A), 0);
+    func_800134BC(GetActor(quiz, 0x3B), 0);
+    func_80038FAC(quiz, 4);
+    for (i = 0; i < 44; i++)
+    {
+        quiz->heights[i] = func_800133A8(GetActor(quiz, D_800BAFC0[i]));
+    }
+    quiz->unkA5A0 = func_80071748(root, 0x37)->y * D_800E08B0.scaleY;
+    quiz->unkA5A4 = func_800133A8(GetActor(quiz, 0x38));
+    quiz->timeLeft = 0.0f;
+    quiz->board = 0;
+    for (i = 0; i < 44; i++)
+    {
+        func_80013394(GetActor(quiz, D_800BAFC0[i]), quiz->heights[i] - 1.0f);
+    }
+    quiz->unkA9F0 = quiz->unkA5A0 - 1.0f;
+    func_80071748(root, 0x37)->y = quiz->unkA9F0 * D_800E08B0.height;
+    func_80013394(GetActor(quiz, 0x38), quiz->unkA5A4 - 1.0f);
+    func_80013394(GetActor(quiz, 0x39), quiz->unkA5A4 - 1.0f);
+    func_80013394(GetActor(quiz, 0x3A), quiz->unkA5A4 - 1.0f);
+    func_80013394(GetActor(quiz, 0x3B), quiz->unkA5A4 - 1.0f);
+    for (i = 0; i < 3; i++)
+    {
+        quiz->linesX[i] = quiz->lines[i]->x;
+        quiz->linesY[i] = quiz->lines[i]->y;
+    }
+    quiz->cursorX = quiz->cursor->x;
+    quiz->cursorY = quiz->cursor->y;
+    quiz->topic = 0;
+    func_8003DB28(quiz, "", "", "");
+    func_80071584(quiz->cursor, 0);
+    for (i = 0; i < 3; i++)
+    {
+        func_80071584((Node *)quiz->lines[i], 0);
+    }
+    quiz->light = 0;
+    quiz->lightTime = 0.25f;
+    func_80039BC8(quiz, 0.0f);
+    quiz->player = -1;
+    quiz->unkA620 = 0;
+    quiz->unkA624 = -1;
+    quiz->unkA628 = 0.0f;
+    func_8003DBA4(quiz, 200, 1);
+    quiz->unkA900 = 0;
+    quiz->unkA8CC = func_80071748(root, 0x43)->x;
+    quiz->unkA8D0 = func_80071748(root, 0x45)->x;
+    quiz->unkA8D4 = func_80071748(root, 0x44)->x;
+    func_80071748(root, 0x41)->x = quiz->unkA8D4;
+    quiz->target = quiz->unkA8CC;
+    if (func_80046118() == 0)
+    {
+        if (!func_80046134())
+        {
+            quiz->player = -1;
+            if (func_80045E4C() < 2)
+            {
+                quiz->player = 0;
+            }
+            if (quiz->player == -1)
+            {
+                quiz->player = func_8003DC60(func_80045E4C() + 1);
+                if (quiz->player >= func_80045E4C())
+                {
+                    quiz->player = func_80045E4C() - 1;
+                }
+            }
+            func_80046144(quiz->player);
+        }
+    }
+    else if (func_80046118() == 1 && func_800460C4() == 9)
+    {
+        quiz->player = func_80046150();
+        func_80046354(quiz->player, 1);
+        if (func_8003E180(quiz->player) == func_80046188())
+        {
+            quiz->player = func_8003E39C(quiz, quiz->player);
+            func_80046144(quiz->player);
+        }
+    }
+    quiz->player = func_80046150();
+    i = 0;
+    number = func_8003DC60(1.0f);
+    if (number > 0.8f)
+    {
+        quiz->sounds[i].event = 0x69E;
+        quiz->sounds[i].sound = func_8001B7D4(0x69E);
+    }
+    else if (number > 0.6f)
+    {
+        quiz->sounds[i].event = 0x69E;
+        quiz->sounds[i].sound = func_8001B7D4(0x69F);
+    }
+    else if (number > 0.4f)
+    {
+        quiz->sounds[i].event = 0x69E;
+        quiz->sounds[i].sound = func_8001B7D4(0x6A0);
+    }
+    else if (number > 0.2f)
+    {
+        quiz->sounds[i].event = 0x69E;
+        quiz->sounds[i].sound = func_8001B7D4(0x6A1);
+    }
+    else
+    {
+        quiz->sounds[i].event = 0x69E;
+        quiz->sounds[i].sound = func_8001B7D4(0x6A2);
+    }
+    number = func_8003DC60(1.0f);
+    if (number > 0.75f)
+    {
+        i++;
+        quiz->sounds[i].event = 0x6A3;
+        quiz->sounds[i].sound = func_8001B7D4(0x6A3);
+    }
+    else if (number > 0.5f)
+    {
+        i++;
+        quiz->sounds[i].event = 0x6A3;
+        quiz->sounds[i].sound = func_8001B7D4(0x6A4);
+    }
+    else if (number > 0.25f)
+    {
+        i++;
+        quiz->sounds[i].event = 0x6A3;
+        quiz->sounds[i].sound = func_8001B7D4(0x6A5);
+    }
+    else
+    {
+        i++;
+        quiz->sounds[i].event = 0x6A3;
+        quiz->sounds[i].sound = func_8001B7D4(0x6A6);
+    }
+    number = func_8003DC60(0.9f);
+    if (number > 0.6f)
+    {
+        i++;
+        quiz->sounds[i].event = 0x6A7;
+        quiz->sounds[i].sound = func_8001B7D4(0x6A7);
+    }
+    else if (number > 0.3f)
+    {
+        i++;
+        quiz->sounds[i].event = 0x6A7;
+        quiz->sounds[i].sound = func_8001B7D4(0x6A8);
+    }
+    else
+    {
+        i++;
+        quiz->sounds[i].event = 0x6A7;
+        quiz->sounds[i].sound = func_8001B7D4(0x6A9);
+    }
+    number = func_8003DC60(1.0f);
+    if (number > 0.75f)
+    {
+        i++;
+        quiz->sounds[i].event = 0x68E;
+        quiz->sounds[i].sound = func_8001B7D4(0x68E);
+    }
+    else if (number > 0.5f)
+    {
+        i++;
+        quiz->sounds[i].event = 0x68E;
+        quiz->sounds[i].sound = func_8001B7D4(0x68F);
+    }
+    else if (number > 0.25f)
+    {
+        i++;
+        quiz->sounds[i].event = 0x68E;
+        quiz->sounds[i].sound = func_8001B7D4(0x690);
+    }
+    else
+    {
+        i++;
+        quiz->sounds[i].event = 0x68E;
+        quiz->sounds[i].sound = func_8001B7D4(0x691);
+    }
+    if (func_8003DC60(1.0f) > 0.5f)
+    {
+        i++;
+        quiz->sounds[i].event = 0x6BD;
+        quiz->sounds[i].sound = func_8001B7D4(0x6BD);
+        i++;
+        quiz->sounds[i].event = 0x6BF;
+        quiz->sounds[i].sound = func_8001B7D4(0x6BF);
+        i++;
+        quiz->sounds[i].event = 0x6C1;
+        quiz->sounds[i].sound = func_8001B7D4(0x6C1);
+        i++;
+        quiz->sounds[i].event = 0x6C3;
+        quiz->sounds[i].sound = func_8001B7D4(0x6C3);
+    }
+    else
+    {
+        i++;
+        quiz->sounds[i].event = 0x6BD;
+        quiz->sounds[i].sound = func_8001B7D4(0x6BE);
+        i++;
+        quiz->sounds[i].event = 0x6BF;
+        quiz->sounds[i].sound = func_8001B7D4(0x6C0);
+        i++;
+        quiz->sounds[i].event = 0x6C1;
+        quiz->sounds[i].sound = func_8001B7D4(0x6C2);
+        i++;
+        quiz->sounds[i].event = 0x6C3;
+        quiz->sounds[i].sound = func_8001B7D4(0x6C4);
+    }
+    number = func_8003DC60(0.9f);
+    switch (func_80045E08(func_8003E180(quiz->player)))
+    {
+        case 2:
+            if (number >= 0.6f)
+            {
+                i++;
+                quiz->sounds[i].event = 0x70F;
+                quiz->sounds[i].sound = func_8001B7D4(0x6F7);
+            }
+            else if (number >= 0.3f)
+            {
+                i++;
+                quiz->sounds[i].event = 0x70F;
+                quiz->sounds[i].sound = func_8001B7D4(0x6F8);
+            }
+            else
+            {
+                i++;
+                quiz->sounds[i].event = 0x70F;
+                quiz->sounds[i].sound = func_8001B7D4(0x6F9);
+            }
+            i++;
+            quiz->sounds[i].event = 0x696;
+            quiz->sounds[i].sound = func_8001B7D4(0x698);
+            break;
+        case 1:
+            if (number >= 0.6f)
+            {
+                i++;
+                quiz->sounds[i].event = 0x70F;
+                quiz->sounds[i].sound = func_8001B7D4(0x703);
+            }
+            else if (number >= 0.3f)
+            {
+                i++;
+                quiz->sounds[i].event = 0x70F;
+                quiz->sounds[i].sound = func_8001B7D4(0x704);
+            }
+            else
+            {
+                i++;
+                quiz->sounds[i].event = 0x70F;
+                quiz->sounds[i].sound = func_8001B7D4(0x705);
+            }
+            i++;
+            quiz->sounds[i].event = 0x696;
+            quiz->sounds[i].sound = func_8001B7D4(0x69C);
+            break;
+        case 3:
+            if (number >= 0.6f)
+            {
+                i++;
+                quiz->sounds[i].event = 0x70F;
+                quiz->sounds[i].sound = func_8001B7D4(0x70F);
+            }
+            else if (number >= 0.3f)
+            {
+                i++;
+                quiz->sounds[i].event = 0x70F;
+                quiz->sounds[i].sound = func_8001B7D4(0x710);
+            }
+            else
+            {
+                i++;
+                quiz->sounds[i].event = 0x70F;
+                quiz->sounds[i].sound = func_8001B7D4(0x711);
+            }
+            i++;
+            quiz->sounds[i].event = 0x696;
+            quiz->sounds[i].sound = func_8001B7D4(0x696);
+            break;
+        case 4:
+            if (number >= 0.6f)
+            {
+                i++;
+                quiz->sounds[i].event = 0x70F;
+                quiz->sounds[i].sound = func_8001B7D4(0x6EB);
+            }
+            else if (number >= 0.3f)
+            {
+                i++;
+                quiz->sounds[i].event = 0x70F;
+                quiz->sounds[i].sound = func_8001B7D4(0x6EC);
+            }
+            else
+            {
+                i++;
+                quiz->sounds[i].event = 0x70F;
+                quiz->sounds[i].sound = func_8001B7D4(0x6ED);
+            }
+            i++;
+            quiz->sounds[i].event = 0x696;
+            quiz->sounds[i].sound = func_8001B7D4(0x69A);
+            break;
+    }
+    i++;
+    quiz->sounds[i].event = 0x6B6;
+    quiz->sounds[i].sound = func_8001B7D4(0x6B6);
+    i++;
+    quiz->sounds[i].event = 0x6B7;
+    quiz->sounds[i].sound = func_8001B7D4(0x6B7);
+    i++;
+    quiz->sounds[i].event = 0x6C5;
+    quiz->sounds[i].sound = func_8001B7D4(0x6C5);
+    i++;
+    quiz->sounds[i].event = 0x610;
+    quiz->sounds[i].sound = func_8001B7D4(0x610);
+    i++;
+    quiz->sounds[i].event = 0x611;
+    quiz->sounds[i].sound = func_8001B7D4(0x611);
+    i++;
+    quiz->sounds[i].event = 0x730;
+    quiz->sounds[i].sound = func_8001B7D4(0x730);
+    i++;
+    quiz->sounds[i].event = 0x731;
+    quiz->sounds[i].sound = func_8001B7D4(0x731);
+    i++;
+    quiz->sounds[i].event = 0x717;
+    quiz->sounds[i].sound = func_8001B7D4(0x717);
+    i++;
+    quiz->sounds[i].event = 0x724;
+    quiz->sounds[i].sound = func_8001B7D4(0x724);
+    i++;
+    quiz->sounds[i].event = 0x728;
+    quiz->sounds[i].sound = func_8001B7D4(0x728);
+    i++;
+    quiz->sounds[i].event = 0x72B;
+    quiz->sounds[i].sound = func_8001B7D4(0x72B);
+    i++;
+    quiz->sounds[i].event = 0x72C;
+    quiz->sounds[i].sound = func_8001B7D4(0x72C);
+    i++;
+    quiz->sounds[i].event = 0x729;
+    quiz->sounds[i].sound = func_8001B7D4(0x729);
+    i++;
+    quiz->sounds[i].event = 0x718;
+    quiz->sounds[i].sound = func_8001B7D4(0x718);
+    i++;
+    quiz->sounds[i].event = 0x771;
+    quiz->sounds[i].sound = func_8001B7D4(0x771);
+    func_8003DB90(quiz, 0x65, 0);
+    func_8001BAB4(0x717);
+    quiz->music = func_8001BAF4(0);
+    func_80071584(func_80071748(root, 10), 0);
+    if (func_80046118() == 0)
+    {
+        if (!func_80046134())
+        {
+            quiz->unkA9D4 = 0;
+            func_80045BC4(0);
+            quiz->state = 0x11;
+            func_80046160(3);
+            func_80046128(1);
+            func_800461A8(0);
+            func_800461C4(-1);
+            func_80046354(0, 0);
+            func_80046354(1, 0);
+            func_80046354(2, 0);
+            func_80046354(3, 0);
+            func_80046388(1);
+            func_800463FC(0, 1);
+            func_800463FC(1, 1);
+            func_800463FC(2, 1);
+            func_800463FC(3, 1);
+        }
+        if (func_80046134() == 1)
+        {
+            quiz->state = 0xF;
+            func_80071748(root, 0x41)->x = quiz->unkA8D0;
+            quiz->target = quiz->unkA8D0;
+            quiz->movies->x = quiz->unkA8D0;
+            quiz->player = func_80046150();
+        }
+        if (func_80046134() == 4)
+        {
+            quiz->state = 0x28;
+            func_80071748(root, 0x41)->x = quiz->unkA8CC;
+            quiz->target = quiz->unkA8CC;
+            quiz->movies->x = quiz->unkA8CC;
+        }
+    }
+    else
+    {
+        switch (func_80046118())
+        {
+            case 4:
+                quiz->target = quiz->unkA8D0;
+                quiz->movies->x = quiz->unkA8D0;
+                func_80071748(root, 0x41)->x = quiz->unkA8D0;
+                quiz->state = 0x12F;
+                func_8004610C(0);
+                func_800461A8(0);
+                func_80046160(3);
+                break;
+            case 5:
+                quiz->target = quiz->unkA8D0;
+                quiz->movies->x = quiz->unkA8D0;
+                func_80071748(root, 0x41)->x = quiz->unkA8D0;
+                quiz->state = 0x12F;
+                func_8004610C(0);
+                break;
+            case 1:
+                func_800461A8(func_80046198() + 1);
+                func_80071748(root, 0x41)->x = quiz->unkA8D0;
+                quiz->movies->x = quiz->unkA8D0;
+                quiz->state = 0xC9;
+                quiz->target = quiz->unkA8D0;
+                quiz->player = func_80046150();
+                switch (func_800460C4())
+                {
+                    case 0:
+                    case 1:
+                    case 2:
+                        break;
+                    case 3:
+                        for (k = 0; k < func_80045E4C(); k++)
+                        {
+                            if (func_80045E08(func_8003E180(k)) == 1)
+                            {
+                                break;
+                            }
+                        }
+                        if (k == func_80045E4C())
+                        {
+                            func_8003E074(quiz, 2);
+                        }
+                        else
+                        {
+                            func_8004610C(0);
+                            func_80046128(3);
+                            Leave(0xE);
+                        }
+                        break;
+                    case 4:
+                    case 5:
+                    case 6:
+                    case 7:
+                    case 8:
+                    case 9:
+                    case 10:
+                    case 11:
+                        break;
+                }
+                if (func_800460C4() != 3)
+                {
+                    func_8004610C(0);
+                }
+                break;
+            case 2:
+                func_800461A8(func_80046198() + 1);
+                func_80071748(root, 0x41)->x = quiz->unkA8D0;
+                quiz->movies->x = quiz->unkA8D0;
+                quiz->state = 0x12D;
+                quiz->target = quiz->unkA8D0;
+                func_8004610C(0);
+                break;
+        }
+    }
+    quiz->voice = -1;
+    quiz->unkA9DC = 0;
+    func_80035E60(quiz, 0.0f);
+    quiz->unkA9E4 = 0.0f;
+    quiz->unkA9EC = 0;
+    func_80071584(func_80071748(root, 0x5A), 0);
+    func_8005BD0C(quiz->round->text, "%d", func_80045BD0() + 1);
+    if (func_80046198() < 3)
+    {
+        func_8005BD0C(quiz->level->text, "%d", func_80046198() + 1);
+    }
+    else
+    {
+        func_8005BD0C(quiz->level->text, "3");
+    }
+}
 
 void func_80038C28(Quiz *quiz)
 {
@@ -875,7 +2286,7 @@ s32 func_8003E2CC(Quiz *quiz, s32 unused, s32 event)
     return result;
 }
 
-Node *func_8003E37C(void)
+Node *func_8003E37C(Quiz *quiz, s32 unused)
 {
     return func_800744A0(1);
 }

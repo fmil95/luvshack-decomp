@@ -1,39 +1,39 @@
 #include "slus_009.97/movement.h"
 
-void func_800413F0(Player *player)
+void func_800413F0(GameMenu *menu)
 {
-    func_80011848(&player->timer, 100.0f);
-    player->unk3F0 = 1;
-    player->unk3F4 = 4;
+    func_80011848(&menu->timer, 100.0f);
+    menu->lit = 1;
+    menu->blinks = 4;
 }
 
-void func_8004142C(Player *player)
+void func_8004142C(GameMenu *menu)
 {
-    func_8001019C(&player->frames[0], 2);
-    func_8001019C(&player->frames[1], 2);
-    func_8001019C(&player->frames[2], 2);
-    func_8001019C(&player->frames[3], 2);
-    func_8001019C(&player->frames[4], 2);
+    func_8001019C(menu->frames[0], 2);
+    func_8001019C(menu->frames[1], 2);
+    func_8001019C(menu->frames[2], 2);
+    func_8001019C(menu->frames[3], 2);
+    func_8001019C(menu->frames[4], 2);
 }
 
-void func_80041488(Player *player, s32 active)
+void func_80041488(GameMenu *menu, s32 active)
 {
-    player->active = active;
+    menu->active = active;
 }
 
-s32 func_80041490(Player *player)
+s32 func_80041490(GameMenu *menu)
 {
-    return player->active;
+    return menu->active;
 }
 
-void func_8004149C(Player *player, s16 direction)
+void func_8004149C(GameMenu *menu, s16 direction)
 {
-    player->direction = direction;
+    menu->direction = direction;
 }
 
-void func_800414A4(Player *player)
+void func_800414A4(GameMenu *menu)
 {
-    player->pressed = 1;
+    menu->pressed = 1;
 }
 
 void func_800414B0(Actor *actor, Node *root, AnimFrame *frame, Anim *anim, s16 id, s16 x, s16 y)
@@ -69,7 +69,7 @@ void func_80041620(void)
 
 void func_80041628(u8 player, u32 button)
 {
-    Player *it = D_80105000;
+    GameMenu *it = D_80105000;
 
     if (func_80041490(it) && func_80045EBC(player))
     {
@@ -100,8 +100,8 @@ void func_80041628(u8 player, u32 button)
 
 s32 func_800416D8(Node *root)
 {
-    D_80105000 = func_80059CE0(sizeof(Player), &D_8007DD64, 0);
-    func_8005B888(D_80105000, 0, sizeof(Player));
+    D_80105000 = func_80059CE0(sizeof(GameMenu), &D_8007DD64, 0);
+    func_8005B888(D_80105000, 0, sizeof(GameMenu));
     func_80042044();
     func_80015B2C(&D_800E08B0, root->width, root->height);
     func_80040F40(root, root->width, root->height);

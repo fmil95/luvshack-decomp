@@ -10,15 +10,18 @@
 typedef struct
 {
     /* 0x00 */ s16 id;
-    /* 0x02 */ char pad2[6];
+    /* 0x02 */ u16 players; /* one bit for each number of players */
+    /* 0x04 */ s16 kind;
     /* 0x08 */ s32 played;
-    /* 0x0C */ char padC[0x14];
+    /* 0x0C */ EventFunc (*events)(s32);
+    /* 0x10 */ char *layouts[3]; /* one for each part of the show */
+    /* 0x1C */ char *code; /* overlay file */
 } Minigame; /* size 0x20 */
 
 void func_80041F08(void);
 void func_800425E0(void);
 void func_80043DF0(u8, s32);
-void func_80044178(void);
+s32 func_80044178(void);
 void func_800447AC(void);
 s32 func_8005E03C(s32, s32, s32, s32);
 void func_8005E6A0(void);

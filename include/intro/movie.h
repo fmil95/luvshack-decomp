@@ -13,7 +13,7 @@ typedef struct
     /* 0x1C */ Movie *movie;
     /* 0x20 */ char pad20[4];
     /* 0x24 */ s16 state;
-    /* 0x26 */ s16 unk26;
+    /* 0x26 */ u16 unk26;
     /* 0x28 */ Node *node;
     /* 0x2C */ char pad2C[4];
 } IntroScreen; /* size 0x30 */

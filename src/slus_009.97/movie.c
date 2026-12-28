@@ -1,5 +1,7 @@
 #include "slus_009.97/movie.h"
 
+#include "slus_009.97/loading.h"
+
 /* Same as func_800184E4 */
 static inline void AddImage(ShapeSet *set, u16 id)
 {
@@ -402,5 +404,17 @@ s32 func_80018C1C(Movie *movie, s32 type, s32 arg2, s32 arg3, s32 arg4)
         func_80059B40(movie->state->sounds);
     }
     func_80059B40(movie->state);
+    return 0;
+}
+
+/* Gets the pictures of the loading ready, the first time */
+s32 func_80018C6C(s32 unused, s32 unused2, s32 unused3, s32 unused4)
+{
+    if (!D_8007FA64)
+    {
+        D_8007FA64 = 1;
+        func_80015124();
+        func_80013D0C();
+    }
     return 0;
 }

@@ -50,23 +50,23 @@ segments:
       - [0x7994, c, figure]
       - [0x7E9C, c, crowd]
       - [0x8444, c, movie]
-      - [0x946C, asm]
       - [0x94A4, c, mixer]
       - [0xBF8C, c, sound]
       - [0xC390, asm]
       - [0x2E020, c, quiz]
       - [0x2EE44, c, legal]
-      - [0x2F1B4, asm]
+      - [0x2F1B4, c, television]
       - [0x2F8FC, c, acclaim]
       - [0x2FBCC, c, comedy]
-      - [0x30000, asm]
+      - [0x30000, c, choosing]
       - [0x31BF0, c, movement]
       - [0x320D0, c, nopad]
       - [0x32438, c, timeout]
       - [0x32708, c, run]
-      - [0x32DE0, asm]
+      - [0x32DE0, c, controls]
+      - [0x34800, c, minigame]
       - [0x34C9C, c, start]
-      - [0x34FAC, asm]
+      - [0x34FAC, c, choice]
       - [0x357D4, c, topics]
       - [0x36274, c, game]
       - { start: 0x36C4C, type: data, linker_section_order: .text }  # overlay load address
@@ -269,9 +269,9 @@ segments:
       - [0x6E460, data]
       - { start: 0x6E464, type: rodata, linker_section_order: .data }  # jump tables
       - [0x6E50C, data]
-      - { start: 0x6E528, type: rodata, linker_section_order: .data }  # jump tables
+      - { start: 0x6E528, type: .rodata, name: television, linker_section_order: .data }  # jump tables
       - [0x6E53C, data]
-      - { start: 0x6E54C, type: rodata, linker_section_order: .data }  # jump tables
+      - { start: 0x6E54C, type: .rodata, name: choosing, linker_section_order: .data }  # jump tables
       - [0x6E564, data]
       - { start: 0x6E56C, type: .rodata, name: movement, linker_section_order: .data }  # jump tables
       - { start: 0x6E59C, type: .rodata, name: nopad, linker_section_order: .data }

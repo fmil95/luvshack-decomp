@@ -30,7 +30,7 @@ s32 func_8001AFE0(SoundSystem *, s32);
 s32 func_8001B01C(SoundSystem *, s32);
 void func_8001B080(SoundSystem *);
 void func_8001B3D4(void);
-void func_8001B78C(void);
+void func_8001B78C(s32);
 void func_8001B7B0(void);
 void func_8001B8A0(void);
 void func_8001B934(s16, s32);

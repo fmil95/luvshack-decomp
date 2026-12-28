@@ -4,7 +4,8 @@ void func_80073EC0(s32 font)
 {
     s32 i;
 
-    func_8006F518(D_800C03D0[font]);
+    func_8006F518(D_800C03D0[font].unk0[0], D_800C03D0[font].unk0[1], D_800C03D0[font].unk0[2],
+                  D_800C03D0[font].unk0[3], D_800C03D0[font].unk0[4]);
     for (i = 0; i < D_800C03C4[font].pageCount; i++)
     {
         func_8006F298(D_800C03C8[D_800C03C4[font].firstPage + i].unk4);

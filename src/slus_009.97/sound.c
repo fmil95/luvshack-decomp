@@ -26,7 +26,7 @@ static inline s32 Load(SoundSystem *system, s16 sound)
     return func_8001992C(system, *D_800822BC[sound]);
 }
 
-void func_8001B78C(void)
+void func_8001B78C(s32 unused)
 {
     func_800196F0(&D_800E15A0);
 }

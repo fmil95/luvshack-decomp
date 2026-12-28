@@ -4,6 +4,7 @@
 #include "engine.h"
 
 #include "slus_009.97/node.h"
+#include "slus_009.97/texture.h"
 
 typedef struct
 {
@@ -15,11 +16,6 @@ typedef struct
     /* 0x0 */ s32 unk0;
     /* 0x4 */ s32 unk4;
 } Page; /* size 0x8 */
-
-typedef struct
-{
-    /* 0x00 */ char pad0[0x28];
-} Image; /* size 0x28 */
 
 typedef struct
 {
@@ -45,7 +41,7 @@ typedef struct
     /* 0x260 */ ImageSize *imageSizes;
     /* 0x264 */ s32 *unk264;
     /* 0x268 */ s32 unk268;
-    /* 0x26C */ Image *images;
+    /* 0x26C */ Texture *images;
     /* 0x270 */ s16 fontCount;
     /* 0x274 */ s32 unk274[2];
     /* 0x27C */ s16 unk27C;
@@ -117,9 +113,6 @@ typedef struct
     /* 0x538 */ s32 y;
 } Screens;
 
-void func_8006E238(Image *);
-void func_8006F298(s32);
-void func_8006F518(Palette);
 void func_800723B8(void);
 void func_800772B4(s32);
 

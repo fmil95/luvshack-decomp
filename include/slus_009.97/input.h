@@ -42,6 +42,6 @@ void func_80077F1C(Press *);
 void func_80078020(s32 (*)(void));
 void func_80078030(void);
 void func_80078088(void);
-s32 func_800780B8(void);
+s32 func_800780B8(Node *, s32, s32, s32, s32);
 
 #endif

@@ -51,7 +51,7 @@ void func_80078088(void)
     D_80111A40 = NULL;
 }
 
-s32 func_800780B8(void)
+s32 func_800780B8(Node *node, s32 type, s32 arg2, s32 arg3, s32 arg4)
 {
     return 0;
 }

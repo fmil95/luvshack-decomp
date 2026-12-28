@@ -5,11 +5,9 @@
 
 #include "slus_009.97/node.h"
 #include "slus_009.97/text.h"
-
-typedef struct
-{
-    /* 0x00 */ char pad0[0x28];
-} Texture; /* size 0x28 */
+#include "slus_009.97/texture.h"
+#include "slus_009.97/texture.h"
+#include "slus_009.97/texture.h"
 
 /* Image in memory, to be turned into a texture */
 typedef struct
@@ -27,7 +25,6 @@ void func_80067E08(f32, f32, f32, f32, f32, s32);
 void func_80068200(f32, f32, f32, f32, f32, s32, s32, s32, s32);
 void func_800684E8(Texture *);
 void func_8006DCDC(Texture *, Raster *);
-void func_8006E200(Texture *);
 
 extern char D_80078DD0[]; /* "data\\paused01.pcx" */
 extern char D_80078DE4[]; /* "data\\paused02.pcx" */

@@ -45,6 +45,10 @@ f64 func_80051EB8(f64);                  /* exponential */
 f64 func_800521AC(f64, f64);             /* power */
 f64 func_80052464(f64, s32);             /* round up */
 f64 func_8005269C(f64, f64);             /* remainder */
+void func_80052898(Vector *);
+void func_80052ACC(Vector *);
+void func_80052D28(Vector *);
+void func_80052F58(Vector *);
 f32 func_800531A0(f32);                  /* arc sine */
 f32 func_80053350(f32);                  /* angle between -pi and pi */
 f32 func_80053458(f32);                  /* sine, calculated */
@@ -57,9 +61,18 @@ void func_8005402C(Vector *);            /* make the length 1 */
 f32 func_8005413C(Vector *, Vector *);   /* angle between two vectors */
 void func_8005435C(Vector *, Vector *, s32, f32, f32, f32, f32); /* project points on the screen */
 void func_800544F8(Vector *, Vector *, Vector *, f32, f32, f32, f32); /* where a line crosses a plane */
+s32 func_800546F8(Vector *, s32 *, Vector *, s32, f32, f32, f32, f32);
 void func_800548F8(Matrix *, Vector *);  /* turn by three angles */
+void func_80054C54(Matrix *, Vector *);
 void func_80054E04(Matrix *, Vector *);  /* angles of a matrix */
+void func_80054F64(Matrix *, Vector *);
 void func_800550CC(Matrix *, Matrix *, Matrix *); /* multiply */
+void func_80055358(Matrix *, Vector *);
+void func_80055474(Matrix *);
+void func_80055674(Matrix *, Vector *, f32);
+s32 func_8005586C(Matrix *, Matrix *);
+s32 func_80055DAC(Matrix *, Matrix *);
+void func_80056258(Matrix *, Vector *, Vector *, s32);
 void func_800563D8(void);                /* fill the table of sines */
 void func_80056450(void);
 f32 func_80056458(f32);                  /* square */

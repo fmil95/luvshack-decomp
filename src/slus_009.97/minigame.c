@@ -110,6 +110,9 @@ s32 func_80044178(void)
     {
         LoadOverlay(game->code);
     }
+#ifdef PLATFORM_PC
+    pc_wide_minigame(game->id);
+#endif
     func_8001B64C(game->layouts[0]);
     func_80075B48(32, game->events);
     func_80075FB4(10000, func_80017BA0, func_8001769C, 0);
@@ -150,5 +153,8 @@ s32 func_80044178(void)
     func_8001B814();
     func_80076E40();
     func_800739E8();
+#ifdef PLATFORM_PC
+    pc_wide_minigame(-1);
+#endif
     return 0;
 }

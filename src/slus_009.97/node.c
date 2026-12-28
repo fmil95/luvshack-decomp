@@ -134,7 +134,11 @@ void func_8007026C(Node *node, Draw draw)
         last = first;
         first = left;
     }
+#ifdef PLATFORM_PC
+    if (last < -pc_side || first > 320 + pc_side)
+#else
     if (last < 0 || first > 320)
+#endif
     {
         return;
     }
@@ -460,6 +464,17 @@ void func_80070C34(Node *node, Draw draw)
     switch (node->layer)
     {
         case 3:
+#ifdef PLATFORM_PC
+            if (pc_period(node))
+            {
+                /* scenery that goes around: also one round before and after */
+                draw.x -= pc_period(node);
+                func_8007026C(node, draw);
+                draw.x += pc_period(node) * 2;
+                func_8007026C(node, draw);
+                draw.x -= pc_period(node);
+            }
+#endif
             func_8007026C(node, draw);
             break;
         case 4:
@@ -552,6 +567,21 @@ s32 func_80071268(void *visible, void *whole, Node *node, Draw *draw)
     draw->area.right = area->right;
     draw->area.top = area->top;
     draw->area.bottom = area->bottom;
+#ifdef PLATFORM_PC
+    if (pc_side != 0 && (node->layer == 3 || node->layer == 6))
+    {
+        if (area->left >= 316 && node->width <= 4 && node->height >= 236)
+        {
+            return 0; /* what covers the columns that a picture 316 wide leaves */
+        }
+        if (area->left <= 0 && area->left > -8 && area->right >= 315 && area->right < 328)
+        {
+            /* sky, ground and shades as wide as the screen */
+            area->left = -pc_side;
+            area->right = 319 + pc_side;
+        }
+    }
+#endif
     return 1;
 }
 

@@ -348,7 +348,11 @@ void func_80067E08(f32 x, f32 y, f32 z, f32 width, f32 height, u32 color)
         first = last;
         last = other;
     }
+#ifdef PLATFORM_PC
+    if (first < -pc_side || last > 320 + pc_side)
+#else
     if (first < 0 || last > 320)
+#endif
     {
         return;
     }

@@ -358,6 +358,14 @@ typedef struct
 #define STACK_PAD(x) (-sizeof(x) & 56)
 #endif
 
+/* What waits just past the edge of the screen waits further away where the screen is wider:
+ * `1.0f WIDE_MARGIN(+)`. Nothing on the PS1. */
+#ifdef PLATFORM_PC
+#define WIDE_MARGIN(sign) sign pc_margin()
+#else
+#define WIDE_MARGIN(sign)
+#endif
+
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
 

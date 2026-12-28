@@ -990,7 +990,7 @@ void func_800C2F4C(PizzaScreen *screen, f32 ticks)
         distance = ticks * 0.00075f;
         screen->kid.position.x += distance;
         screen->car.position.x += distance;
-        if (screen->car.position.x > 1.25f)
+        if (screen->car.position.x > 1.25f WIDE_MARGIN(+))
         {
             func_80042008();
         }
@@ -1010,11 +1010,54 @@ void func_800C2F4C(PizzaScreen *screen, f32 ticks)
     func_8005BD0C(screen->nameText->text, screen->name);
 }
 
+#ifdef PLATFORM_PC
+/* Hor+: notes how far each part of the street goes before it comes again */
+static void Repeat(Actor *actor, f32 edge)
+{
+    pc_repeat(actor->node, (1.0f - edge) * D_800E08B0.width);
+}
+
+static void RepeatScenery(PizzaScreen *screen)
+{
+    s16 i;
+
+    for (i = 0; i < 4; i++)
+    {
+        Repeat(&screen->traffic[i], screen->edgeC);
+        Repeat(&screen->houses[i], screen->edgeE);
+        Repeat(&screen->lawns[i], screen->edgeE);
+        Repeat(&screen->windows[i], screen->edgeE);
+        Repeat(&screen->customers[i], screen->edgeE);
+    }
+    for (i = 0; i < 5; i++)
+    {
+        Repeat(&screen->hillsC[i], screen->edgeA);
+        Repeat(&screen->hillsB[i], screen->edgeB);
+        Repeat(&screen->hillsA[i], screen->edgeA);
+    }
+    for (i = 0; i < 9; i++)
+    {
+        Repeat(&screen->lines[i], screen->edgeD);
+    }
+    for (i = 0; i < 22; i++)
+    {
+        Repeat(&screen->fences[i], screen->edgeE);
+    }
+    for (i = 0; i < 7; i++)
+    {
+        Repeat(&screen->doors[i], screen->edgeE);
+    }
+}
+#endif
+
 /* Update every actor. What leaves by the left comes back by the right. */
 void func_800C3330(PizzaScreen *screen, f32 ticks)
 {
     s16 i;
 
+#ifdef PLATFORM_PC
+    RepeatScenery(screen);
+#endif
     func_800C43A0(&screen->kid, 1, ticks, 0);
     func_800C43A0(&screen->car, 1, ticks, 0);
     func_800C43A0(&screen->goodPizza, 1, ticks, 0);
@@ -1161,6 +1204,9 @@ void func_800C3B5C(Actor *actor, s32 resize)
     }
     node = actor->node;
     node->x = left * D_800E08B0.width;
+#ifdef PLATFORM_PC
+    node->x = pc_pixel(left * D_800E08B0.width);
+#endif
     node->y = top * D_800E08B0.height;
     node->unk20 = 1.0f;
     node->unk24 = 1.0f;

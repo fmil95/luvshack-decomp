@@ -881,7 +881,7 @@ void func_800C2748(ParachutScreen *screen, f32 time)
             break;
         case 2:
             n = func_800C8B10(screen, 26);
-            if (func_8001339C(&screen->sprites[n].actor) > screen->camera - func_80013418(&screen->sprites[n].actor))
+            if (func_8001339C(&screen->sprites[n].actor) > screen->camera - func_80013418(&screen->sprites[n].actor) WIDE_MARGIN(-))
             {
                 func_8001338C(&screen->sprites[n].actor, func_8001339C(&screen->sprites[n].actor) + ticks * -0.5f);
             }
@@ -1598,7 +1598,7 @@ void func_800C4A04(ParachutScreen *screen, f32 ticks)
         break;
     case 2:
         func_8001338C(plane, func_8001339C(plane) + ticks * -0.5f);
-        if (func_8001339C(plane) <= screen->camera - func_80013418(plane))
+        if (func_8001339C(plane) <= screen->camera - func_80013418(plane) WIDE_MARGIN(-))
         {
             screen->birdState = 0;
         }

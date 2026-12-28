@@ -673,8 +673,8 @@ void func_800C2A5C(Node *root)
     func_80012FA4(actor, 4, 1);
     func_80013220(actor, &D_800C7DA8, 1);
     width = func_80013418(actor);
-    func_80010214(&D_800C7F3C->signRamp, -width, 0.0f);
-    func_8001338C(actor, -width);
+    func_80010214(&D_800C7F3C->signRamp, -width WIDE_MARGIN(-), 0.0f);
+    func_8001338C(actor, -width WIDE_MARGIN(-));
     node = func_80071748(root, 60);
     actor = &D_800C7F3C->announcer;
     func_800118B4(actor, &D_800C7F3C->announcerFrame, NULL, -1);
@@ -685,8 +685,8 @@ void func_800C2A5C(Node *root)
     func_80013220(actor, &D_800C7B6C, 1);
     func_80013418(actor);
     func_8001339C(actor);
-    func_80010214(&D_800C7F3C->announcerRamp, 1.0f, 1.0f);
-    func_8001338C(actor, 1.0f);
+    func_80010214(&D_800C7F3C->announcerRamp, 1.0f WIDE_MARGIN(+), 1.0f WIDE_MARGIN(+));
+    func_8001338C(actor, 1.0f WIDE_MARGIN(+));
     D_800C7F3C->announceFinish = 0;
     D_800C7F3C->announceFall = 0;
 }
@@ -1010,7 +1010,7 @@ void func_800C388C(f32 ticks)
             width = func_80013418(actor);
             screenX = x;
             func_80013B40(actor, &screenX, &screenY);
-            if (screenX + width < 0.0f)
+            if (screenX + width < 0.0f WIDE_MARGIN(-))
             {
                 x += 2.0f;
                 func_8001338C(actor, x);
@@ -1046,7 +1046,7 @@ void func_800C3A0C(f32 ticks)
             width = func_80013418(actor);
             screenX = x;
             func_80013B40(actor, &screenX, &screenY);
-            if (screenX + width < 0.0f)
+            if (screenX + width < 0.0f WIDE_MARGIN(-))
             {
                 x += 2.0f;
                 func_8001338C(actor, x);
@@ -1106,7 +1106,7 @@ void func_800C3B8C(f32 ticks)
         }
         if (!func_8001BA20(D_800C7F3C->finishVoice) && !func_8001BA20(D_800C7F3C->fallVoice))
         {
-            func_80010214(&D_800C7F3C->announcerRamp, func_8001339C(&D_800C7F3C->announcer), 1.0f);
+            func_80010214(&D_800C7F3C->announcerRamp, func_8001339C(&D_800C7F3C->announcer), 1.0f WIDE_MARGIN(+));
         }
     }
     func_80012FD4(&D_800C7F3C->announcer, 0, ticks);
@@ -1126,7 +1126,7 @@ void func_800C3DF4(f32 ticks)
             func_80013220(&D_800C7F3C->starterB, &D_800C7C38, 1);
             func_80013220(&D_800C7F3C->sign, &D_800C7DB8, 1);
             width = func_80013418(&D_800C7F3C->sign);
-            func_80010214(&D_800C7F3C->signRamp, 0.0f, -width);
+            func_80010214(&D_800C7F3C->signRamp, 0.0f, -width WIDE_MARGIN(-));
             func_80013220(&D_800C7F3C->herd, &D_800C7C60, 1);
             D_800C7F3C->started = 1;
             func_8001B838(D_800C7F3C->startSound, 0);

@@ -65,6 +65,30 @@ f64 func_8005E000(void)
     return func_8005C180() - D_800BEA58;
 }
 
+#ifdef PLATFORM_PC
+/* Hor+: sets where a picture is drawn, and which part of video memory is shown with it. The
+ * wide ones have the game's 0 where the PS1's edge was. */
+static void SetBuffer(FrameBuffer *buffer, s32 drawSide, s32 showSide)
+{
+    s32 i = buffer - D_80109628;
+    s32 x;
+    s32 y;
+
+    if (psx_wide_width() == D_80109458)
+    {
+        return;
+    }
+    psx_wide_buffer(i, &x, &y);
+    ((ScreenArea *)buffer->draw)->x = x;
+    ((ScreenArea *)buffer->draw)->y = y;
+    ((ScreenArea *)buffer->draw)->width = D_80109458 + drawSide * 2;
+    ((s16 *)buffer->draw)[4] = x + drawSide; /* where the game's 0, 0 is */
+    ((s16 *)buffer->draw)[5] = y;
+    psx_wide_buffer(!i, &x, &y);
+    SetDefDispEnv(buffer->show, x, y, D_80109458 + showSide * 2, D_8010945C);
+}
+#endif
+
 s32 func_8005E03C(s32 width, s32 height, s32 colors, s32 memory)
 {
     ScreenArea all = { 0, 0, 1024, 512 };
@@ -83,6 +107,10 @@ s32 func_8005E03C(s32 width, s32 height, s32 colors, s32 memory)
     SetDefDrawEnv(D_80109628[1].draw, 0, D_8010945C, D_80109458, D_8010945C);
     SetDefDispEnv(D_80109628[0].show, 0, D_8010945C, D_80109458, D_8010945C);
     SetDefDispEnv(D_80109628[1].show, 0, 0, D_80109458, D_8010945C);
+#ifdef PLATFORM_PC
+    SetBuffer(&D_80109628[0], 0, 0);
+    SetBuffer(&D_80109628[1], 0, 0);
+#endif
     D_80109628[0].clear = 1;
     D_80109628[1].clear = 1;
     ClearImage(&all, 0, 0, 0);
@@ -105,6 +133,12 @@ void func_8005E264(void)
 {
     FrameBuffer *next = D_800BEA60 == &D_80109628[0] ? &D_80109628[1] : &D_80109628[0];
 
+#ifdef PLATFORM_PC
+    static s32 shownSide;
+
+    SetBuffer(next, pc_side, shownSide);
+    shownSide = pc_side;
+#endif
     DrawSync(0);
     VSync(0);
     PutDispEnv(next->show);
@@ -118,6 +152,12 @@ void func_8005E264(void)
     func_800606F4();
     FntFlush(-1);
     func_80060614();
+#ifdef PLATFORM_PC
+    if (next->clear) /* not while the last picture stays, behind the loading */
+    {
+        pc_side = pc_next_side;
+    }
+#endif
 }
 
 void func_8005E370(Camera *camera)

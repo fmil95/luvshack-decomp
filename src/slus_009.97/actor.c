@@ -369,6 +369,13 @@ void func_800129B0(Actor *actor)
         }
     }
 done:
+#ifdef PLATFORM_PC
+    if (pc_side != 0)
+    {
+        x = pc_pixel(x);
+        width = pc_pixel(width + 0.5f);
+    }
+#endif
     actor->corners[0].x = x;
     actor->corners[0].y = y;
     actor->corners[1].x = x + width;
@@ -398,9 +405,18 @@ void func_80012BCC(Actor *actor)
     actor->node->height = height;
     node = actor->node;
     node->x = x * D_800E08B0.width;
+#ifdef PLATFORM_PC
+    node->x = pc_pixel(x * D_800E08B0.width);
+#endif
     node->y = y * D_800E08B0.height;
     node->unk20 = 1.0f;
     node->unk24 = 1.0f;
+#ifdef PLATFORM_PC
+    if (actor->wrap != NULL)
+    {
+        pc_repeat(node, func_800117C4(actor->wrap) * D_800E08B0.width);
+    }
+#endif
     if (node != NULL)
     {
         func_80071584(node, actor->visible);

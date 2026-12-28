@@ -54,6 +54,18 @@ void func_80017194(Node *node, Draw draw)
                     }
                     else
                     {
+#ifdef PLATFORM_PC
+                        if (pc_side != 0 && actor->wrap != NULL)
+                        {
+                            /* scenery that goes around: also one round before and after */
+                            s32 round = func_800117C4(actor->wrap) * D_800E08B0.width + 0.5f;
+
+                            func_80067E08(corners[0].x - round, corners[0].y, 0.0f, corners[1].x - corners[0].x,
+                                          corners[2].y - corners[0].y, -1);
+                            func_80067E08(corners[0].x + round, corners[0].y, 0.0f, corners[1].x - corners[0].x,
+                                          corners[2].y - corners[0].y, -1);
+                        }
+#endif
                         func_80067E08(corners[0].x, corners[0].y, 0.0f, corners[1].x - corners[0].x,
                                       corners[2].y - corners[0].y, -1);
                     }
@@ -83,9 +95,22 @@ void func_80017194(Node *node, Draw draw)
                     }
                     width *= D_800E08B0.width;
                     height *= D_800E08B0.height;
+#ifdef PLATFORM_PC
+                    left = pc_pixel(left);
+#endif
                     if (image->unk0 != 0)
                     {
                         func_800684E8((void *)image->unk0);
+#ifdef PLATFORM_PC
+                        if (pc_side != 0 && actor->wrap != NULL)
+                        {
+                            /* scenery that goes around: also one round before and after */
+                            s32 round = func_800117C4(actor->wrap) * D_800E08B0.width + 0.5f;
+
+                            func_80067E08((s16)left - round, (s16)top, 0.0f, width, height, -1);
+                            func_80067E08((s16)left + round, (s16)top, 0.0f, width, height, -1);
+                        }
+#endif
                         func_80067E08((s16)left, (s16)top, 0.0f, width, height, -1);
                     }
                 }

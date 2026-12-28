@@ -14,7 +14,11 @@ void func_80014E24(void)
     func_8005E75C();
     func_8005E704(&area->left, &area->top, &area->right, &area->bottom);
     func_80066F68(0x53533);
+#ifdef PLATFORM_PC
+    func_80068200(-pc_side, 0.0f, 10.0f, area->right + pc_side * 2, area->bottom, 0xFF000020, 0xFF000020, 0xFF000020, 0xFF000020);
+#else
     func_80068200(0.0f, 0.0f, 10.0f, area->right, area->bottom, 0xFF000020, 0xFF000020, 0xFF000020, 0xFF000020);
+#endif
     phase = func_8005E000() * 2.0;
     func_80066F68(0x53333);
     odd = phase & 1;

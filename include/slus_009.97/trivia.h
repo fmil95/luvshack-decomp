@@ -575,13 +575,10 @@ extern char D_800E5EC0[5][128];
 extern char D_800E6140[4][16];
 extern Trivia D_800E6180;
 extern char D_800FA2A8[4][128];
-extern char D_800FA528[16];
-extern char D_800FA538[16];
-extern char D_80104F50[16];
 
 void func_8001BB90(Trivia *, f32);
 void func_8001FBA4(Trivia *, f32);
-void func_8001FD48(Trivia *, f32);
+void func_8001FD48(Trivia *);
 void func_80021F30(Trivia *, f32);
 void func_800226DC(Trivia *, s32);
 void func_80022A74(Trivia *, s32, s32);

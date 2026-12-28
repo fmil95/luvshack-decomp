@@ -1694,7 +1694,7 @@ void func_8001FBA4(Trivia *trivia, f32 elapsed)
     }
 }
 
-void func_8001FD48(Trivia *trivia, f32 elapsed)
+void func_8001FD48(Trivia *trivia)
 {
     Node *root = func_800744A0(1);
     s32 place;
@@ -5526,7 +5526,7 @@ s32 func_80023D60(Node *root)
     {
         func_8005BD0C(trivia->level->text, "N");
     }
-    ((void (*)(Trivia *))func_8001FD48)(&D_800E6180);
+    func_8001FD48(&D_800E6180);
     return 0;
 }
 #endif

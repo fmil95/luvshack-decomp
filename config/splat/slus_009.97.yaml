@@ -251,7 +251,7 @@ segments:
       - [0x6E1E4, data]
       - { start: 0x6E218, type: .rodata, name: trivia, linker_section_order: .data }  # texts and jump tables
       - { start: 0x6E3C4, type: .rodata, name: quiz, linker_section_order: .data }  # texts and jump tables
-      - [0x6E50C, data]
+      - [0x6E514, data]
       - { start: 0x6E528, type: .rodata, name: television, linker_section_order: .data }  # jump tables
       - [0x6E53C, data]
       - { start: 0x6E54C, type: .rodata, name: choosing, linker_section_order: .data }  # jump tables

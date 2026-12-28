@@ -132,4 +132,9 @@ s32 func_80046414(s32);
 void func_80046430(s32);
 s32 func_8004643C(void);
 
+/* Texts of the sign with the round, shared by the parts of the show */
+extern char D_800FA528[16]; /* level */
+extern char D_800FA538[16]; /* round */
+extern char D_80104F50[16]; /* part */
+
 #endif

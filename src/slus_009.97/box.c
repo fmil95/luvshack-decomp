@@ -1,4 +1,5 @@
 #include "slus_009.97/box.h"
+#include "slus_009.97/maths.h"
 
 void func_800114F0(Box *box, Node *parent, Node *node)
 {

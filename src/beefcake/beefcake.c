@@ -1,4 +1,5 @@
 #include "beefcake/beefcake.h"
+#include "slus_009.97/maths.h"
 
 EventHandler D_800C59BC[] =
 {

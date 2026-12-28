@@ -437,7 +437,7 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 | `text` | Random numbers, strings, memory, printing, file calls |
 | `node`, `image`, `texture`, `grid`, `screens`, `events`, `input` | Tree of screen elements, pictures and fonts, tables, events, controllers |
 | `pause` | Pause screen and its pictures |
-| `vector` | Vectors, 4x4 matrices with the position in the last row, small maths functions |
+| `maths` | Logarithm, sines, angles, vectors, and 4x4 matrices with the position in the last row |
 
 Open functions, with equivalent C after their `INCLUDE_ASM`: `func_8001B838` (sound), `func_80071BFC` (node, swaps two
 list entries), `func_800421D8` (run, main loop: two registers), `func_8005BA18` (text, checksum).
@@ -448,12 +448,9 @@ Facts about the executable:
   trapping arithmetic, coprocessor instructions, `k0`/`k1`/`gp`, unsaved registers, missing returns and unfilled delay
   slots. The one odd case is `func_8006D0EC`, the entry of the game: C that fills a new stack with 0xAA and sets `sp`
   and `fp` with inline assembly. So nothing had to go to `src/` as a `.s` file.
-- 0x8005190C to 0x80057F40 is the developers' own maths code, not a published library: `log`, `exp` and `pow` with
-  the usual polynomials, then vectors and matrices. Write it from the assembly. The end, from 0x80056450, is
-  `vector.c`. Eight of its functions are open, with C after their `INCLUDE_ASM`. `func_80052464` (round up) and
-  `func_80057E00` (round down) call each other, and the compiler put one inside the other. The functions of `vector.c`
-  are probably plain `inline` ones of the file before it, moved to its end by the compiler.
-- `*to = result;` at the end of a vector function is an inline copy that takes two pointers.
+- `maths.c` (0x8005190C to 0x80057F40) is the developers' own code, not a published library. Everything from 0x80056450
+  on is a plain `inline` function, which the compiler moves to the end of the file, in the order of the prototypes in
+  the header. Those functions call each other instead of repeating code. Ternaries match more often than `if` here.
 - It is compiled with `-O2`, like the overlays. `-O3` gives the right inlining but moves functions to the end of the file.
 - Many public functions are thin: they take `s32` and call a `static inline` helper that takes `s16` or `u16`. The
   overlays only match with the `s32` prototypes.

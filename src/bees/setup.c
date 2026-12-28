@@ -1,4 +1,5 @@
 #include "bees/setup.h"
+#include "slus_009.97/maths.h"
 #include "bees/screen.h"
 
 /* Parts of the ways of the bees */

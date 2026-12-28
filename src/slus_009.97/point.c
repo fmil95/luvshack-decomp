@@ -1,4 +1,5 @@
 #include "slus_009.97/point.h"
+#include "slus_009.97/maths.h"
 
 void func_80016EC4(Point *point, f32 x, f32 y)
 {

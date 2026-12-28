@@ -1,4 +1,5 @@
 #include "wheel/screen.h"
+#include "slus_009.97/maths.h"
 
 #define SINE(angle) (D_80106FC0[(s32)((angle) * 651.8986f) & 0xFFF] * (1.0f / 32000.0f))
 

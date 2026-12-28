@@ -1,4 +1,5 @@
 #include "avalanch/screen.h"
+#include "slus_009.97/maths.h"
 
 /* What comes down the hill: easy, hard and medium */
 Rock D_800C9D68[104] =

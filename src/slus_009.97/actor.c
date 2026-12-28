@@ -1,4 +1,5 @@
 #include "slus_009.97/actor.h"
+#include "slus_009.97/maths.h"
 
 static inline f32 Width(Actor *actor)
 {

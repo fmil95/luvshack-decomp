@@ -1,4 +1,5 @@
 #include "soda/screen.h"
+#include "slus_009.97/maths.h"
 
 /* Not used */
 f32 D_800C4A98[] = { 250.0f, 450.0f, 386.0f, 492.0f, 522.0f, 492.0f, 658.0f, 450.0f };

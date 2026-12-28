@@ -1,4 +1,5 @@
 #include "roy/roy.h"
+#include "slus_009.97/maths.h"
 
 /* For each movie: shapes, last shape of each frame, images */
 Shape D_800C332C[33] =

@@ -1,4 +1,5 @@
 #include "chicklov/screen.h"
+#include "slus_009.97/maths.h"
 
 /* Angle from 0 to a full turn */
 inline f32 func_800C47F4(f32 angle)
@@ -55,11 +56,6 @@ inline void func_800C48CC(ChicklovScreen *screen, s16 index)
 static inline Player *GetPlayer(ChicklovScreen *screen)
 {
     return &screen->players[0];
-}
-
-static inline f32 Sine(f32 angle)
-{
-    return D_80106FC0[(s32)(angle * 651.8986f) & 0xFFF] * (1.0f / 32000.0f);
 }
 
 static inline void PlaceCoat(ChicklovScreen *screen, f32 x, f32 y, s16 index)

@@ -579,16 +579,6 @@ s32 func_80046188(void);                 /* player whose turn it is */
 s32 func_80046198(void);
 s32 func_800462F0(void);                 /* 1 when paused? */
 void func_80046338(s32);                 /* set the leader */
-f32 func_800531A0(f32);                  /* arc sine */
-f32 func_80056458(f32);                  /* square */
-f32 func_800564E4(f32);                  /* 1 / square root */
-f32 func_80056478(f32);                  /* square root */
-f64 func_80056608(f64);                  /* round down */
-f32 func_800568B8(f32);                  /* absolute value */
-s32 func_800568F0(s32);                  /* absolute value */
-void func_80053680(f32, f32 *, f32 *);  /* sine and cosine */
-f32 func_80053C24(f32, f32);             /* angle of a point: y, x */
-f32 func_800569F4(f32);                  /* cosine */
 void func_80059B40(void *);
 f64 func_8005C180(void);                /* time */
 void *func_80059CE0(s32, char *, s32);

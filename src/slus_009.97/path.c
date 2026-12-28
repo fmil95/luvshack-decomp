@@ -1,4 +1,5 @@
 #include "slus_009.97/path.h"
+#include "slus_009.97/maths.h"
 
 void func_80010214(Ramp *ramp, f32 from, f32 to)
 {

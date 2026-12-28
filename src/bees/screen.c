@@ -1,4 +1,5 @@
 #include "bees/screen.h"
+#include "slus_009.97/maths.h"
 
 /* Move a bee */
 void func_800C3388(Bee *bee, f32 ticks)

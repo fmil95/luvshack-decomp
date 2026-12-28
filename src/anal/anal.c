@@ -1,4 +1,5 @@
 #include "anal/anal.h"
+#include "slus_009.97/maths.h"
 
 EventHandler D_800C5908[] =
 {

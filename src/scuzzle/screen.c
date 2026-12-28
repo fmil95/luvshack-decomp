@@ -1,4 +1,5 @@
 #include "scuzzle/screen.h"
+#include "slus_009.97/maths.h"
 
 KidData D_800C73B0[4] =
 {

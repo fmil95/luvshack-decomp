@@ -1,4 +1,5 @@
 #include "frogtoss/screen.h"
+#include "slus_009.97/maths.h"
 
 s16 D_800C8C1C[] = { 0 };
 s16 D_800C8C20[] = { 1 };

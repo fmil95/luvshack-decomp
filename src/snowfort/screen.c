@@ -1,4 +1,5 @@
 #include "snowfort/screen.h"
+#include "slus_009.97/maths.h"
 
 s16 D_800C8958[] = { 0 };
 s16 D_800C895C[] = { 1 };

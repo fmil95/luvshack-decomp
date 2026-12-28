@@ -171,7 +171,7 @@ segments:
       - [0x48EE0, c, memory]
       - [0x4AAB4, c, library]
       - [0x4BA24, c, text]
-      - [0x4C9A8, asm]
+      - [0x4C9A8, c, format]
       - [0x4E600, c, display]
       - [0x4F08C, asm, psyq/libgpu/font]
       - [0x4FB0C, asm, psyq/libgpu/e00]
@@ -266,7 +266,7 @@ segments:
       - [0x6F490, data, psyq/6F490]
       - { start: 0x6F494, type: rodata, name: psyq/6F494, linker_section_order: .data }  # jump tables
       - [0x6F4D4, data]
-      - { start: 0x6F768, type: rodata, linker_section_order: .data }  # jump tables
+      - { start: 0x6F730, type: .rodata, name: format, linker_section_order: .data }
       - [0x6F8CC, data]
       - { start: 0x6F8EC, type: rodata, name: psyq/6F8EC, linker_section_order: .data }  # jump tables
       - [0x6F970, data, psyq/6F970]

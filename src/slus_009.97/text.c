@@ -6,6 +6,19 @@ static inline s32 Random(void)
     return D_800BE9FC >> 16 & 0x7FFF;
 }
 
+static inline s32 Read(void *to, s32 size, s32 count, void *file)
+{
+    s32 length = size * count;
+
+    return length ? D_800BEA1C(file, to, length) / size : 0;
+}
+
+/* The disc cannot be written */
+static inline s32 Write(void *from, s32 size, s32 count, void *file)
+{
+    return 0;
+}
+
 void func_8005B224(s32 seed)
 {
     D_800BE9FC = seed;
@@ -527,16 +540,72 @@ void func_8005BF14(void *file)
 
 s32 func_8005BF3C(void *to, s32 size, s32 count, void *file)
 {
-    s32 length = size * count;
-
-    if (length == 0)
-    {
-        return 0;
-    }
-    return D_800BEA1C(file, to, length) / size;
+    return Read(to, size, count, file);
 }
 
 s32 func_8005BFCC(void *from, s32 size, s32 count, void *file)
 {
+    return Write(from, size, count, file);
+}
+
+s32 func_8005BFD4(void)
+{
     return 0;
+}
+
+s32 func_8005BFDC(void *file, s32 offset, s32 from)
+{
+    return D_800BEA24(file, offset, from);
+}
+
+s32 func_8005C004(void *file)
+{
+    return D_800BEA28(file);
+}
+
+s32 func_8005C02C(void *file)
+{
+    return D_800BEA2C(file);
+}
+
+s32 func_8005C054(void *file)
+{
+    u8 letter;
+
+    return Read(&letter, 1, 1, file) ? letter : -1;
+}
+
+s32 func_8005C0CC(u8 letter, void *file)
+{
+    return Write(&letter, 1, 1, file) ? letter : -1;
+}
+
+char *func_8005C0E0(char *format, void *arguments)
+{
+    D_800BEA08 = func_8005CE28(D_80109210, format, arguments);
+    return D_80109210;
+}
+
+void func_8005C124(void *(*open)(char *, char *), void (*close)(void *),
+                   s32 (*read)(void *, void *, s32), s32 (*write)(void *, void *, s32),
+                   s32 (*seek)(void *, s32, s32), s32 (*tell)(void *), s32 (*end)(void *))
+{
+    D_800BEA14 = open;
+    D_800BEA18 = close;
+    D_800BEA1C = read;
+    D_800BEA20 = write;
+    D_800BEA24 = seek;
+    D_800BEA28 = tell;
+    D_800BEA2C = end;
+}
+
+void func_8005C16C(void (*print)(char *), void (*printAt)(char *, s32, s32))
+{
+    D_800BEA0C = print;
+    D_800BEA10 = printAt;
+}
+
+f64 func_8005C180(void)
+{
+    return func_8006D60C();
 }

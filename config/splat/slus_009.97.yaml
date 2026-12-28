@@ -159,7 +159,7 @@ segments:
       - [0x48E90, asm, psyq/libmath/nedf2]
       - [0x48EE0, asm]
       - [0x4BA24, c, text]
-      - [0x4C7D4, asm]
+      - [0x4C9A8, asm]
       - [0x4F08C, asm, psyq/libgpu/font]
       - [0x4FB0C, asm, psyq/libgpu/e00]
       - [0x4FBFC, asm, psyq/libgpu/e02]

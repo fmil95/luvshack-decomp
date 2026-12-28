@@ -438,6 +438,9 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 | `node`, `image`, `texture`, `grid`, `screens`, `events`, `input` | Tree of screen elements, pictures and fonts, tables, events, controllers |
 | `pause` | Pause screen and its pictures |
 | `pixels` | Bitmaps and conversion of pixels between formats of color |
+| `report` | Last error message, with its file and line |
+| `arena` | Memory that lasts one picture, with counters of its use |
+| `console` | Text screen for messages: grid of letters, printing, big letters |
 | `maths` | Logarithm, sines, angles, vectors, and 4x4 matrices with the position in the last row |
 
 Open functions, with equivalent C after their `INCLUDE_ASM`: `func_8001B838` (sound), `func_80071BFC` (node, swaps two

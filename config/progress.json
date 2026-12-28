@@ -1,5 +1,5 @@
 {
-  "slus_009.97": {"matched_functions": 1248, "total_functions": 1275, "matched_code": 300040, "total_code": 359696},
+  "slus_009.97": {"matched_functions": 1249, "total_functions": 1275, "matched_code": 300144, "total_code": 359696},
   "intro": {"matched_functions": 12, "total_functions": 12, "matched_code": 1600, "total_code": 1600},
   "charsel": {"matched_functions": 31, "total_functions": 31, "matched_code": 15416, "total_code": 15416},
   "numplay": {"matched_functions": 15, "total_functions": 15, "matched_code": 6648, "total_code": 6648},

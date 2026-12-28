@@ -80,5 +80,7 @@ s32 func_8006CFC0(s32);
 void func_8006D00C(void);
 void func_8006D154(void);
 void func_8006D370(s32, s32, u8 *, s32);
+void __main(void); /* from the library: runs the constructors */
+s32 func_8006D0EC(void);
 
 #endif

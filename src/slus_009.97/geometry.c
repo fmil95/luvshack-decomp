@@ -176,7 +176,37 @@ void func_8006D00C(void)
     func_80044644(0, 0);
 }
 
-INCLUDE_ASM("asm/slus_009.97/nonmatchings/geometry", func_8006D0EC);
+/* Moves the stack, which C cannot do by itself */
+#define SET_STACK(top) \
+    do \
+    { \
+        __asm__("addiu $29,%0,0\n\taddiu $30,$29,0" : : "r"(top)); \
+    } while (0)
+
+/* Start of the program: fills the new stack with a pattern, moves to it and runs the game */
+s32 func_8006D0EC(void)
+{
+    u32 stack;
+    u32 *word;
+
+    __main();
+    stack = D_800BFB80;
+    word = (u32 *)stack;
+    do
+    {
+        stack += 0x1FE8;
+    } while (0);
+    while (word < (u32 *)stack)
+    {
+        *word++ = 0xAAAAAAAA;
+    }
+    do
+    {
+        SET_STACK(stack);
+    } while (0);
+    func_8006D00C();
+    return 0;
+}
 
 void func_8006D154(void)
 {

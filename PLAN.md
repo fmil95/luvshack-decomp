@@ -424,8 +424,8 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 ## Next step
 
 **The main executable** (27 and 28 December). Every function of the game is in `src/slus_009.97/`, and so are all its
-data, constants and variables. 1,248 of the 1,275 functions match; 26 are C under `NON_MATCHING` that does the same as the
-original, and `func_8006D0EC` is the only one written by hand. Each file has a header in `include/slus_009.97/`:
+data, constants and variables. 1,249 of the 1,275 functions match, and the other 26 are C under `NON_MATCHING` that does the
+same as the original. Each file has a header in `include/slus_009.97/`:
 
 | Files | What they do |
 |---|---|

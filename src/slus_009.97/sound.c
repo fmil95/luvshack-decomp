@@ -62,7 +62,7 @@ s32 func_8001B838(s16 sound, s32 volume)
     {
         return -1;
     }
-    return func_8001A50C(system, sound, volume);
+    return func_8001A50C(system, sound, volume & 0xFF);
 }
 #endif
 

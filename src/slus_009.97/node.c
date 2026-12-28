@@ -182,6 +182,7 @@ void func_8007026C(Node *node, Draw draw)
             item->u0 = u;
             item->v0 = v;
             item->u1 = lastU;
+            item->v1 = v;
             item->u2 = u;
             item->v2 = lastV;
             item->u3 = lastU;
@@ -192,7 +193,6 @@ void func_8007026C(Node *node, Draw draw)
             func_8006CF78(&item->link);
             x += wide;
             columnsLeft -= columns;
-            item->v1 = v;
             textureX += columns >> (2 - mode);
         }
         y += high;

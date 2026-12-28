@@ -36,7 +36,7 @@ typedef struct Node
     /* 0x1C */ char pad1C[4];
     /* 0x20 */ f32 unk20;
     /* 0x24 */ f32 unk24;
-    /* 0x28 */ char pad28[4];
+    /* 0x28 */ void *owner;
     /* 0x2C */ s32 image;
     /* 0x30 */ char pad30[4];
     /* 0x34 */ s32 unk34;
@@ -87,20 +87,31 @@ typedef struct Anim
     /* 0x0C */ struct Anim *next;
 } Anim;
 
+/* Corner of an actor that is drawn as a polygon */
+typedef struct
+{
+    /* 0x0 */ s16 x;
+    /* 0x2 */ s16 y;
+    /* 0x4 */ char pad4[0xC];
+} Corner; /* size 0x10 */
+
 typedef struct
 {
     /* 0x00 */ f32 ticks; /* time since the last update */
     /* 0x04 */ AnimFrame *frames;
     /* 0x08 */ AnimFrame *image;
     /* 0x0C */ Anim *anim;
-    /* 0x10 */ char pad10[4];
+    /* 0x10 */ Anim *nextAnim;
     /* 0x14 */ s16 frame;
-    /* 0x16 */ char pad16[6];
+    /* 0x16 */ u16 imageIndex;
+    /* 0x18 */ f32 frameTime; /* time left for the frame */
     /* 0x1C */ s16 layer;
-    /* 0x1E */ char pad1E[0xA];
+    /* 0x20 */ s32 unk20;
+    /* 0x24 */ s32 unk24;
     /* 0x28 */ Node *node;
     /* 0x2C */ f32 width;
-    /* 0x30 */ char pad30[8];
+    /* 0x30 */ f32 height;
+    /* 0x34 */ Point *scroll;
     /* 0x38 */ Point position;
     /* 0x40 */ f32 scaleX;
     /* 0x44 */ f32 scaleY;
@@ -108,11 +119,20 @@ typedef struct
     /* 0x4C */ f32 speedRight;
     /* 0x50 */ f32 speedUp;
     /* 0x54 */ f32 speedDown;
-    /* 0x58 */ char pad58[0x5C];
+    /* 0x58 */ s16 alignX; /* side that the position is on */
+    /* 0x5A */ s16 alignY;
+    /* 0x5C */ Corner corners[4];
+    /* 0x9C */ s32 rotated;
+    /* 0xA0 */ f32 angle;
+    /* 0xA4 */ f32 pivotX;
+    /* 0xA8 */ f32 pivotY;
+    /* 0xAC */ struct Box *wrap;
+    /* 0xB0 */ s32 solid;
     /* 0xB4 */ s32 visible;
-    /* 0xB8 */ s32 unkB8;
+    /* 0xB8 */ s32 unkB8; /* touched */
     /* 0xBC */ struct Box *boxes;
     /* 0xC0 */ s16 boxCount;
+    /* 0xC2 */ s16 box;
 } Actor; /* size 0xC4 */
 
 /* Value that goes from one number to another as time goes from 0 to 1 */

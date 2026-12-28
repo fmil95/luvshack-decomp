@@ -6,8 +6,6 @@
 #include "slus_009.97/arena.h"
 #include "slus_009.97/maths.h"
 
-#define PI 3.14159265f
-
 #define SPACE_WORLD 0
 #define SPACE_CAMERA 1
 

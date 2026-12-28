@@ -171,6 +171,7 @@ segments:
       - [0x4A81C, asm]
       - [0x4BA24, c, text]
       - [0x4C9A8, asm]
+      - [0x4E600, c, display]
       - [0x4F08C, asm, psyq/libgpu/font]
       - [0x4FB0C, asm, psyq/libgpu/e00]
       - [0x4FBFC, asm, psyq/libgpu/e02]

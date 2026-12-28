@@ -20,7 +20,7 @@ void func_800425E0(void);
 void func_80043DF0(u8, s32);
 void func_80044178(void);
 void func_800447AC(void);
-void func_8005E03C(s32, s32, s32, s32);
+s32 func_8005E03C(s32, s32, s32, s32);
 void func_8005E6A0(void);
 void func_8005B224(s32); /* seed of the random numbers */
 s32 func_80068A38(Press *);

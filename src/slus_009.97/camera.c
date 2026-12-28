@@ -690,8 +690,7 @@ s32 func_80062890(Camera *camera, Vector *box)
         return 1;
     }
     func_80061B34(camera, SPACE_WORLD, &normals[2], &distances[2], &normals[3], &distances[3], &normals[0],
-                  &distances[0],
-                  &normals[1], &distances[1]);
+                  &distances[0], &normals[1], &distances[1]);
     {
         u8 inside[8] = { 0 };
         char pad3[STACK_PAD(inside)];

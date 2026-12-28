@@ -442,6 +442,7 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 | `arena` | Memory that lasts one picture, with counters of its use |
 | `console` | Text screen for messages: grid of letters, printing, big letters |
 | `camera` | Camera: moving and turning it, views of the world, what is visible, projection of points |
+| `display` | Start of the screen, change of picture, camera for the geometry chip, time of each picture |
 | `files` | Reading of files from the disc through a queue of requests, with interrupts |
 | `maths` | Logarithm, sines, angles, vectors, and 4x4 matrices with the position in the last row |
 
@@ -466,8 +467,8 @@ Facts about the executable:
 - Loops that end with a plain jump to the start come from inline functions that call themselves (see `Root` in `node.c`).
 - A test written `if (x >= 0) { return ...; } return -1;` and its opposite differ. Try both.
 - The time step is `1.0f / (1000.0f / 60.0f)`, which is not the same float as `0.06f`.
-- The sound mixer (0x8001AEEC to 0x8001B78C) and the video setup (0x8005E6A0 to 0x8005E88C) use structs of the PsyQ
-  headers, so they wait for a local SDK.
+- The sound mixer (0x8001AEEC to 0x8001B78C) uses structs of the PsyQ headers, so it waits for a local SDK. `display.c`
+  and `files.c` declare the library functions that they call until then.
 - Constants of the finished files stay in `asm/` as data unless the file has its own `.rodata` entry in the config. A
   file with an open function that has a jump table cannot have one yet.
 

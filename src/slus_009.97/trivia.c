@@ -3139,7 +3139,703 @@ void func_8002D6A0(Trivia *trivia, s32 lights)
     }
 }
 
-INCLUDE_ASM("asm/slus_009.97/nonmatchings/trivia", func_8002E058);
+/* Whether a character shows some clip */
+static inline s32 IsClip(Trivia *trivia, s32 character, s32 clip)
+{
+    return func_800187FC(trivia->characters[character].movie) == trivia->clips[character][clip].order;
+}
+
+static inline s32 GetFlags(Trivia *trivia, s32 character)
+{
+    return func_80018740(trivia->characters[character].movie);
+}
+
+/* Animate the presenter and the players */
+void func_8002E058(Trivia *trivia, f32 elapsed)
+{
+    s32 i;
+    f32 random;
+
+    func_800744A0(1);
+    trivia->unk140B0 -= elapsed;
+    if (trivia->unk140B0 <= 0.0f)
+    {
+        trivia->unk140B0 = 0.0f;
+    }
+    switch (trivia->unk13FB8)
+    {
+        case 0x64:
+            if (IsClip(trivia, 4, 0))
+            {
+                if (GetFlags(trivia, 4) == 1)
+                {
+                    PlayClip(trivia, 4, 1, 0);
+                }
+            }
+            else if (IsClip(trivia, 4, 1))
+            {
+                if (GetFlags(trivia, 4) == 1)
+                {
+                    PlayClip(trivia, 4, 2, 0);
+                }
+            }
+            else if (IsClip(trivia, 4, 2))
+            {
+                if (GetFlags(trivia, 4) == 1)
+                {
+                    PlayClip(trivia, 4, 0, 0);
+                }
+            }
+            else
+            {
+                PlayClip(trivia, 4, 0, 0);
+            }
+            break;
+        case 0x65:
+            if (IsClip(trivia, 4, 3))
+            {
+                if (GetFlags(trivia, 4) == 1)
+                {
+                    if (trivia->unk140B0 <= 0.0f)
+                    {
+                        trivia->unk140B0 = Random() + 1.0f;
+                        PlayClip(trivia, 4, 4, 0);
+                    }
+                }
+            }
+            else if (IsClip(trivia, 4, 4))
+            {
+                if (GetFlags(trivia, 4) == 1)
+                {
+                    if (trivia->unk140B0 <= 0.0f)
+                    {
+                        if (Random() > 0.5f)
+                        {
+                            PlayClip(trivia, 4, 5, 0);
+                        }
+                        else
+                        {
+                            trivia->unk140B0 = RandomTo(2.0f) + 1.0f;
+                            PlayClip(trivia, 4, 3, 0);
+                        }
+                    }
+                }
+            }
+            else if (IsClip(trivia, 4, 5))
+            {
+                if (GetFlags(trivia, 4) == 1)
+                {
+                    PlayClip(trivia, 4, 6, 0);
+                }
+            }
+            else if (IsClip(trivia, 4, 6))
+            {
+                if (GetFlags(trivia, 4) == 1)
+                {
+                    trivia->unk140B0 = RandomTo(3.0f) + 2.0f;
+                    PlayClip(trivia, 4, 3, 0);
+                }
+            }
+            else
+            {
+                trivia->unk140B0 = RandomTo(2.0f) + 1.0f;
+                PlayClip(trivia, 4, 3, 0);
+            }
+            break;
+        case 0x66:
+            if (IsClip(trivia, 4, 7))
+            {
+                if (GetFlags(trivia, 4) == 1)
+                {
+                    PlayClip(trivia, 4, 8, 0);
+                }
+            }
+            else if (IsClip(trivia, 4, 8))
+            {
+                if (GetFlags(trivia, 4) == 1)
+                {
+                    PlayClip(trivia, 4, 9, 0);
+                }
+            }
+            else if (IsClip(trivia, 4, 9))
+            {
+                if (GetFlags(trivia, 4) == 1)
+                {
+                    PlayClip(trivia, 4, 10, 0);
+                }
+            }
+            else if (IsClip(trivia, 4, 10))
+            {
+                if (GetFlags(trivia, 4) == 1)
+                {
+                    PlayClip(trivia, 4, 7, 0);
+                }
+            }
+            else
+            {
+                PlayClip(trivia, 4, 7, 0);
+            }
+            break;
+        case 0x67:
+            PlayClip(trivia, 4, 11, 1);
+            break;
+        case 0x68:
+            PlayClip(trivia, 4, 12, 1);
+            break;
+        case 0x69:
+            PlayClip(trivia, 4, 13, 1);
+            break;
+        case 0x6A:
+            if (IsClip(trivia, 4, 14))
+            {
+                if (GetFlags(trivia, 4) == 1)
+                {
+                    PlayClip(trivia, 4, 15, 0);
+                }
+            }
+            else if (IsClip(trivia, 4, 15))
+            {
+                if (GetFlags(trivia, 4) == 1)
+                {
+                    PlayClip(trivia, 4, 16, 0);
+                }
+            }
+            else if (IsClip(trivia, 4, 16))
+            {
+                if (GetFlags(trivia, 4) == 1)
+                {
+                    PlayClip(trivia, 4, 17, 0);
+                }
+            }
+            else if (IsClip(trivia, 4, 17))
+            {
+                if (GetFlags(trivia, 4) == 1)
+                {
+                    PlayClip(trivia, 4, 18, 0);
+                }
+            }
+            else if (IsClip(trivia, 4, 18))
+            {
+                if (GetFlags(trivia, 4) == 1)
+                {
+                    PlayClip(trivia, 4, 14, 0);
+                }
+            }
+            else
+            {
+                PlayClip(trivia, 4, 14, 0);
+            }
+            break;
+        case 0x6B:
+            if (IsClip(trivia, 4, 19))
+            {
+                if (GetFlags(trivia, 4) == 1)
+                {
+                    random = Random();
+                    if (random >= 0.75f)
+                    {
+                        PlayClip(trivia, 4, 20, 0);
+                    }
+                    else if (random >= 0.5f)
+                    {
+                        PlayClip(trivia, 4, 21, 0);
+                    }
+                    else if (random >= 0.25f)
+                    {
+                        PlayClip(trivia, 4, 22, 0);
+                    }
+                    else
+                    {
+                        PlayClip(trivia, 4, 23, 0);
+                    }
+                }
+            }
+            else if (IsClip(trivia, 4, 20))
+            {
+                if (GetFlags(trivia, 4) == 1)
+                {
+                    random = Random();
+                    if (random >= 0.75f)
+                    {
+                        PlayClip(trivia, 4, 21, 0);
+                    }
+                    else if (random >= 0.5f)
+                    {
+                        PlayClip(trivia, 4, 22, 0);
+                    }
+                    else if (random >= 0.25f)
+                    {
+                        PlayClip(trivia, 4, 23, 0);
+                    }
+                    else
+                    {
+                        PlayClip(trivia, 4, 24, 0);
+                    }
+                }
+            }
+            else if (IsClip(trivia, 4, 21))
+            {
+                if (GetFlags(trivia, 4) == 1)
+                {
+                    random = Random();
+                    if (random >= 0.75f)
+                    {
+                        PlayClip(trivia, 4, 22, 0);
+                    }
+                    else if (random >= 0.5f)
+                    {
+                        PlayClip(trivia, 4, 23, 0);
+                    }
+                    else if (random >= 0.25f)
+                    {
+                        PlayClip(trivia, 4, 24, 0);
+                    }
+                    else
+                    {
+                        PlayClip(trivia, 4, 25, 0);
+                    }
+                }
+            }
+            else if (IsClip(trivia, 4, 22))
+            {
+                if (GetFlags(trivia, 4) == 1)
+                {
+                    random = Random();
+                    if (random >= 0.75f)
+                    {
+                        PlayClip(trivia, 4, 23, 0);
+                    }
+                    else if (random >= 0.5f)
+                    {
+                        PlayClip(trivia, 4, 24, 0);
+                    }
+                    else if (random >= 0.25f)
+                    {
+                        PlayClip(trivia, 4, 25, 0);
+                    }
+                    else
+                    {
+                        PlayClip(trivia, 4, 26, 0);
+                    }
+                }
+            }
+            else if (IsClip(trivia, 4, 23))
+            {
+                if (GetFlags(trivia, 4) == 1)
+                {
+                    random = Random();
+                    if (random >= 0.75f)
+                    {
+                        PlayClip(trivia, 4, 24, 0);
+                    }
+                    else if (random >= 0.5f)
+                    {
+                        PlayClip(trivia, 4, 25, 0);
+                    }
+                    else if (random >= 0.25f)
+                    {
+                        PlayClip(trivia, 4, 26, 0);
+                    }
+                    else
+                    {
+                        PlayClip(trivia, 4, 27, 0);
+                    }
+                }
+            }
+            else if (IsClip(trivia, 4, 24))
+            {
+                if (GetFlags(trivia, 4) == 1)
+                {
+                    random = Random();
+                    if (random >= 0.75f)
+                    {
+                        PlayClip(trivia, 4, 25, 0);
+                    }
+                    else if (random >= 0.5f)
+                    {
+                        PlayClip(trivia, 4, 26, 0);
+                    }
+                    else if (random >= 0.25f)
+                    {
+                        PlayClip(trivia, 4, 27, 0);
+                    }
+                    else
+                    {
+                        PlayClip(trivia, 4, 28, 0);
+                    }
+                }
+            }
+            else if (IsClip(trivia, 4, 25))
+            {
+                if (GetFlags(trivia, 4) == 1)
+                {
+                    random = Random();
+                    if (random >= 0.75f)
+                    {
+                        PlayClip(trivia, 4, 26, 0);
+                    }
+                    else if (random >= 0.5f)
+                    {
+                        PlayClip(trivia, 4, 27, 0);
+                    }
+                    else if (random >= 0.25f)
+                    {
+                        PlayClip(trivia, 4, 28, 0);
+                    }
+                    else
+                    {
+                        PlayClip(trivia, 4, 19, 0);
+                    }
+                }
+            }
+            else if (IsClip(trivia, 4, 26))
+            {
+                if (GetFlags(trivia, 4) == 1)
+                {
+                    random = Random();
+                    if (random >= 0.75f)
+                    {
+                        PlayClip(trivia, 4, 27, 0);
+                    }
+                    else if (random >= 0.5f)
+                    {
+                        PlayClip(trivia, 4, 28, 0);
+                    }
+                    else if (random >= 0.25f)
+                    {
+                        PlayClip(trivia, 4, 19, 0);
+                    }
+                    else
+                    {
+                        PlayClip(trivia, 4, 20, 0);
+                    }
+                }
+            }
+            else if (IsClip(trivia, 4, 27))
+            {
+                if (GetFlags(trivia, 4) == 1)
+                {
+                    random = Random();
+                    if (random >= 0.75f)
+                    {
+                        PlayClip(trivia, 4, 28, 0);
+                    }
+                    else if (random >= 0.5f)
+                    {
+                        PlayClip(trivia, 4, 19, 0);
+                    }
+                    else if (random >= 0.25f)
+                    {
+                        PlayClip(trivia, 4, 20, 0);
+                    }
+                    else
+                    {
+                        PlayClip(trivia, 4, 21, 0);
+                    }
+                }
+            }
+            else if (IsClip(trivia, 4, 28))
+            {
+                if (GetFlags(trivia, 4) == 1)
+                {
+                    PlayClip(trivia, 4, 19, 0);
+                }
+            }
+            else
+            {
+                PlayClip(trivia, 4, 19, 1);
+            }
+            break;
+        case 0x6C:
+            PlayClip(trivia, 4, 29, 1);
+            break;
+        case 0x6D:
+            PlayClip(trivia, 4, 30, 1);
+            break;
+        case 0x6E:
+            PlayClip(trivia, 4, 31, 1);
+            break;
+    }
+    for (i = 0; i < func_80045E4C(); i++)
+    {
+        switch (trivia->unk13F88[i])
+        {
+            case 0:
+                PlayClip(trivia, i, 6, 1);
+                break;
+            case 1:
+                if (IsClip(trivia, i, 0))
+                {
+                    if (GetFlags(trivia, i) == 1)
+                    {
+                        if (trivia->unk13F98[i] != 0)
+                        {
+                            if (trivia->unk13F98[i] == 1)
+                            {
+                                SetPose(trivia, i, 0, 0);
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    PlayClip(trivia, i, 0, 0);
+                }
+                break;
+            case 2:
+                if (IsClip(trivia, i, 2))
+                {
+                    if (GetFlags(trivia, i) == 1)
+                    {
+                        if (trivia->unk13F98[i] == 0)
+                        {
+                            PlayClip(trivia, i, 3, 0);
+                        }
+                        else if (trivia->unk13F98[i] == 1)
+                        {
+                            SetPose(trivia, i, 0, 0);
+                        }
+                    }
+                }
+                else if (IsClip(trivia, i, 3))
+                {
+                    if (GetFlags(trivia, i) == 1)
+                    {
+                        if (trivia->unk13F98[i] == 0)
+                        {
+                            PlayClip(trivia, i, 4, 0);
+                        }
+                        else if (trivia->unk13F98[i] == 1)
+                        {
+                            SetPose(trivia, i, 0, 0);
+                        }
+                    }
+                }
+                else if (IsClip(trivia, i, 4))
+                {
+                    if (GetFlags(trivia, i) == 1)
+                    {
+                        if (trivia->unk13F98[i] == 0)
+                        {
+                            PlayClip(trivia, i, 2, 0);
+                        }
+                        else if (trivia->unk13F98[i] == 1)
+                        {
+                            SetPose(trivia, i, 0, 0);
+                        }
+                    }
+                }
+                else
+                {
+                    PlayClip(trivia, i, 2, 0);
+                }
+                break;
+            case 3:
+                if (IsClip(trivia, i, 5))
+                {
+                    if (GetFlags(trivia, i) == 1)
+                    {
+                        if (trivia->unk13F98[i] == 0)
+                        {
+                            PlayClip(trivia, i, 5, 0);
+                        }
+                        else if (trivia->unk13F98[i] == 1)
+                        {
+                            SetPose(trivia, i, 0, 0);
+                        }
+                    }
+                }
+                else
+                {
+                    PlayClip(trivia, i, 5, 0);
+                }
+                break;
+            case 4:
+                if (IsClip(trivia, i, 7))
+                {
+                    if (GetFlags(trivia, i) == 1)
+                    {
+                        if (trivia->unk13F98[i] == 0)
+                        {
+                            PlayClip(trivia, i, 8, 0);
+                        }
+                        else if (trivia->unk13F98[i] == 1)
+                        {
+                            SetPose(trivia, i, 0, 0);
+                        }
+                    }
+                }
+                else if (IsClip(trivia, i, 8))
+                {
+                    if (GetFlags(trivia, i) == 1)
+                    {
+                        if (trivia->unk13F98[i] == 0)
+                        {
+                            PlayClip(trivia, i, 9, 0);
+                        }
+                        else if (trivia->unk13F98[i] == 1)
+                        {
+                            SetPose(trivia, i, 0, 0);
+                        }
+                    }
+                }
+                else if (IsClip(trivia, i, 9))
+                {
+                    if (GetFlags(trivia, i) == 1)
+                    {
+                        if (trivia->unk13F98[i] == 0)
+                        {
+                            PlayClip(trivia, i, 7, 0);
+                        }
+                        else if (trivia->unk13F98[i] == 1)
+                        {
+                            SetPose(trivia, i, 0, 0);
+                        }
+                    }
+                }
+                else
+                {
+                    PlayClip(trivia, i, 7, 0);
+                }
+                break;
+            case 6:
+                PlayClip(trivia, i, 15, 1);
+                break;
+            case 5:
+                PlayClip(trivia, i, 14, 1);
+                break;
+            case 8:
+                if (IsClip(trivia, i, 17))
+                {
+                    if (GetFlags(trivia, i) == 1)
+                    {
+                        if (trivia->unk13F98[i] == 0)
+                        {
+                            PlayClip(trivia, i, 17, 0);
+                        }
+                        else if (trivia->unk13F98[i] == 1)
+                        {
+                            SetPose(trivia, i, 0, 0);
+                        }
+                    }
+                }
+                else
+                {
+                    PlayClip(trivia, i, 17, 0);
+                }
+                break;
+            case 7:
+                if (IsClip(trivia, i, 16))
+                {
+                    if (GetFlags(trivia, i) == 1)
+                    {
+                        if (trivia->unk13F98[i] == 0)
+                        {
+                            PlayClip(trivia, i, 16, 0);
+                        }
+                        else if (trivia->unk13F98[i] == 1)
+                        {
+                            SetPose(trivia, i, 0, 0);
+                        }
+                    }
+                }
+                else
+                {
+                    PlayClip(trivia, i, 16, 0);
+                }
+                break;
+            case 9:
+                if (!IsClip(trivia, i, 20) && !IsClip(trivia, i, 21))
+                {
+                    if (Random() >= 0.5f)
+                    {
+                        PlayClip(trivia, i, 21, 1);
+                    }
+                    else
+                    {
+                        PlayClip(trivia, i, 20, 1);
+                    }
+                }
+                break;
+            case 10:
+                PlayClip(trivia, i, 22, 1);
+                break;
+            case 11:
+                if (!IsClip(trivia, i, 11) && !IsClip(trivia, i, 12))
+                {
+                    if (Random() >= 0.5f)
+                    {
+                        PlayClip(trivia, i, 12, 1);
+                    }
+                    else
+                    {
+                        PlayClip(trivia, i, 11, 1);
+                    }
+                }
+                break;
+            case 12:
+                if (IsClip(trivia, i, 10))
+                {
+                    if (GetFlags(trivia, i) == 1)
+                    {
+                        if (trivia->unk13F98[i] == 0)
+                        {
+                            PlayClip(trivia, i, 10, 0);
+                        }
+                        else if (trivia->unk13F98[i] == 1)
+                        {
+                            SetPose(trivia, i, 0, 0);
+                        }
+                    }
+                }
+                else
+                {
+                    PlayClip(trivia, i, 10, 0);
+                }
+                break;
+            case 13:
+                PlayClip(trivia, i, 18, 1);
+                break;
+            case 14:
+                if (IsClip(trivia, i, 23))
+                {
+                    if (GetFlags(trivia, i) == 1)
+                    {
+                        if (trivia->unk13F98[i] == 0)
+                        {
+                            PlayClip(trivia, i, 19, 0);
+                        }
+                        else
+                        {
+                            PlayClip(trivia, i, 6, 0);
+                        }
+                    }
+                }
+                else
+                {
+                    PlayClip(trivia, i, 19, 0);
+                }
+                break;
+            case 15:
+                if (IsClip(trivia, i, 23))
+                {
+                    if (GetFlags(trivia, i) == 1)
+                    {
+                        PlayClip(trivia, i, 24, 1);
+                    }
+                }
+                else if (!IsClip(trivia, i, 24))
+                {
+                    PlayClip(trivia, i, 23, 0);
+                }
+                break;
+            case 16:
+                PlayClip(trivia, i, 25, 0);
+                break;
+        }
+        trivia->unk1407C[i] = !(func_80018740(trivia->characters[i].movie) & 1);
+    }
+}
 
 s32 func_80031FC0(Trivia *trivia, s32 event)
 {

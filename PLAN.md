@@ -448,6 +448,8 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 | `queue` | Waiting events, sorted by time |
 | `geometry` | Matrices for the geometry chip, lists of things to draw, start of the program, small letters |
 | `vram` | Use of the video memory: a map of its free squares, palettes shared by pictures |
+| `assert` | Messages of the errors that stop the program |
+| `paint` | Points, lines, triangles, pictures and shaded areas, straight into the drawing list |
 | `files` | Reading of files from the disc through a queue of requests, with interrupts |
 | `maths` | Logarithm, sines, angles, vectors, and 4x4 matrices with the position in the last row |
 

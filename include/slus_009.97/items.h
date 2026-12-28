@@ -85,6 +85,55 @@ typedef struct
     /* 0x04 */ ShadeCorner corners[4];
 } ShadeItem; /* size 0x24 */
 
+typedef struct
+{
+    /* 0x00 */ Link link;
+    /* 0x04 */ ShadeCorner corners[3];
+} ShadeTriangleItem; /* size 0x1C */
+
+typedef struct
+{
+    /* 0x00 */ Link link;
+    /* 0x04 */ ShadeCorner corners[2];
+} ShadeLineItem; /* size 0x14 */
+
+typedef struct
+{
+    /* 0x00 */ Link link;
+    /* 0x04 */ u8 red;
+    /* 0x05 */ u8 green;
+    /* 0x06 */ u8 blue;
+    /* 0x07 */ u8 code;
+    /* 0x08 */ s16 x0;
+    /* 0x0A */ s16 y0;
+    /* 0x0C */ s16 x1;
+    /* 0x0E */ s16 y1;
+} LineItem; /* size 0x10 */
+
+typedef struct
+{
+    /* 0x00 */ Link link;
+    /* 0x04 */ u8 red;
+    /* 0x05 */ u8 green;
+    /* 0x06 */ u8 blue;
+    /* 0x07 */ u8 code;
+    /* 0x08 */ s16 x0;
+    /* 0x0A */ s16 y0;
+    /* 0x0C */ u8 u0;
+    /* 0x0D */ u8 v0;
+    /* 0x0E */ u16 palette;
+    /* 0x10 */ s16 x1;
+    /* 0x12 */ s16 y1;
+    /* 0x14 */ u8 u1;
+    /* 0x15 */ u8 v1;
+    /* 0x16 */ u16 page;
+    /* 0x18 */ s16 x2;
+    /* 0x1A */ s16 y2;
+    /* 0x1C */ u8 u2;
+    /* 0x1D */ u8 v2;
+    /* 0x1E */ u16 pad1E;
+} PictureTriangleItem; /* size 0x20 */
+
 /* Mixes an item with what is behind it */
 #define SET_BLEND(item, on) \
     ((on) ? ((item)->code |= 2) : ((item)->code &= ~2))

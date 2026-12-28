@@ -96,12 +96,28 @@ typedef struct Anim
     /* 0x0C */ struct Anim *next;
 } Anim;
 
+/* Color with its brightness on top */
+typedef union
+{
+    u32 word;
+    struct
+    {
+        u8 blue;
+        u8 green;
+        u8 red;
+        u8 brightness;
+    } part;
+} Color;
+
 /* Corner of an actor that is drawn as a polygon */
 typedef struct
 {
     /* 0x0 */ s16 x;
     /* 0x2 */ s16 y;
-    /* 0x4 */ char pad4[0xC];
+    /* 0x4 */ s16 z;
+    /* 0x6 */ s16 u; /* place in the picture, up to 0x7FFF */
+    /* 0x8 */ s16 v;
+    /* 0xC */ Color color;
 } Corner; /* size 0x10 */
 
 typedef struct

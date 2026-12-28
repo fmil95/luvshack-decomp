@@ -207,7 +207,8 @@ segments:
       - [0x56F74, asm, psyq/libcd/s_021]
       - [0x56F94, asm, psyq/libcd/bios_2]
       - [0x57094, asm, psyq/libcd/type_1]
-      - [0x571D4, asm]
+      - [0x571D4, c, assert]
+      - [0x5764C, c, paint]
       - [0x58F00, asm, psyq/libgpu/p17]
       - [0x58F20, asm, psyq/libgpu/p18]
       - [0x58F40, asm, psyq/libgte/mtx_004]
@@ -293,7 +294,7 @@ segments:
       - { start: 0x6FB80, type: rodata, name: psyq/6FB80, linker_section_order: .data }  # jump tables
       - [0x6FB94, data, psyq/6FB94]
       - [0x6FC30, data]
-      - { start: 0x6FDC0, type: rodata, linker_section_order: .data }  # jump tables
+      - { start: 0x6FDC0, type: .rodata, name: assert, linker_section_order: .data }  # jump tables
       - [0x6FDD8, data]
       - [0x6FE10, data, psyq/6FE10]
       - { start: 0x6FF10, type: .rodata, name: texture, linker_section_order: .data }  # jump tables

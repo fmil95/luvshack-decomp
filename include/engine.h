@@ -516,9 +516,9 @@ f32 func_800170A4(Point *, Point *);    /* dot product */
 f32 func_80017144(Point *);             /* length */
 void func_80018474(ShapeSet *);
 void func_800185A8(ShapeSet *);
-void func_800185EC(ShapeSet *, s32, s32 *); /* add images */
+void func_800185EC(ShapeSet *, u16, s32 *); /* add images */
 Movie *func_800186D0(Node *, s32, ShapeSet *);
-void func_80018778(Movie *, Shape *, f32, s16 *, s32, s32, s32); /* play */
+void func_80018778(Movie *, Shape *, f32, s16 *, u16, s32, s32); /* play */
 s32 func_80018754(Movie *);              /* 1 if it has ended since the last call */
 void func_80018954(Movie *, Mouth *, s32, s32, s32); /* move the mouth */
 void func_80018A80(ShapeSet *, Mouth *); /* add images */

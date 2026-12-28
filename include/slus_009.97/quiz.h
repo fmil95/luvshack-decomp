@@ -18,8 +18,9 @@ typedef struct
     /* 0x00 */ Shape *shapes;
     /* 0x04 */ f32 period;
     /* 0x08 */ s16 *order;
-    /* 0x0C */ u16 count;
-    /* 0x10 */ s32 unk10[2];
+    /* 0x0C */ s32 count;
+    /* 0x10 */ s32 imageCount;
+    /* 0x14 */ s32 *images;
 } Clip; /* size 0x18 */
 
 typedef struct

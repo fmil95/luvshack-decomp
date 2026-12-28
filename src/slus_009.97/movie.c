@@ -230,7 +230,7 @@ void func_800185A8(ShapeSet *set)
     }
 }
 
-void func_800185EC(ShapeSet *set, s32 count, s32 *ids)
+void func_800185EC(ShapeSet *set, u16 count, s32 *ids)
 {
     u16 n = count;
     u32 i;
@@ -283,7 +283,7 @@ static inline void Play(Movie *movie, Shape *frames, f32 speed, s16 *ends, u16 f
     state->cues = NULL;
 }
 
-void func_80018778(Movie *movie, Shape *frames, f32 speed, s16 *ends, s32 frameCount, s32 once, s32 moved)
+void func_80018778(Movie *movie, Shape *frames, f32 speed, s16 *ends, u16 frameCount, s32 once, s32 moved)
 {
     Play(movie, frames, speed, ends, frameCount, once, moved);
 }

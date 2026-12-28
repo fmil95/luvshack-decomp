@@ -423,8 +423,45 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 
 ## Next step
 
-The main executable, or the 25 open functions of the overlays. All of them have C that does the same, after their
-`INCLUDE_ASM`:
+**The main executable** (started 27 December). `src/slus_009.97/` holds the finished parts; the rest is still one
+`asm` entry after another in `config/splat/slus_009.97.yaml`. Files so far, each with a header in `include/slus_009.97/`:
+
+| Files | What they do |
+|---|---|
+| `frame`, `path`, `box`, `timer`, `actor`, `body`, `world`, `view`, `point` | Moving figures: frames, animations, paths, physics |
+| `movie`, `sound` | Movie playback calls and sound calls that the overlays use |
+| `movement`, `nopad`, `timeout`, `run` | Screens inside the executable, and the main loop that loads an overlay and runs it |
+| `topics`, `game` | Questions by topic; scores, lives, players and settings |
+| `text` | Random numbers, strings, memory, printing, file calls |
+| `node`, `image`, `events`, `input` | Tree of screen elements, their pictures and fonts, events, controllers |
+| `pause` | Pause screen: split off, still assembly |
+
+Open functions, with equivalent C after their `INCLUDE_ASM`: `func_8001B838` (sound), `func_80071BFC` (node, swaps two
+list entries), `func_800421D8` (run, main loop: two registers), `func_8005BA18` (text, checksum).
+
+Facts about the executable:
+
+- **No game function is handwritten assembly.** All 1,275 functions outside the Sony libraries were scanned for
+  trapping arithmetic, coprocessor instructions, `k0`/`k1`/`gp`, unsaved registers, missing returns and unfilled delay
+  slots. The one odd case is `func_8006D0EC`, the entry of the game: C that fills a new stack with 0xAA and sets `sp`
+  and `fp` with inline assembly. So nothing had to go to `src/` as a `.s` file.
+- 0x80051B10 to 0x80057E00 is a maths library compiled from C (arc sine, square root, cosine and so on). It is not
+  from PsyQ. Find out which library it is before writing any of it.
+- It is compiled with `-O2`, like the overlays. `-O3` gives the right inlining but moves functions to the end of the file.
+- Many public functions are thin: they take `s32` and call a `static inline` helper that takes `s16` or `u16`. The
+  overlays only match with the `s32` prototypes.
+- Functions that give a position return a `Point` by value.
+- Loops that end with a plain jump to the start come from inline functions that call themselves (see `Root` in `node.c`).
+- A test written `if (x >= 0) { return ...; } return -1;` and its opposite differ. Try both.
+- The time step is `1.0f / (1000.0f / 60.0f)`, which is not the same float as `0.06f`.
+- The sound mixer (0x8001AEEC to 0x8001B78C) and the video setup (0x8005E6A0 to 0x8005E88C) use structs of the PsyQ
+  headers, so they wait for a local SDK.
+- Constants of the finished files stay in `asm/` as data unless the file has its own `.rodata` entry in the config. A
+  file with an open function that has a jump table cannot have one yet.
+
+Most of the remaining code is in large functions: 0x8001BB90 to 0x80032DE4 has 25 with 23,701 instructions.
+
+**The overlays** have 25 open functions. All of them have C that does the same, after their `INCLUDE_ASM`:
 
 | Overlay | Functions |
 |---|---|

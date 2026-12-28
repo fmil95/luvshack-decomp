@@ -3,7 +3,7 @@
 
 #include "engine.h"
 
-#include "slus_009.97/game.h"
+#include "slus_009.97/events.h"
 #include "slus_009.97/sound.h"
 #include "slus_009.97/world.h"
 
@@ -36,7 +36,7 @@ void func_8001769C(void);
 void func_80017BA0(void);
 void func_80017C44(void);
 void func_80018B80(void);
-void func_80018C6C(void);
+s32 func_80018C6C(s32, s32, s32, s32);
 void func_8001B3E4(SoundSystem *);
 void func_8001B64C(char *);
 s32 func_800445B8(void);
@@ -49,15 +49,9 @@ void func_8005E264(void);
 void func_8005E80C(void);
 void func_80072798(char *);
 void func_800739E8(void);
-void func_80074104(void);
-s32 func_80074144(void);
 void func_80075B48(s32, EventFunc (*)(s32));
-void func_80075E34(s32, s32, s32, s32, s32);
 void func_80075FB4(s32, void (*)(void), void (*)(void), s32);
 void func_80076C44(void);
-void func_80076E40(void);
-void func_80076F24(void (*)(void));
-s32 func_800771FC(void);
 
 extern void *D_8004644C; /* where the overlays go */
 extern char D_8007DDAC;

@@ -16,6 +16,156 @@ static inline DrawFunc FindDrawFunc(s32 layer)
     return NULL;
 }
 
+void func_80076E40(void)
+{
+    s32 first = D_80111718->first;
+
+    while (D_80111718->current >= first)
+    {
+        D_80111718->unk530 = 1;
+        func_80076B38();
+    }
+    if (D_80111718->handler != NULL)
+    {
+        D_80111718->handler(0xE05, 0, 0, 0);
+    }
+    func_80059B40(D_80111718->screens);
+    func_80059B40(D_80111718);
+    D_80111718 = NULL;
+    func_80078088();
+    func_80072058();
+    func_800745D8();
+}
+
+void func_80076F24(s32 (*handler)(s32, s32, s32, s32))
+{
+    D_80111718->handler = handler;
+    if (handler != NULL)
+    {
+        handler(0xE04, 0, 0, 0);
+    }
+}
+
+void func_80076F64(s32 on)
+{
+    if (on)
+    {
+        D_80111718->flags |= 1;
+    }
+    else
+    {
+        D_80111718->flags &= ~1;
+    }
+}
+
+void func_80076FA8(s32 value)
+{
+    D_8011172C = value;
+}
+
+void func_80076FB4(void)
+{
+    D_80111718->stop = 1;
+}
+
+void func_80076FC8(s32 id, NodeFunc handler)
+{
+    ((Button *)func_80075D14(id))->handler = handler;
+}
+
+void func_80076FF0(s32 layer, s32 replace, NodeFunc handler)
+{
+    s32 found = -1;
+    Drawer *drawer = D_80111718->drawers;
+    s32 i;
+
+    for (i = 0; i < 64; i++, drawer++)
+    {
+        if (drawer->layer == layer)
+        {
+            found = i;
+            break;
+        }
+    }
+    drawer = &D_80111718->drawers[found];
+    if (replace == 1)
+    {
+        drawer->handler = handler;
+        drawer->ownHandler = NULL;
+    }
+    else
+    {
+        drawer->ownHandler = handler;
+    }
+}
+
+NodeFunc func_80077074(s32 layer)
+{
+    Drawer *drawer = D_80111718->drawers;
+    s32 i;
+
+    for (i = 0; i < 64; i++, drawer++)
+    {
+        if (drawer->layer == layer)
+        {
+            if (drawer->ownHandler != NULL)
+            {
+                return drawer->ownHandler;
+            }
+            return drawer->handler;
+        }
+    }
+    return NULL;
+}
+
+s32 func_800770CC(s32 layer)
+{
+    Drawer *drawer = D_80111718->drawers;
+    s32 i;
+
+    for (i = 0; i < 64; i++, drawer++)
+    {
+        if (drawer->layer == layer)
+        {
+            return drawer->unk10;
+        }
+    }
+    return 0;
+}
+
+void func_8007710C(s32 layer, s32 value)
+{
+    Drawer *drawer = D_80111718->drawers;
+    s32 i;
+
+    for (i = 0; i < 64; i++, drawer++)
+    {
+        if (drawer->layer == layer)
+        {
+            drawer->unk10 = value;
+        }
+    }
+}
+
+void func_80077144(void)
+{
+    if (D_80111718->current > 0)
+    {
+        func_800760B4(func_8007723C(0));
+    }
+}
+
+s32 func_80077184(Node *node, s32 type, s32 arg2, s32 arg3, s32 arg4)
+{
+    NodeFunc handler = func_80077074(node->layer);
+
+    if (handler != NULL)
+    {
+        return handler(node, type, arg2, arg3, arg4);
+    }
+    return 0;
+}
+
 s32 func_800771FC(void)
 {
     if (D_80111718->current >= 0)
@@ -43,7 +193,7 @@ s32 func_80077284(void)
 
 s32 func_8007729C(void)
 {
-    return D_80111718->unk528[0];
+    return D_80111718->unk528;
 }
 
 void func_800772B4(s32 id)
@@ -167,7 +317,7 @@ void func_800776D0(Node *node, s32 type, s32 arg2, s32 arg3, s32 arg4, s32 depth
     {
         return;
     }
-    stop = &D_80111718->unk520;
+    stop = &D_80111718->stop;
     old = *stop;
     *stop = 0;
     if (node->next != NULL)

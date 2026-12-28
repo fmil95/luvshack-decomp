@@ -18,10 +18,24 @@ typedef struct
 void *func_80059D14(void *, s32, char *, s32); /* realloc */
 Node *func_80075D14(s32);
 void func_80075E34(s32, s32, s32, s32, s32);
-s32 func_80077074(s32);
+void func_80072058(void);
+void func_80078088(void);
+void func_80076B38(void);
 
 extern char D_8007F998;
+extern s32 D_8011172C;
 
+void func_80076E40(void);
+void func_80076F24(s32 (*)(s32, s32, s32, s32));
+void func_80076F64(s32);
+void func_80076FA8(s32);
+void func_80076FC8(s32, NodeFunc);
+void func_80076FF0(s32, s32, NodeFunc);
+NodeFunc func_80077074(s32);
+s32 func_800770CC(s32);
+void func_8007710C(s32, s32);
+void func_80077144(void);
+s32 func_80077184(Node *, s32, s32, s32, s32);
 s32 func_800771FC(void);
 s32 func_8007723C(s32);
 s32 func_80077284(void);

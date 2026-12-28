@@ -16,6 +16,8 @@ typedef struct NodeBase
 } NodeBase; /* size 0x2C */
 
 /* Node that shows one of several others */
+typedef s32 (*NodeFunc)(Node *, s32, s32, s32, s32);
+
 typedef struct Button
 {
     /* 0x00 */ struct Button *parent;
@@ -30,7 +32,8 @@ typedef struct Button
     /* 0x30 */ Node *unk30; /* shown with flag 0x40 */
     /* 0x34 */ Node *unk34; /* shown with flag 0x100 */
     /* 0x38 */ Node *unk38;
-    /* 0x3C */ char pad3C[8];
+    /* 0x3C */ s32 unk3C;
+    /* 0x40 */ NodeFunc handler;
     /* 0x44 */ Node *unk44;
 } Button;
 

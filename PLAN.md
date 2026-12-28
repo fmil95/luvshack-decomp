@@ -430,11 +430,13 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 |---|---|
 | `frame`, `path`, `box`, `timer`, `actor`, `body`, `world`, `view`, `point` | Moving figures: frames, animations, paths, physics |
 | `movie`, `sound` | Movie playback calls and sound calls that the overlays use |
-| `movement`, `nopad`, `timeout`, `run` | Screens inside the executable, and the main loop that loads an overlay and runs it |
+| `start`, `run`, `clock`, `profile`, `memory` | Start of the program, main loop that loads an overlay and runs it, timing, heap |
+| `legal`, `acclaim`, `comedy`, `movement`, `nopad`, `timeout` | Screens inside the executable |
+| `quiz` | Small functions of the question screen; its large ones come right before, from 0x80032DE4 |
 | `topics`, `game` | Questions by topic; scores, lives, players and settings |
 | `text` | Random numbers, strings, memory, printing, file calls |
-| `node`, `image`, `events`, `input` | Tree of screen elements, their pictures and fonts, events, controllers |
-| `pause` | Pause screen: split off, still assembly |
+| `node`, `image`, `texture`, `grid`, `screens`, `events`, `input` | Tree of screen elements, pictures and fonts, tables, events, controllers |
+| `pause` | Pause screen and its pictures |
 
 Open functions, with equivalent C after their `INCLUDE_ASM`: `func_8001B838` (sound), `func_80071BFC` (node, swaps two
 list entries), `func_800421D8` (run, main loop: two registers), `func_8005BA18` (text, checksum).
@@ -458,6 +460,13 @@ Facts about the executable:
   headers, so they wait for a local SDK.
 - Constants of the finished files stay in `asm/` as data unless the file has its own `.rodata` entry in the config. A
   file with an open function that has a jump table cannot have one yet.
+
+- Local arrays and rectangles take four times the space that they need (`s16 numbers[32]` for 4 players, `Area area[4]`
+  for one). When only the stack size differs, try that first.
+
+Blocks with small functions that are still open: 0x800586E0 to 0x80059B34 (rest of the heap), 0x8005A01C to 0x8005B224,
+0x800447AC to 0x80044FD4, 0x80032DE4 to 0x800343A0, 0x80074978 to 0x80075B48, 0x800760B4 to 0x80076E40, 0x8006C6B4 to
+0x8006D46C, 0x8006E3B4 to 0x8006FD8C, 0x80077864 to 0x80077F1C, 0x80015CC0 to 0x80016EC4.
 
 Most of the remaining code is in large functions: 0x8001BB90 to 0x80032DE4 has 25 with 23,701 instructions.
 

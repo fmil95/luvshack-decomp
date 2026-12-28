@@ -60,7 +60,9 @@ typedef struct
     /* 0x1C */ char pad1C[0x10];
     /* 0x2C */ u8 dimmed;
     /* 0x2D */ u8 font;
-    /* 0x2E */ char pad2E[0xA];
+    /* 0x2E */ u8 dimmed2; /* the same while it is selected */
+    /* 0x2F */ u8 font2;
+    /* 0x30 */ char pad30[8];
     /* 0x38 */ char *text;
 } TextNode;
 

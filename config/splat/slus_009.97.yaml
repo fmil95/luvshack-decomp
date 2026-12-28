@@ -230,7 +230,7 @@ segments:
       - [0x67640, c, events]
       - [0x68064, asm]
       - [0x6871C, c, input]
-      - [0x688C0, asm]
+      - [0x688C0, c, grid]
       - { start: 0x695A4, type: .rodata, name: actor, linker_section_order: .data }  # jump tables
       - [0x695B8, data]
       - { start: 0x6E1C0, type: rodata, linker_section_order: .data }  # jump tables

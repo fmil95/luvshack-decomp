@@ -526,7 +526,7 @@ s32 func_8001B7D4(s32);
 void func_8001B814(void);
 s32 func_8001B838(s16, s32);
 void func_8001B8C0(s32, f32);
-void func_8001B8FC(s32);
+void func_8001B8FC(s16);
 s32 func_8001B970(s16);
 void func_8001B9B4(void);
 s32 func_8001BA20(s16);

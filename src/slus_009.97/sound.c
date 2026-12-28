@@ -76,7 +76,7 @@ void func_8001B8C0(s32 sound, f32 volume)
     SetVolume(&D_800E15A0, sound, volume);
 }
 
-void func_8001B8FC(s32 sound)
+void func_8001B8FC(s16 sound)
 {
     Pause(&D_800E15A0, sound);
 }

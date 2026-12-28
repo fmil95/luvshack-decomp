@@ -52,7 +52,8 @@ segments:
       - [0x8444, c, movie]
       - [0x94A4, c, mixer]
       - [0xBF8C, c, sound]
-      - [0xC390, asm]
+      - [0xC390, c, trivia]
+      - [0x24FA8, asm]
       - [0x2E020, c, quiz]
       - [0x2EE44, c, legal]
       - [0x2F1B4, c, television]
@@ -257,7 +258,8 @@ segments:
       - [0x6E2CC, data]
       - { start: 0x6E2D0, type: rodata, linker_section_order: .data }  # jump tables
       - [0x6E300, data]
-      - { start: 0x6E338, type: rodata, linker_section_order: .data }  # jump tables
+      - { start: 0x6E338, type: .rodata, name: trivia, linker_section_order: .data }  # jump tables
+      - { start: 0x6E350, type: rodata, linker_section_order: .data }  # jump tables
       - [0x6E37C, data]
       - { start: 0x6E380, type: rodata, linker_section_order: .data }  # jump tables
       - [0x6E3C4, data]

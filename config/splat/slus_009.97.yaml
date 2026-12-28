@@ -52,6 +52,8 @@ segments:
       - [0x9380, asm]
       - [0xBF8C, c, sound]
       - [0xC390, asm]
+      - [0x2E3A4, c, quiz]
+      - [0x2EB9C, asm]
       - [0x31BF0, c, movement]
       - [0x320D0, c, nopad]
       - [0x32438, c, timeout]

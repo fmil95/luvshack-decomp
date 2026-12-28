@@ -190,7 +190,7 @@ void func_80045CE8(s16 player, s32 value)
     D_801052C8[player] = value;
 }
 
-s32 func_80045D04(s32 player)
+s32 func_80045D04(s16 player)
 {
     s16 index = player;
 

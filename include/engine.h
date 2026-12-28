@@ -420,8 +420,8 @@ void func_80013220(Actor *, Anim *, s32);
 void func_80013254(Actor *);             /* stop the animation */
 void func_8001326C(Actor *, Anim *);     /* animation to play next */
 Anim *func_80013288(Actor *);            /* current animation */
-s32 func_80013294(Actor *);              /* current image number */
-void func_800132A0(Actor *, s32);        /* show an image of the animation */
+s16 func_80013294(Actor *);              /* current image number */
+void func_800132A0(Actor *, s16);        /* show an image of the animation */
 AnimFrame *func_800132F0(Actor *);       /* current image */
 void func_80013350(Actor *, s16);        /* layer */
 s16 func_80013358(Actor *);              /* layer */
@@ -578,7 +578,7 @@ void func_80045D24(s16, s32); /* add to the lives */
 s32 func_80045C78(s16);                  /* points won in the last minigame */
 void func_80045C98(s16, s32);            /* add to the score */
 void func_80045CE8(s16, s32);            /* set the score */
-s32 func_80045D04(s32); /* player's score */
+s32 func_80045D04(s16); /* player's score */
 void func_80045D4C(s16, s32);
 s32 func_80045D68(s16); /* lives */
 void func_80045DEC(s32, s32);            /* set the player's character */

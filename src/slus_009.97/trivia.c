@@ -1,5 +1,37 @@
 #include "slus_009.97/trivia.h"
 
+/* Get a sound ready */
+static inline void LoadSound(Trivia *trivia, s32 number, s32 event)
+{
+    trivia->sounds[number].event = event;
+    trivia->sounds[number].sound = func_8001B7D4(event);
+}
+
+static inline void ShowProp(Trivia *trivia, s32 id, s32 shown)
+{
+    func_800134BC(&trivia->props[func_80033C5C(trivia, id)].actor, shown);
+}
+
+static inline Actor *GetActor(Trivia *trivia, s32 id)
+{
+    return &trivia->props[func_80033C5C(trivia, id)].actor;
+}
+
+static inline void ShowNode(Node *root, s32 id, s32 shown)
+{
+    func_80071584(func_80071748(root, id), shown);
+}
+
+static inline void PlayClip(Trivia *trivia, s32 character, s32 clip, s32 once)
+{
+    if (func_800187FC(trivia->characters[character].movie) != trivia->clips[character][clip].order)
+    {
+        func_80018778(trivia->characters[character].movie, trivia->clips[character][clip].shapes,
+                      trivia->clips[character][clip].period, trivia->clips[character][clip].order,
+                      trivia->clips[character][clip].count, once != 1, 1);
+    }
+}
+
 /* Play the sound of some event */
 static inline s32 PlaySound(Trivia *trivia, s32 event, s32 loop)
 {
@@ -187,11 +219,1448 @@ static inline void AskQuestion(Trivia *trivia)
     second = func_800452F0(func_80045124(), 1);
     third = func_800452F0(func_80045124(), 2);
     fourth = func_800452F0(func_80045124(), 3);
-    func_80033F3C(trivia, first, second, third, fourth, D_8007DA18);
+    func_80033F3C(trivia, first, second, third, fourth, "spare");
     trivia->player = -1;
 }
 
-INCLUDE_ASM("asm/slus_009.97/nonmatchings/trivia", func_8001BB90);
+/* Stop the music */
+static inline void StopMusic(Trivia *trivia)
+{
+    if (trivia->music != -1)
+    {
+        func_8001B8FC(trivia->music);
+        trivia->music = -1;
+    }
+}
+
+/* Change the music */
+static inline void PlayMusic(Trivia *trivia, s32 music)
+{
+    if (trivia->music != -1)
+    {
+        func_8001B8FC(trivia->music);
+    }
+    trivia->music = music;
+}
+
+void func_8001BB90(Trivia *trivia, f32 elapsed)
+{
+    s32 i;
+    s32 j;
+    s32 who;
+    s32 last;
+    s32 nextLast;
+    s32 total;
+    s32 average;
+    s32 place;
+    s32 given;
+    s32 bonus;
+    s32 y;
+    char *first;
+    char *second;
+    char *third;
+    char *fourth;
+    Node *root = func_800744A0(1);
+
+    func_80071584(root, 1);
+    func_800234C0(trivia, elapsed);
+    switch (trivia->state)
+    {
+        case 0x1A5:
+            func_80033900(trivia, 1);
+            break;
+        case 0x1A6:
+            func_80033900(trivia, 2);
+            break;
+        case 0x1A7:
+            func_80033900(trivia, 3);
+            break;
+        case 0x1A8:
+            if (trivia->music == -1 || !func_8001B970(trivia->music))
+            {
+                trivia->state = 0x1A7;
+            }
+            break;
+        case 0x1A9:
+            if (trivia->music == -1 || !func_8001B970(trivia->music))
+            {
+                trivia->state = 0x1A5;
+            }
+            break;
+        case 0x1AA:
+            if (trivia->music == -1 || !func_8001B970(trivia->music))
+            {
+                for (j = 0; j < func_80045E4C(); j++)
+                {
+                    if (func_80045E08(func_800342FC(j)) == 1)
+                    {
+                        break;
+                    }
+                }
+                if (j == func_80045E4C())
+                {
+                    trivia->state = 0x1A6;
+                }
+                else
+                {
+                    trivia->state = 0x190;
+                }
+            }
+            break;
+        case 0x1AB:
+        case 0x1AC:
+        case 0x1A1:
+            trivia->state = 0x1A2;
+            break;
+        case 0x1A2:
+            trivia->voice = func_80031FC0(trivia, 0x68E);
+            func_8001B8C0((s16)func_80034140(trivia, 0x728), 0.7f);
+            trivia->state = 0x1A3;
+            break;
+        case 0x1A3:
+            if (!func_8001B970(trivia->voice))
+            {
+                trivia->voice = -1;
+                trivia->state = 0x1A4;
+            }
+            break;
+        case 0x1A4:
+            trivia->state = 0x2C;
+            trivia->chosen = func_80046150();
+            break;
+        case 0x19E:
+            trivia->unk13B90 = 1;
+            trivia->state = 0x19F;
+            func_80045534();
+            break;
+        case 0x19F:
+            func_80044ED4();
+            func_800236B0(trivia, func_80045290(func_80045124()));
+            first = func_800452F0(func_80045124(), 0);
+            second = func_800452F0(func_80045124(), 1);
+            third = func_800452F0(func_80045124(), 2);
+            fourth = func_800452F0(func_80045124(), 3);
+            func_80033F3C(trivia, first, second, third, fourth, "spare");
+            trivia->state = 0x1A0;
+            trivia->textTime = 3.0f;
+            break;
+        case 0x19B:
+            trivia->voice = func_80031FC0(trivia, 0x769);
+            trivia->state = 0x19C;
+            break;
+        case 0x19C:
+            if (!func_8001B970(trivia->voice))
+            {
+                trivia->state = 0x29C;
+                trivia->wait = 0.75f;
+            }
+            break;
+        case 0x29C:
+            trivia->wait -= elapsed;
+            if (trivia->wait <= 0.0f)
+            {
+                trivia->state = 0;
+            }
+            break;
+        case 0x199:
+            func_8001B8C0((s16)func_80034140(trivia, 0x724), 0.7f);
+            trivia->voice = func_80034140(trivia, 0x6C3);
+            trivia->state = 0x19A;
+            break;
+        case 0x19A:
+            if (!func_8001B970(trivia->voice))
+            {
+                who = func_800342FC(trivia->unk140B8);
+                func_80046430(trivia->unk140B8);
+                func_80045EDC();
+                for (i = 0; i < 4; i++)
+                {
+                    func_80045EA0(i, 0);
+                }
+                func_80045EA0(who, 1);
+                func_8004617C(who);
+                func_80046128(1);
+                func_8004610C(5);
+                trivia->voice = -1;
+                func_80046080(12);
+                func_80045B8C(-1);
+                func_80045B54(1);
+                func_80042008();
+                func_80076FB4();
+            }
+            break;
+        case 0x191:
+            if (!func_8001B970(trivia->voice))
+            {
+                trivia->voice = func_80031FC0(trivia, 0x742);
+                trivia->state = 0x192;
+            }
+            break;
+        case 0x192:
+            if (!func_8001B970(trivia->voice))
+            {
+                if (trivia->unk140C0 == 1)
+                {
+                    func_8001B8C0((s16)func_80034140(trivia, 0x724), 0.9f);
+                }
+                else if (trivia->unk140C4 == 1)
+                {
+                    func_8001B8C0((s16)func_80034140(trivia, 0x723), 0.9f);
+                }
+                else
+                {
+                    func_8001B8C0((s16)func_80034140(trivia, 0x728), 0.9f);
+                }
+                trivia->voice = func_80032FD0(trivia, trivia->unk140B8, 0x664);
+                func_8003410C(trivia, trivia->unk140B8, 2, 0);
+                trivia->state = 0x193;
+            }
+            break;
+        case 0x193:
+            if (!func_8001B970(trivia->voice))
+            {
+                trivia->state = 0;
+                for (i = 0; i < 4; i++)
+                {
+                    trivia->out[i] = 0;
+                }
+                func_80046354(0, 0);
+                func_80046354(1, 0);
+                func_80046354(2, 0);
+                func_80046354(3, 0);
+            }
+            break;
+        case 0x194:
+            if (!func_8001B970(trivia->voice))
+            {
+                trivia->voice = func_80031FC0(trivia, 0x732);
+                trivia->state = 0x195;
+            }
+            break;
+        case 0x195:
+            if (!func_8001B970(trivia->voice))
+            {
+                func_8001B8C0((s16)func_80034140(trivia, 0x72C), 0.7f);
+                func_8003410C(trivia, trivia->unk140B8, 4, 0);
+                trivia->voice = func_80032FD0(trivia, trivia->unk140B8, 0x666);
+                if (trivia->unk140C0 == 1)
+                {
+                    func_8003410C(trivia, trivia->player, 3, 0);
+                    trivia->unk140C0 = 0;
+                }
+                for (j = 0; j < func_80045E4C(); j++)
+                {
+                    if (trivia->unk140B8 != j && trivia->out[j] == 0)
+                    {
+                        func_8003410C(trivia, j, 3, 1);
+                    }
+                }
+                trivia->state = 0x196;
+            }
+            break;
+        case 0x196:
+            if (!func_8001B970(trivia->voice))
+            {
+                if (func_80033C7C(1.0f) > 0.5f)
+                {
+                    trivia->state = 0x197;
+                }
+                else
+                {
+                    trivia->state = 0x198;
+                }
+            }
+            break;
+        case 0x197:
+            if (!func_8001B970(trivia->voice))
+            {
+                trivia->state = 0x198;
+            }
+            break;
+        case 0x198:
+            if (trivia->unk140BC == 1)
+            {
+                trivia->unk140A0[3] = 0;
+                trivia->unk140A0[2] = 0;
+                trivia->unk140A0[1] = 0;
+                trivia->unk140A0[0] = 0;
+                trivia->state = 4;
+                trivia->textTime = trivia->unk140D0;
+                ShowProp(trivia, 0x88, 0);
+                ShowProp(trivia, 0x89, 0);
+                ShowProp(trivia, 0x8A, 0);
+                ShowProp(trivia, 0x8B, 0);
+                trivia->unk13B84 = 1;
+                trivia->wait = 6.0f;
+                trivia->unk13B88 = 6.0f;
+                trivia->turns[trivia->unk140B8] = 0;
+                for (j = 0; j < func_80045E4C(); j++)
+                {
+                    if (trivia->unk140B8 != j && trivia->out[j] == 0)
+                    {
+                        trivia->turns[j] = 1;
+                    }
+                }
+                if (trivia->music != -1)
+                {
+                    func_8001B8FC(trivia->music);
+                }
+                trivia->music = func_80034194(trivia, 0x6E5);
+            }
+            else
+            {
+                if (trivia->music != -1)
+                {
+                    func_8001B8FC(trivia->music);
+                }
+                trivia->music = -1;
+                trivia->unk140A0[3] = 0;
+                trivia->unk140A0[2] = 0;
+                trivia->unk140A0[1] = 0;
+                trivia->unk140A0[0] = 0;
+                trivia->state = 6;
+                trivia->unk13B84 = 0;
+                trivia->unk13B88 = 0.1f;
+                for (j = 0; j < func_80045E4C(); j++)
+                {
+                    trivia->turns[j] = 0;
+                }
+            }
+            break;
+        case 0x65:
+            func_800461A8(func_80046198() + 1);
+            trivia->state = 0x66;
+            func_8001B8C0((s16)func_80034140(trivia, 0x728), 0.7f);
+            trivia->wait = 2.0f;
+            break;
+        case 0x66:
+            trivia->wait -= elapsed;
+            if (trivia->wait <= 0.0f)
+            {
+                trivia->state = 0x67;
+                trivia->unk13CC0--;
+                for (i = 0; i < func_80045E4C(); i++)
+                {
+                    func_8003410C(trivia, i, 9, 0);
+                }
+                func_8003410C(trivia, trivia->chosen, 11, 0);
+                func_800344E0(trivia);
+                trivia->speech = func_8001BAF4(0);
+                trivia->unk140F8 = 1.5f;
+                func_8003412C(trivia, 0x6B, 0);
+                ShowProp(trivia, 0x88, 0);
+                ShowProp(trivia, 0x89, 0);
+                ShowProp(trivia, 0x8A, 0);
+                ShowProp(trivia, 0x8B, 0);
+            }
+            break;
+        case 0x67:
+            if (trivia->textTime >= 3.0f)
+            {
+                trivia->state = 0x19D;
+                trivia->wait = 5.0f;
+                trivia->unk13B88 = 5.0f;
+            }
+            break;
+        case 0x19D:
+            if (trivia->textTime >= 3.0f)
+            {
+                if ((trivia->unk140F8 <= 0.0f && trivia->speech == 0) || trivia->speech != 0)
+                {
+                    if (trivia->speech != -1 && !func_8001B970(trivia->speech))
+                    {
+                        trivia->speech = -1;
+                        trivia->wait -= elapsed;
+                    }
+                    else if (trivia->speech == -1)
+                    {
+                        trivia->wait -= elapsed;
+                    }
+                }
+            }
+            trivia->unk13B84 = 1;
+            trivia->unk13B88 = trivia->wait;
+            if (trivia->wait <= 0.1f)
+            {
+                func_80034140(trivia, 0x720);
+                func_80031FC0(trivia, 0x76B);
+                trivia->unk13B88 = 0.1f;
+                trivia->unk13B84 = 0;
+                ShowNode(root, 0x5C, 0);
+                trivia->unk13B90 = 3;
+                trivia->state = 0x18;
+                trivia->wait = 4.0f;
+                func_8003412C(trivia, 0x6B, 0);
+                func_80045CC0(func_800342FC(trivia->chosen), func_800460E0());
+                func_80033C20(trivia, trivia->chosen);
+                func_8005BD0C(trivia->scores[trivia->chosen]->text, "%d",
+                              func_80045D04(func_800342FC(trivia->chosen)));
+            }
+            break;
+        case 0x2C:
+            for (i = 0; i < func_80045E4C(); i++)
+            {
+                if (trivia->out[i] == 0)
+                {
+                    func_8003410C(trivia, i, 9, 0);
+                }
+            }
+            trivia->unk14098 = 0;
+            trivia->unk140C0 = 0;
+            trivia->unk140C4 = 0;
+            trivia->unk140D8 = 0;
+            for (i = 0; i < 4; i++)
+            {
+                trivia->unk14110[i] = 0;
+            }
+            if (func_80045E4C() >= 2)
+            {
+                trivia->unk140C8 = 1;
+            }
+            else
+            {
+                trivia->unk140C8 = 0;
+            }
+            func_80045198();
+            func_80045134();
+            for (i = 0; i < 3; i++)
+            {
+                func_80044AD0();
+            }
+            trivia->topic = func_80033C7C(3.0f);
+            func_80045A90(func_80045080(trivia->topic));
+            if (func_8004616C() < 0)
+            {
+                trivia->state = 0x64;
+                func_80045BC4(func_80045BD0() + 1);
+                switch ((s32)(3.0f / (f32)func_80045BB4() * (f32)func_80045BD0()))
+                {
+                    default:
+                    case 0:
+                    case 1:
+                        func_80045A74(1);
+                        break;
+                    case 2:
+                        func_80045A74(2);
+                        break;
+                    case 3:
+                    case 4:
+                        func_80045A74(3);
+                        break;
+                }
+                break;
+            }
+            switch (func_800337BC(trivia))
+            {
+                case 0:
+                    trivia->state = 0x2D;
+                    break;
+                case 0x1A7:
+                    trivia->state = 0x1A8;
+                    trivia->wait = 5.0f;
+                    switch (trivia->chosen)
+                    {
+                        case 0:
+                            func_8002D6A0(trivia, 1);
+                            break;
+                        case 1:
+                            func_8002D6A0(trivia, 2);
+                            break;
+                        case 2:
+                            func_8002D6A0(trivia, 3);
+                            break;
+                        case 3:
+                            func_8002D6A0(trivia, 4);
+                            break;
+                    }
+                    func_800236B0(trivia, "Double Down!");
+                    trivia->textTime = 3.0f;
+                    PlayMusic(trivia, func_80034140(trivia, 0x6BF));
+                    break;
+                case 0x1A6:
+                    trivia->state = 0x1AA;
+                    trivia->wait = 5.0f;
+                    switch (trivia->chosen)
+                    {
+                        case 0:
+                            func_8002D6A0(trivia, 1);
+                            break;
+                        case 1:
+                            func_8002D6A0(trivia, 2);
+                            break;
+                        case 2:
+                            func_8002D6A0(trivia, 3);
+                            break;
+                        case 3:
+                            func_8002D6A0(trivia, 4);
+                            break;
+                    }
+                    func_800236B0(trivia, "Pressure Round!");
+                    trivia->textTime = 3.0f;
+                    PlayMusic(trivia, func_80034140(trivia, 0x6BD));
+                    break;
+                case 0x1A5:
+                    func_800236B0(trivia, "Wheel of Fortuituousness!");
+                    trivia->state = 0x1A9;
+                    trivia->wait = 5.0f;
+                    trivia->textTime = 3.0f;
+                    switch (trivia->chosen)
+                    {
+                        case 0:
+                            func_8002D6A0(trivia, 1);
+                            break;
+                        case 1:
+                            func_8002D6A0(trivia, 2);
+                            break;
+                        case 2:
+                            func_8002D6A0(trivia, 3);
+                            break;
+                        case 3:
+                            func_8002D6A0(trivia, 4);
+                            break;
+                    }
+                    PlayMusic(trivia, func_80034140(trivia, 0x6C1));
+                    break;
+            }
+            break;
+        case 0x64:
+            if (!func_8001B970(trivia->voice))
+            {
+                func_8001B8C0((s16)func_80034140(trivia, 0x724), 0.7f);
+                trivia->voice = func_80034140(trivia, 0x6C3);
+                trivia->state = 0x132;
+            }
+            break;
+        case 0x132:
+            func_800342FC(trivia->chosen);
+            func_80045EDC();
+            if (!func_8001B970(trivia->voice))
+            {
+                func_80046128(1);
+                func_8004610C(4);
+                trivia->voice = -1;
+                func_80046080(12);
+                func_80045B8C(-1);
+                if (func_80045E4C() >= 2)
+                {
+                    func_80045B54(2);
+                }
+                else
+                {
+                    func_80045B54(1);
+                }
+                func_80042008();
+                func_80076FB4();
+            }
+            break;
+        case 0x2D:
+            if (func_80045E4C() >= 2)
+            {
+                last = 0;
+                j = 0;
+                total = 0;
+                for (i = 0; i < func_80045E4C(); i++)
+                {
+                    total += func_80045D04(i);
+                    if (func_80045D04(func_800342FC(i)) < func_80045D04(func_800342FC(last)))
+                    {
+                        j = last;
+                        last = i;
+                    }
+                    else if (last == j ||
+                             func_80045D04(func_800342FC(i)) < func_80045D04(func_800342FC(j)))
+                    {
+                        j = i;
+                    }
+                }
+                average = total / func_80045E4C();
+                func_80045D04(func_800342FC(last));
+                func_80045D04(func_800342FC(j));
+            }
+            trivia->state = 0x2E;
+            if (trivia->turns[trivia->chosen] != 4)
+            {
+                trivia->turns[trivia->chosen] = 4;
+                trivia->times[trivia->chosen] = 0.1f;
+                for (i = 0; i < func_80045E4C(); i++)
+                {
+                    if (i != trivia->chosen)
+                    {
+                        trivia->turns[i] = 0;
+                        if (trivia->out[i] == 0)
+                        {
+                            func_8003410C(trivia, i, 9, 0);
+                        }
+                    }
+                }
+            }
+            break;
+        case 0x2E:
+            trivia->state = 0x1AD;
+            trivia->wait = 2.5f;
+            func_800236B0(trivia, func_80045258(func_80045080(trivia->topic)));
+            trivia->unk1410C = 1;
+            trivia->textTime = 3.0f;
+            trivia->unk14108 = 0.25f;
+            break;
+        case 0x1AD:
+            trivia->unk14108 -= elapsed;
+            if (trivia->unk14108 <= 0.0f)
+            {
+                func_80034140(trivia, 0x611);
+                if (trivia->unk1410C == 1)
+                {
+                    trivia->unk1410C = 0;
+                }
+                else
+                {
+                    trivia->unk1410C = 1;
+                }
+                trivia->unk14108 = 0.25f;
+                for (i = 0; i < 5; i++)
+                {
+                    func_80071584((Node *)trivia->lines[i], trivia->unk1410C);
+                }
+            }
+            trivia->wait -= elapsed;
+            if (trivia->wait <= 0.0f)
+            {
+                trivia->state = 0x1AE;
+                for (i = 0; i < 5; i++)
+                {
+                    func_80071584((Node *)trivia->lines[i], 1);
+                }
+            }
+            break;
+        case 0x1AE:
+            func_800341E8(trivia);
+            trivia->state = 0;
+            for (j = 0; j < func_80045E4C(); j++)
+            {
+                trivia->turns[j] = 1;
+                trivia->unk13B3C[j] = 0;
+                trivia->times[j] = 0.1f;
+            }
+            trivia->state = 0;
+            trivia->unk13CC0 = 1;
+            break;
+        case 0:
+            func_80046160(func_8004616C() - 1);
+            func_8005BD0C(trivia->round->text, "%d", func_80045BD0() + 1);
+            if (func_80046198() < 3)
+            {
+                func_8005BD0C(trivia->part->text, "%d", func_80046198() + 1);
+            }
+            else
+            {
+                func_8005BD0C(trivia->part->text, "3");
+                func_80046160(-1);
+            }
+            trivia->unk140C4 = 0;
+            trivia->unk140C0 = 0;
+            StopMusic(trivia);
+            if (trivia->voice != -1 || !func_8001B970(trivia->voice))
+            {
+                trivia->voice = -1;
+                if (trivia->unk13CC0 <= 0)
+                {
+                    func_800236B0(trivia, "");
+                    if (func_80045E4C() < 2)
+                    {
+                        trivia->chosen = 0;
+                    }
+                    trivia->state = 0x2C;
+                }
+                else
+                {
+                    func_800461A8(func_80046198() + 1);
+                    trivia->state = 1;
+                    trivia->unk13CC0--;
+                    StopMusic(trivia);
+                    for (i = 0; i < func_80045E4C(); i++)
+                    {
+                        if (trivia->out[i] != 1)
+                        {
+                            func_8003410C(trivia, i, 0, 0);
+                        }
+                    }
+                    trivia->speech = func_8001BAF4(0);
+                    trivia->unk140F8 = 1.5f;
+                    func_800344E0(trivia);
+                    func_8003412C(trivia, 0x6B, 0);
+                    ShowProp(trivia, 0x88, 0);
+                    ShowProp(trivia, 0x89, 0);
+                    ShowProp(trivia, 0x8A, 0);
+                    ShowProp(trivia, 0x8B, 0);
+                }
+            }
+            break;
+        case 1:
+            if ((trivia->unk140F8 <= 0.0f && trivia->speech == 0) || trivia->speech != 0)
+            {
+                if (trivia->speech != -1 && !func_8001B970(trivia->speech))
+                {
+                    trivia->speech = -1;
+                    trivia->wait -= elapsed;
+                }
+                else if (trivia->speech == -1)
+                {
+                    trivia->wait -= elapsed;
+                }
+            }
+            trivia->unk13B84 = 1;
+            trivia->unk13B88 = trivia->wait;
+            if (trivia->wait <= 0.1f)
+            {
+                func_80034140(trivia, 0x720);
+                func_80031FC0(trivia, 0x76B);
+                trivia->unk13B88 = 0.1f;
+                trivia->unk13B84 = 0;
+                ShowNode(root, 0x5C, 0);
+                trivia->unk13B90 = 3;
+                trivia->state = 0x18;
+                trivia->wait = 4.0f;
+                func_8003412C(trivia, 0x6B, 0);
+            }
+            break;
+        case 0x18:
+            trivia->wait -= elapsed;
+            if (trivia->wait <= 0.0f)
+            {
+                trivia->state = 0;
+                func_8003412C(trivia, 0x65, 0);
+                for (i = 0; i < 4; i++)
+                {
+                    trivia->out[i] = 0;
+                }
+                func_80046354(0, 0);
+                func_80046354(1, 0);
+                func_80046354(2, 0);
+                func_80046354(3, 0);
+            }
+            break;
+        case 4:
+            trivia->wait -= elapsed;
+            if (trivia->wait <= 0.0f)
+            {
+                func_80034140(trivia, 0x720);
+                trivia->unk13B84 = 0;
+                trivia->state = 7;
+                trivia->unk13B88 = 0.1f;
+                trivia->wait = 2.0f;
+            }
+            break;
+        case 6:
+            trivia->unk13B84 = 0;
+            trivia->state = 7;
+            trivia->unk13B88 = 0.1f;
+            trivia->wait = 2.0f;
+            break;
+        case 7:
+            if (!func_8001B970(trivia->voice))
+            {
+                trivia->voice = -1;
+                trivia->unk13B84 = 0;
+                trivia->unk13B88 = 0.1f;
+                for (j = 0; j < func_80045E4C(); j++)
+                {
+                    trivia->turns[j] = 1;
+                    trivia->unk13B3C[j] = 0;
+                    trivia->times[j] = 0.1f;
+                }
+                ShowNode(root, 0x5C, 0);
+                trivia->unk13B90 = 3;
+                trivia->state = 0;
+                for (i = 0; i < 4; i++)
+                {
+                    trivia->out[i] = 0;
+                }
+                func_80046354(0, 0);
+                func_80046354(1, 0);
+                func_80046354(2, 0);
+                func_80046354(3, 0);
+            }
+            break;
+        case 0x2F:
+            trivia->state = 0x30;
+            trivia->voice = func_80034140(trivia, 0x6B8);
+            break;
+        case 0x30:
+            if (!func_8001B970(trivia->voice))
+            {
+                trivia->voice = -1;
+                trivia->state = 0x28;
+            }
+            break;
+        case 0x28:
+            func_80046128(4);
+            func_80046080(16);
+            func_80045B8C(-1);
+            func_80042008();
+            func_80076FB4();
+            break;
+        case 0x190:
+            trivia->state = 0x29B;
+            trivia->wait = 0.5f;
+            func_80034140(trivia, 0x6E4);
+            break;
+        case 0x29B:
+            func_80013394(GetActor(trivia, trivia->unk14074),
+                          func_800133A8(GetActor(trivia, trivia->unk14074)) + elapsed);
+            if (func_800133A8(GetActor(trivia, trivia->unk14074)) >= trivia->unk14068)
+            {
+                func_80013394(GetActor(trivia, trivia->unk14074), trivia->unk14068);
+            }
+            func_80013394(GetActor(trivia, trivia->unk14078),
+                          func_800133A8(GetActor(trivia, trivia->unk14078)) + elapsed);
+            if (func_800133A8(GetActor(trivia, trivia->unk14078)) >= trivia->unk14068)
+            {
+                func_80013394(GetActor(trivia, trivia->unk14078), trivia->unk14068);
+            }
+            trivia->wait -= elapsed;
+            if (trivia->wait <= 0.0f)
+            {
+                trivia->state = 0x21;
+                trivia->wait = 0.75f;
+                func_80032B4C(trivia, trivia->unk14070);
+            }
+            break;
+        case 0x21:
+            func_80013394(GetActor(trivia, trivia->unk14074),
+                          func_800133A8(GetActor(trivia, trivia->unk14074)) + elapsed);
+            if (func_800133A8(GetActor(trivia, trivia->unk14074)) >= trivia->unk14068)
+            {
+                func_80013394(GetActor(trivia, trivia->unk14074), trivia->unk14068);
+            }
+            func_80013394(GetActor(trivia, trivia->unk14078),
+                          func_800133A8(GetActor(trivia, trivia->unk14078)) + elapsed);
+            if (func_800133A8(GetActor(trivia, trivia->unk14078)) >= trivia->unk14068)
+            {
+                func_80013394(GetActor(trivia, trivia->unk14078), trivia->unk14068);
+            }
+            trivia->wait -= elapsed;
+            if (trivia->wait <= 0.0f)
+            {
+                trivia->state = 0x22;
+                trivia->wait = 0.75f;
+                func_8003410C(trivia, trivia->unk14070, 16, 1);
+                func_80032C98(trivia, trivia->unk14070);
+            }
+            break;
+        case 0x22:
+            if (trivia->unk1407C[trivia->unk14070] == 0)
+            {
+                trivia->state = 0x23;
+                trivia->wait = 1.0f;
+            }
+            break;
+        case 0x23:
+            func_80013394(GetActor(trivia, trivia->unk14074),
+                          func_800133A8(GetActor(trivia, trivia->unk14074)) - elapsed);
+            if (func_800133A8(GetActor(trivia, trivia->unk14074)) <= trivia->unk14068 - 1.0f)
+            {
+                func_80013394(GetActor(trivia, trivia->unk14074), trivia->unk14068 - 1.0f);
+            }
+            func_80013394(GetActor(trivia, trivia->unk14078),
+                          func_800133A8(GetActor(trivia, trivia->unk14078)) - elapsed);
+            if (func_800133A8(GetActor(trivia, trivia->unk14078)) <= trivia->unk14068 - 1.0f)
+            {
+                func_80013394(GetActor(trivia, trivia->unk14078), trivia->unk14068 - 1.0f);
+            }
+            trivia->wait -= elapsed;
+            if (trivia->wait <= 0.0f)
+            {
+                who = func_800342FC(trivia->chosen);
+                func_80046430(trivia->chosen);
+                func_80045EDC();
+                for (i = 0; i < 4; i++)
+                {
+                    func_80045EA0(i, 0);
+                }
+                func_80045EA0(who, 1);
+                func_8004617C(who);
+                func_8004610C(2);
+                func_80046080(11);
+                func_80045B8C(-1);
+                func_80042008();
+                func_80076FB4();
+                trivia->state = 0x29A;
+            }
+            break;
+        case 8:
+            trivia->unk13B80 -= elapsed;
+            if (trivia->unk13B80 <= 0.0f)
+            {
+                if (trivia->unk140F0 == trivia->other || trivia->out[trivia->other] == 1)
+                {
+                    trivia->other = -1;
+                    for (i = 0; i < func_80045E4C(); i++)
+                    {
+                        if (trivia->unk13B4C[i] == 2)
+                        {
+                            trivia->unk13B4C[i] = 0;
+                            who = i;
+                        }
+                    }
+                    func_8002D6A0(trivia, 5);
+                    func_80045CC0(func_800342FC(who), 500);
+                    func_80033C20(trivia, who);
+                    trivia->turns[who] = 0;
+                    func_8005BD0C(trivia->scores[who]->text, "%d", func_80045D04(func_800342FC(who)));
+                    trivia->unk140BC = 0;
+                    trivia->unk140B8 = who;
+                    trivia->voice = func_80031FC0(trivia, 0x76B);
+                    trivia->state = 0x195;
+                }
+                else
+                {
+                    given = trivia->other;
+                    trivia->state = 2;
+                    trivia->other = -1;
+                    for (i = 0; i < func_80045E4C(); i++)
+                    {
+                        if (trivia->unk13B4C[i] == 2)
+                        {
+                            trivia->unk13B4C[i] = 0;
+                        }
+                    }
+                    func_80022A74(trivia, given, 1);
+                    trivia->textTime = 3.0f;
+                    switch (given)
+                    {
+                        case 0:
+                            place = func_80033C5C(trivia, 0x88);
+                            break;
+                        case 1:
+                            place = func_80033C5C(trivia, 0x89);
+                            break;
+                        case 2:
+                            place = func_80033C5C(trivia, 0x8A);
+                            break;
+                        case 3:
+                            place = func_80033C5C(trivia, 0x8B);
+                            break;
+                    }
+                    func_800134BC(&trivia->props[place].actor, 1);
+                }
+            }
+            break;
+        case 2:
+        case 3:
+        case 5:
+        case 0x1A0:
+        case 0x29A:
+            break;
+    }
+    switch (trivia->other)
+    {
+        case -1:
+            ShowProp(trivia, 0x90, 0);
+            ShowProp(trivia, 0x91, 0);
+            ShowProp(trivia, 0x92, 0);
+            ShowProp(trivia, 0x93, 0);
+            break;
+        case 0:
+            ShowProp(trivia, 0x90, 1);
+            ShowProp(trivia, 0x91, 0);
+            ShowProp(trivia, 0x92, 0);
+            ShowProp(trivia, 0x93, 0);
+            trivia->unk13CB4 -= elapsed;
+            if (trivia->unk13CB4 <= 0.0f)
+            {
+                trivia->unk13CB8++;
+                if (trivia->unk13CB8 >= 5)
+                {
+                    trivia->unk13CB8 = 0;
+                }
+                func_800132A0(GetActor(trivia, 0x90), trivia->unk13CB8);
+            }
+            break;
+        case 1:
+            ShowProp(trivia, 0x90, 0);
+            ShowProp(trivia, 0x91, 1);
+            ShowProp(trivia, 0x92, 0);
+            ShowProp(trivia, 0x93, 0);
+            trivia->unk13CB4 -= elapsed;
+            if (trivia->unk13CB4 <= 0.0f)
+            {
+                trivia->unk13CB8++;
+                if (trivia->unk13CB8 >= 5)
+                {
+                    trivia->unk13CB8 = 0;
+                }
+                func_800132A0(GetActor(trivia, 0x91), trivia->unk13CB8);
+            }
+            break;
+        case 2:
+            ShowProp(trivia, 0x90, 0);
+            ShowProp(trivia, 0x91, 0);
+            ShowProp(trivia, 0x92, 1);
+            ShowProp(trivia, 0x93, 0);
+            trivia->unk13CB4 -= elapsed;
+            if (trivia->unk13CB4 <= 0.0f)
+            {
+                trivia->unk13CB8++;
+                if (trivia->unk13CB8 >= 5)
+                {
+                    trivia->unk13CB8 = 0;
+                }
+                func_800132A0(GetActor(trivia, 0x92), trivia->unk13CB8);
+            }
+            break;
+        case 3:
+            ShowProp(trivia, 0x90, 0);
+            ShowProp(trivia, 0x91, 0);
+            ShowProp(trivia, 0x92, 0);
+            ShowProp(trivia, 0x93, 1);
+            trivia->unk13CB4 -= elapsed;
+            if (trivia->unk13CB4 <= 0.0f)
+            {
+                trivia->unk13CB8++;
+                if (trivia->unk13CB8 >= 5)
+                {
+                    trivia->unk13CB8 = 0;
+                }
+                func_800132A0(GetActor(trivia, 0x93), trivia->unk13CB8);
+            }
+            break;
+    }
+    switch (trivia->unk13B90)
+    {
+        case 1:
+            for (i = 0; i < 4; i++)
+            {
+                func_80071584((Node *)trivia->answers[i], 1);
+            }
+            func_80071584(trivia->cursor, 1);
+            if (trivia->heights[0] < func_800133A8(GetActor(trivia, 0x63)))
+            {
+                for (i = 0; i < 42; i++)
+                {
+                    func_80013394(GetActor(trivia, D_800A6E84[i]),
+                                  func_800133A8(GetActor(trivia, D_800A6E84[i])) - elapsed * 2.0f);
+                }
+                trivia->unk140CC -= elapsed * 2.0f;
+                func_80071748(root, 0x87)->y = trivia->unk140CC * D_800E08B0.height;
+                trivia->unk13C80 -= elapsed * 2.0f;
+            }
+            else
+            {
+                for (i = 0; i < 42; i++)
+                {
+                    func_80013394(GetActor(trivia, D_800A6E84[i]), trivia->heights[i]);
+                }
+                trivia->unk140CC = trivia->unk13C40;
+                func_80071748(root, 0x87)->y = trivia->unk140CC * D_800E08B0.height;
+                trivia->unk13B90 = 2;
+                ShowNode(root, 0x5C, 1);
+                trivia->unk13C80 = 0.0f;
+            }
+            break;
+        case 3:
+            if (trivia->heights[0] + 1.0f > func_800133A8(GetActor(trivia, 0x63)))
+            {
+                for (i = 0; i < 42; i++)
+                {
+                    func_80013394(GetActor(trivia, D_800A6E84[i]),
+                                  func_800133A8(GetActor(trivia, D_800A6E84[i])) + elapsed * 2.0f);
+                }
+                trivia->unk140CC += elapsed * 2.0f;
+                func_80071748(root, 0x87)->y = trivia->unk140CC * D_800E08B0.height;
+                trivia->unk13C80 += elapsed * 2.0f;
+                for (i = 0; i < 4; i++)
+                {
+                    trivia->answers[i]->y = trivia->answersY[i] + (s32)(trivia->unk13C80 * D_800E08B0.height);
+                }
+                trivia->cursor->x = trivia->cursorX;
+                y = trivia->cursorY + (s32)(trivia->unk13C80 * D_800E08B0.height);
+                trivia->cursor->y = (s32)((f32)trivia->answer * trivia->cursor->height * 1.2f) + y;
+            }
+            else
+            {
+                for (i = 0; i < 42; i++)
+                {
+                    func_80013394(GetActor(trivia, D_800A6E84[i]), trivia->heights[i] + 1.0f);
+                }
+                trivia->unk140CC = trivia->unk13C40 + 1.0f;
+                func_80071748(root, 0x87)->y = trivia->unk140CC * D_800E08B0.height;
+                trivia->unk13B90 = 0;
+                trivia->unk13C80 = 1.0f;
+            }
+            break;
+        case 5:
+            trivia->unk13B94 -= elapsed;
+            if (trivia->unk13B94 <= 0.0f)
+            {
+                trivia->unk13C44++;
+                trivia->unk13B94 = 0.25f;
+                if (trivia->unk13C44 >= 2)
+                {
+                    trivia->unk13C44 = 0;
+                }
+                func_80071584(trivia->cursor, trivia->unk13C44 != 0);
+            }
+            break;
+        case 0:
+        case 2:
+        case 4:
+            break;
+    }
+    switch (trivia->unk13B84)
+    {
+        case 0:
+            trivia->unk13B88 -= elapsed;
+            if (trivia->unk13B88 <= 0.0f)
+            {
+                trivia->unk13B8C++;
+                if (trivia->unk13B8C >= 2)
+                {
+                    trivia->unk13B8C = 0;
+                }
+                trivia->unk13B88 = 0.1f;
+            }
+            func_800132A0(GetActor(trivia, 0x3A), trivia->unk13B8C + 12);
+            trivia->unk140B4 = 1;
+            break;
+        case 1:
+            trivia->unk13B88 -= elapsed;
+            if (func_80013294(GetActor(trivia, 0x3A)) != (s16)(11.0f - trivia->unk13B88))
+            {
+                if (trivia->unk140B4 == 0)
+                {
+                    trivia->voice = func_80034140(trivia, 0x71F);
+                }
+                trivia->unk140B4 = 0;
+            }
+            func_800132A0(GetActor(trivia, 0x3A), 11.0f - trivia->unk13B88);
+            break;
+    }
+    for (i = func_80045E4C(); i < 4; i++)
+    {
+        switch (i)
+        {
+            case 0:
+                place = 0x48;
+                break;
+            case 1:
+                place = 0x47;
+                break;
+            case 2:
+                place = 0x4A;
+                break;
+            case 3:
+                place = 0x49;
+                break;
+        }
+        func_800132A0(GetActor(trivia, place), 0);
+    }
+    for (i = 0; i < func_80045E4C(); i++)
+    {
+        switch (i)
+        {
+            case 0:
+                place = 0x8C;
+                break;
+            case 1:
+                place = 0x8D;
+                break;
+            case 2:
+                place = 0x8E;
+                break;
+            case 3:
+                place = 0x8F;
+                break;
+        }
+        switch (trivia->unk13B4C[i])
+        {
+            case 0:
+                ShowProp(trivia, place, 0);
+                break;
+            case 1:
+                func_800132A0(GetActor(trivia, place), 0);
+                break;
+            case 2:
+                trivia->unk13B6C[i] -= elapsed;
+                if (trivia->unk13B6C[i] <= 0.0f)
+                {
+                    trivia->unk13B6C[i] = 0.05f;
+                    trivia->unk13B5C[i]++;
+                    if (trivia->unk13B5C[i] >= 2)
+                    {
+                        trivia->unk13B5C[i] = 0;
+                    }
+                    func_800132A0(GetActor(trivia, place), trivia->unk13B5C[i]);
+                }
+                break;
+        }
+        switch (i)
+        {
+            case 0:
+                place = 0x48;
+                break;
+            case 1:
+                place = 0x47;
+                break;
+            case 2:
+                place = 0x4A;
+                break;
+            case 3:
+                place = 0x49;
+                break;
+        }
+        switch (trivia->turns[i])
+        {
+            case 0:
+                func_800132A0(GetActor(trivia, place), 0);
+                break;
+            case 1:
+                trivia->times[i] -= elapsed;
+                if (trivia->times[i] <= 0.0f)
+                {
+                    trivia->times[i] = 0.1f;
+                    trivia->unk13B3C[i]++;
+                    if (trivia->unk13B3C[i] >= 2)
+                    {
+                        trivia->unk13B3C[i] = 0;
+                    }
+                    func_800132A0(GetActor(trivia, place), trivia->unk13B3C[i] + 5);
+                }
+                break;
+            case 2:
+                trivia->times[i] -= elapsed;
+                if (trivia->times[i] <= 0.0f)
+                {
+                    trivia->times[i] = 0.1f;
+                    trivia->unk13B3C[i]++;
+                    if (trivia->unk13B3C[i] < 2)
+                    {
+                        trivia->unk13B3C[i] = 2;
+                    }
+                    if (trivia->unk13B3C[i] == 5)
+                    {
+                        trivia->unk13B3C[i] = 1;
+                        trivia->turns[i] = 3;
+                        trivia->unk13B84 = 1;
+                        trivia->times[i] = 10.0f;
+                        trivia->unk13B88 = 10.0f;
+                    }
+                    func_800132A0(GetActor(trivia, place), trivia->unk13B3C[i]);
+                }
+                break;
+            case 4:
+                trivia->times[i] -= elapsed;
+                if (trivia->times[i] <= 0.0f)
+                {
+                    trivia->times[i] = 0.1f;
+                    trivia->unk13B3C[i]++;
+                    if (trivia->unk13B3C[i] < 2)
+                    {
+                        trivia->unk13B3C[i] = 2;
+                    }
+                    if (trivia->unk13B3C[i] == 5)
+                    {
+                        trivia->unk13B3C[i] = 1;
+                        trivia->turns[i] = 5;
+                        trivia->topic = 0;
+                        trivia->times[i] = 10.0f;
+                    }
+                    func_800132A0(GetActor(trivia, place), trivia->unk13B3C[i]);
+                }
+                break;
+            case 3:
+            case 6:
+                if (trivia->state != 8)
+                {
+                    trivia->times[i] -= elapsed;
+                }
+                if ((trivia->voice == -1 || !func_8001B970(trivia->voice)) &&
+                    trivia->times[i] < 6.5f && trivia->unk140A0[0] == 0)
+                {
+                    trivia->voice = func_80032FD0(trivia, i, 0x70B);
+                    trivia->unk140A0[0] = 1;
+                }
+                if ((trivia->voice == -1 || !func_8001B970(trivia->voice)) &&
+                    trivia->times[i] < 3.75f && trivia->unk140A0[1] == 0)
+                {
+                    trivia->voice = func_80032FD0(trivia, i, 0x70B);
+                    trivia->unk140A0[1] = 1;
+                }
+                if ((trivia->voice == -1 || !func_8001B970(trivia->voice)) &&
+                    trivia->times[i] < 1.5f && trivia->times[i] > 1.0f && trivia->unk140A0[2] == 0)
+                {
+                    if (func_80033C7C(1.0f) > 0.5f)
+                    {
+                        if (func_80045E4C() >= 2 && func_80033C7C(1.0f) > 0.5f)
+                        {
+                            trivia->voice = func_80032FD0(trivia, func_80034448(trivia, i), 0x660);
+                        }
+                        else
+                        {
+                            trivia->voice = func_80031FC0(trivia, 0x76E);
+                        }
+                    }
+                    else
+                    {
+                        trivia->voice = func_80032FD0(trivia, i, 0x662);
+                    }
+                    trivia->unk140A0[2] = 1;
+                }
+                if (trivia->times[i] < 0.75f && trivia->unk140A0[3] == 0)
+                {
+                    func_80034140(trivia, 0x720);
+                    trivia->unk140A0[3] = 1;
+                }
+                if (trivia->times[i] <= 0.0f)
+                {
+                    if (trivia->voice != -1 && func_8001B970(trivia->voice))
+                    {
+                        break;
+                    }
+                    func_8002D6A0(trivia, 5);
+                    func_80071584(trivia->cursor, 0);
+                    if (func_80045360(func_80045124()) == trivia->answer)
+                    {
+                        trivia->chosen = i;
+                        func_80046144(trivia->chosen);
+                        trivia->unk13B84 = 0;
+                        trivia->unk13B3C[i] = 0;
+                        trivia->turns[i] = 1;
+                        trivia->unk13B88 = 0.1f;
+                        trivia->times[i] = 0.1f;
+                        for (j = 0; j < func_80045E4C(); j++)
+                        {
+                            trivia->turns[j] = 1;
+                        }
+                        ShowNode(root, 0x5C, 0);
+                        trivia->unk13B90 = 3;
+                        trivia->unk140A0[3] = 0;
+                        trivia->unk140A0[2] = 0;
+                        trivia->unk140A0[1] = 0;
+                        trivia->unk140A0[0] = 0;
+                        PlayMusic(trivia, -1);
+                        switch (i)
+                        {
+                            case 0:
+                                bonus = func_80033C5C(trivia, 0x88);
+                                break;
+                            case 1:
+                                bonus = func_80033C5C(trivia, 0x89);
+                                break;
+                            case 2:
+                                bonus = func_80033C5C(trivia, 0x8A);
+                                break;
+                            case 3:
+                                bonus = func_80033C5C(trivia, 0x8B);
+                                break;
+                        }
+                        if (func_800134FC(&trivia->props[bonus].actor) == 1)
+                        {
+                            func_80045C98(func_800342FC(i), 1000);
+                            func_80033C20(trivia, i);
+                            trivia->unk140C0 = 1;
+                        }
+                        else if (trivia->unk14098 != 0)
+                        {
+                            func_80045C98(func_800342FC(i), func_800460E0());
+                            func_80033C20(trivia, i);
+                            trivia->unk140C4 = 1;
+                        }
+                        else
+                        {
+                            func_80045C98(func_800342FC(i), 500);
+                            func_80033C20(trivia, i);
+                        }
+                        ShowProp(trivia, 0x88, 0);
+                        ShowProp(trivia, 0x89, 0);
+                        ShowProp(trivia, 0x8A, 0);
+                        ShowProp(trivia, 0x8B, 0);
+                        func_8005BD0C(trivia->scores[i]->text, "%d",
+                                      func_80045D04(func_800342FC(i)));
+                        func_8003410C(trivia, i, 0, 1);
+                        trivia->voice = func_80034140(trivia, 0x71A);
+                        trivia->state = 0x191;
+                        trivia->unk140B8 = i;
+                    }
+                    else
+                    {
+                        StopMusic(trivia);
+                        trivia->voice = func_80034140(trivia, 0x71C);
+                        switch (i)
+                        {
+                            case 0:
+                                bonus = func_80033C5C(trivia, 0x88);
+                                break;
+                            case 1:
+                                bonus = func_80033C5C(trivia, 0x89);
+                                break;
+                            case 2:
+                                bonus = func_80033C5C(trivia, 0x8A);
+                                break;
+                            case 3:
+                                bonus = func_80033C5C(trivia, 0x8B);
+                                break;
+                        }
+                        if (func_800134FC(&trivia->props[bonus].actor) == 1)
+                        {
+                            trivia->unk140C0 = 1;
+                        }
+                        if (trivia->unk14098 != 0)
+                        {
+                            func_80045CC0(func_800342FC(i), func_800460E0());
+                            func_80033C20(trivia, i);
+                        }
+                        else if (func_800134FC(&trivia->props[bonus].actor) == 1)
+                        {
+                            func_80045CC0(func_800342FC(i), 1000);
+                            func_80033C20(trivia, i);
+                        }
+                        else
+                        {
+                            func_80045CC0(func_800342FC(i), 500);
+                            func_80033C20(trivia, i);
+                        }
+                        trivia->turns[i] = 0;
+                        func_8005BD0C(trivia->scores[i]->text, "%d",
+                                      func_80045D04(func_800342FC(i)));
+                        if (((trivia->state == 2 || trivia->state == 5) && func_80045E4C() >= 2) ||
+                            func_80045E4C() == 1)
+                        {
+                            if (func_80045E4C() == 1 || trivia->state == 5)
+                        {
+                            trivia->unk140BC = 0;
+                        }
+                        else if (func_80045E4C() == 2)
+                        {
+                            if (trivia->out[0] == 1 || trivia->out[1] == 1 || trivia->out[2] == 1 ||
+                                trivia->out[3] == 1)
+                            {
+                                trivia->unk140BC = 0;
+                            }
+                            else
+                            {
+                                trivia->unk140BC = 1;
+                            }
+                        }
+                        else
+                        {
+                            trivia->unk140BC = 1;
+                        }
+                        trivia->state = 0x194;
+                        }
+                        else
+                        {
+                            trivia->unk140BC = 0;
+                            trivia->state = 0x198;
+                        }
+                        trivia->unk140B8 = i;
+                    }
+                }
+                func_800132A0(GetActor(trivia, place), 1);
+                break;
+        }
+    }
+    func_8001FBA4(trivia, elapsed);
+}
 
 void func_8001FBA4(Trivia *trivia, f32 elapsed)
 {
@@ -225,19 +1694,571 @@ void func_8001FBA4(Trivia *trivia, f32 elapsed)
     }
 }
 
-INCLUDE_ASM("asm/slus_009.97/nonmatchings/trivia", func_8001FD48);
-
 #ifndef NON_MATCHING
-INCLUDE_ASM("asm/slus_009.97/nonmatchings/trivia", func_80021F30);
+INCLUDE_ASM("asm/slus_009.97/nonmatchings/trivia", func_8001FD48);
+const u32 jtbl_8007DAD0[12] __attribute__((aligned(8))) = {
+    0x80021D6C, 0x80021D6C, 0x80021D6C, 0x80021CFC, 0x80021D6C, 0x80021D6C,
+    0x80021D6C, 0x80021D6C, 0x80021D6C, 0x80021C98, 0x80021D6C, 0x80021D6C
+};
 #else
-/* The loop over the answers counts up in the original, with its addresses from one base */
+/* Same instructions, but the addresses of the sounds take other places of the stack */
+void func_8001FD48(Trivia *trivia, f32 elapsed)
+{
+    Node *root = func_800744A0(1);
+    s32 place;
+    s32 i;
+    s32 j;
+    s32 player;
+    s32 y;
+
+    trivia->running = 1;
+    trivia->voice = -1;
+    for (i = 0; i < PROPS; i++)
+    {
+        if ((trivia->props[i].id < 7 || trivia->props[i].id > 8) && trivia->props[i].shown)
+        {
+            trivia->props[i].frames = func_80059CE0(trivia->props[i].frameCount * sizeof(AnimFrame), "", 0);
+            func_800118B4(&trivia->props[i].actor, trivia->props[i].frames, trivia->props[i].boxes,
+                          trivia->props[i].boxCount);
+            func_80013044(&trivia->props[i].actor, trivia->props[i].node);
+            func_800130D0(&trivia->props[i].actor);
+            func_800134BC(&trivia->props[i].actor, 1);
+            func_800134A8(&trivia->props[i].actor, 1);
+            func_80013528(&trivia->props[i].actor, 2, 0);
+            for (j = 0; j < trivia->props[i].frameCount; j++)
+            {
+                if ((trivia->props[i].id >= 0x43 && trivia->props[i].id <= 0x46) || trivia->props[i].id == 2 ||
+                    trivia->props[i].id == 13 || trivia->props[i].id == 14 || trivia->props[i].id == 9 ||
+                    trivia->props[i].id == 10 || trivia->props[i].id == 11 || trivia->props[i].id == 12)
+                {
+                    func_80010098(&trivia->props[i].frames[j], trivia->props[i].images[j], 1, 1);
+                    if (trivia->props[i].id == 11 || trivia->props[i].id == 12 || trivia->props[i].id == 14)
+                    {
+                        func_80012FA4(&trivia->props[i].actor, 1, 1);
+                    }
+                    else
+                    {
+                        func_80012FA4(&trivia->props[i].actor, 4, 0);
+                    }
+                }
+                else if (trivia->props[i].id >= 3 && trivia->props[i].id <= 6)
+                {
+                    trivia->props[i].frames[j] = trivia->props[func_80033C5C(trivia, 2)].frames[j];
+                    func_80012FA4(&trivia->props[i].actor, 4, 1);
+                }
+                else
+                {
+                    func_80010000(&trivia->props[i].frames[j], trivia->props[i].images[j]);
+                }
+            }
+            trivia->props[i].anim.frameCount = trivia->props[i].frameCount;
+            trivia->props[i].anim.speed = 100000.0f;
+            trivia->props[i].anim.frames =
+                func_80059CE0(trivia->props[i].anim.frameCount * sizeof(s16), "", 0);
+            for (j = 0; j < trivia->props[i].anim.frameCount; j++)
+            {
+                trivia->props[i].anim.frames[j] = j;
+            }
+            trivia->props[i].anim.next = NULL;
+            func_80013220(&trivia->props[i].actor, &trivia->props[i].anim, 0);
+        }
+    }
+    trivia->unk13AA4 = 1;
+    for (i = 0; i < func_80045E4C(); i++)
+    {
+        trivia->turns[i] = 1;
+        trivia->unk13B3C[i] = 0;
+        trivia->unk14110[i] = 0;
+        trivia->times[i] = 0.1f;
+        if (func_80046414(i) == 1)
+        {
+            trivia->unk13B4C[i] = 1;
+            switch (i)
+            {
+                case 0:
+                    place = 0x8C;
+                    break;
+                case 1:
+                    place = 0x8D;
+                    break;
+                case 2:
+                    place = 0x8E;
+                    break;
+                case 3:
+                    place = 0x8F;
+                    break;
+            }
+            ShowProp(trivia, place, 1);
+        }
+        else
+        {
+            trivia->unk13B4C[i] = 0;
+            switch (i)
+            {
+                case 0:
+                    place = 0x8C;
+                    break;
+                case 1:
+                    place = 0x8D;
+                    break;
+                case 2:
+                    place = 0x8E;
+                    break;
+                case 3:
+                    place = 0x8F;
+                    break;
+            }
+            ShowProp(trivia, place, 0);
+        }
+        trivia->unk13B5C[i] = 0;
+        trivia->unk13B6C[i] = 0.0f;
+        switch (i)
+        {
+            case 0:
+                ShowProp(trivia, 0x88, 0);
+                ShowProp(trivia, 0x90, 0);
+                if (func_80045E4C() < 2)
+                {
+                    ShowProp(trivia, 0x8C, 0);
+                }
+                break;
+            case 1:
+                ShowProp(trivia, 0x89, 0);
+                ShowProp(trivia, 0x91, 0);
+                if (func_80045E4C() < 2)
+                {
+                    ShowProp(trivia, 0x8D, 0);
+                }
+                break;
+            case 2:
+                ShowProp(trivia, 0x8A, 0);
+                ShowProp(trivia, 0x92, 0);
+                if (func_80045E4C() < 2)
+                {
+                    ShowProp(trivia, 0x8E, 0);
+                }
+                break;
+            case 3:
+                ShowProp(trivia, 0x8B, 0);
+                ShowProp(trivia, 0x93, 0);
+                if (func_80045E4C() < 2)
+                {
+                    ShowProp(trivia, 0x8F, 0);
+                }
+                break;
+        }
+    }
+    for (i = func_80045E4C(); i < 4; i++)
+    {
+        trivia->turns[i] = 0;
+        switch (i)
+        {
+            case 0:
+                ShowProp(trivia, 0x4B, 0);
+                ShowProp(trivia, 0x88, 0);
+                ShowProp(trivia, 0x8C, 0);
+                ShowProp(trivia, 0x90, 0);
+                ShowNode(root, 0x3F, 0);
+                break;
+            case 1:
+                ShowProp(trivia, 0x4C, 0);
+                ShowProp(trivia, 0x89, 0);
+                ShowProp(trivia, 0x8D, 0);
+                ShowProp(trivia, 0x91, 0);
+                ShowNode(root, 0x40, 0);
+                break;
+            case 2:
+                ShowProp(trivia, 0x4D, 0);
+                ShowProp(trivia, 0x8A, 0);
+                ShowProp(trivia, 0x8E, 0);
+                ShowProp(trivia, 0x92, 0);
+                ShowNode(root, 0x41, 0);
+                break;
+            case 3:
+                ShowProp(trivia, 0x4E, 0);
+                ShowProp(trivia, 0x8B, 0);
+                ShowProp(trivia, 0x8F, 0);
+                ShowProp(trivia, 0x93, 0);
+                ShowNode(root, 0x42, 0);
+                break;
+        }
+        func_80071584((Node *)trivia->scores[i], 0);
+    }
+    func_8002D6A0(trivia, 5);
+    for (i = 0; i < 42; i++)
+    {
+        trivia->heights[i] = func_800133A8(&trivia->props[func_80033C5C(trivia, D_800A6E84[i])].actor);
+    }
+    trivia->unk13C40 = func_80071748(root, 0x87)->y * D_800E08B0.scaleY;
+    trivia->unk13B94 = 0.0f;
+    trivia->unk13B90 = 0;
+    for (i = 0; i < 42; i++)
+    {
+        func_80013394(GetActor(trivia, D_800A6E84[i]), trivia->heights[i] + 1.0f);
+    }
+    trivia->unk140CC = trivia->unk13C40 - 1.0f;
+    func_80071748(root, 0x87)->y = trivia->unk140CC * D_800E08B0.height;
+    trivia->unk13B88 = 0.0f;
+    trivia->unk13C80 = 1.0f;
+    trivia->unk13B84 = 0;
+    trivia->unk13B8C = 0;
+    func_800132A0(&trivia->props[func_80033C5C(trivia, 0x3A)].actor, 13);
+    for (i = 0; i < 4; i++)
+    {
+        trivia->scoresX[i] = trivia->scores[i]->x;
+        trivia->scoresY[i] = trivia->scores[i]->y;
+        func_8005BD0C(trivia->scores[i]->text, "%d", func_80045D04((s16)func_800342FC(i)));
+    }
+    for (i = 0; i < 5; i++)
+    {
+        trivia->linesX[i] = trivia->lines[i]->x;
+        trivia->linesY[i] = trivia->lines[i]->y;
+    }
+    for (i = 0; i < 4; i++)
+    {
+        trivia->answersX[i] = trivia->answers[i]->x;
+        trivia->answersY[i] = trivia->answers[i]->y;
+        trivia->answers[i]->x = trivia->answersX[i];
+        trivia->answers[i]->y = trivia->answersY[i] + (s32)(trivia->unk13C80 * D_800E08B0.height);
+    }
+    trivia->cursorX = trivia->cursor->x;
+    trivia->cursorY = trivia->cursor->y;
+    trivia->cursor->x = trivia->cursorX;
+    y = trivia->cursorY + (s32)(trivia->unk13C80 * D_800E08B0.height);
+    trivia->cursor->y = (s32)((f32)trivia->answer * trivia->cursor->height * 1.2f) + y;
+    trivia->state = 10;
+    func_800236B0(trivia, "");
+    trivia->unk13CD0 = 0.0f;
+    trivia->unk140D4 = -1;
+    trivia->other = -1;
+    trivia->player = -1;
+    trivia->unk13CC0 = -1;
+    trivia->before = 0;
+    trivia->unk13CCC = -1;
+    trivia->unk13F88[0] = 0;
+    trivia->unk13F88[1] = 0;
+    trivia->unk13F88[2] = 0;
+    trivia->unk13F88[3] = 0;
+    trivia->unk13F98[0] = 0;
+    trivia->unk13F98[1] = 0;
+    trivia->unk13F98[2] = 0;
+    trivia->unk13F98[3] = 0;
+    trivia->unk13FB8 = 0;
+    trivia->textTime = 3.1f;
+    trivia->unk13F78 = func_80071748(root, 0xAB)->x;
+    trivia->unk13F7C = func_80071748(root, 0xAC)->x;
+    trivia->unk13F74 = func_80071748(root, 0xAB)->x;
+    func_80071748(root, 0x53)->x = trivia->unk13F7C;
+    trivia->unk13F80 = trivia->unk13F7C;
+    trivia->characters[4].x = trivia->unk13F80;
+    trivia->unk14068 = func_800133A8(&trivia->props[func_80033C5C(trivia, 0x43)].actor);
+    func_80013394(GetActor(trivia, 0x43), trivia->unk14068 - 1.0f);
+    func_80013394(GetActor(trivia, 0x44), trivia->unk14068 - 1.0f);
+    func_80013394(GetActor(trivia, 0x45), trivia->unk14068 - 1.0f);
+    func_80013394(GetActor(trivia, 0x46), trivia->unk14068 - 1.0f);
+    func_80013394(GetActor(trivia, 0x3B), trivia->unk14068 - 1.0f);
+    func_80013394(GetActor(trivia, 0x3C), trivia->unk14068 - 1.0f);
+    func_80013394(GetActor(trivia, 0x3D), trivia->unk14068 - 1.0f);
+    func_80013394(GetActor(trivia, 0x3E), trivia->unk14068 - 1.0f);
+    func_8001FBA4(trivia, 0.0f);
+    trivia->unk140A0[3] = 0;
+    trivia->unk140A0[2] = 0;
+    trivia->unk140A0[1] = 0;
+    trivia->unk140A0[0] = 0;
+    trivia->music = -1;
+    if (func_80046118() == 0)
+    {
+        if (!func_80046134())
+        {
+            trivia->chosen = -1;
+            if (func_80045E4C() < 2)
+            {
+                trivia->chosen = 0;
+            }
+            if (trivia->chosen == -1)
+            {
+                trivia->chosen = func_80033C7C(func_80045E4C() + 1);
+                if (trivia->chosen >= func_80045E4C())
+                {
+                    trivia->chosen = func_80045E4C() - 1;
+                }
+            }
+            func_80046144(trivia->chosen);
+        }
+    }
+    else if (func_80046118() == 1 && func_800460C4() == 9)
+    {
+        trivia->chosen = func_80046150();
+        func_80046354(trivia->chosen, 1);
+        if (func_800342FC(trivia->chosen) == func_80046188())
+        {
+            trivia->chosen = func_80033AA0(trivia, trivia->chosen);
+            func_80046144(trivia->chosen);
+        }
+    }
+    trivia->chosen = func_80046150();
+    LoadSound(trivia, 0, 0x66A);
+    LoadSound(trivia, 1, 0x66C);
+    LoadSound(trivia, 2, 0x66E);
+    LoadSound(trivia, 3, 0x670);
+    LoadSound(trivia, 4, 0x672);
+    LoadSound(trivia, 5, 0x674);
+    LoadSound(trivia, 6, 0x676);
+    LoadSound(trivia, 7, 0x678);
+    LoadSound(trivia, 8, 0x67A);
+    LoadSound(trivia, 9, 0x67C);
+    LoadSound(trivia, 10, 0x67E);
+    LoadSound(trivia, 11, 0x680);
+    LoadSound(trivia, 12, 0x682);
+    LoadSound(trivia, 13, 0x684);
+    LoadSound(trivia, 14, 0x686);
+    LoadSound(trivia, 15, 0x660);
+    LoadSound(trivia, 16, 0x662);
+    LoadSound(trivia, 17, 0x664);
+    LoadSound(trivia, 18, 0x666);
+    LoadSound(trivia, 19, 0x668);
+    LoadSound(trivia, 20, 0x6AF);
+    LoadSound(trivia, 21, 0x6B3);
+    LoadSound(trivia, 22, 0x6C3);
+    LoadSound(trivia, 23, 0x610);
+    LoadSound(trivia, 24, 0x6E4);
+    LoadSound(trivia, 25, 0x6E7);
+    LoadSound(trivia, 26, 0x6EB);
+    LoadSound(trivia, 27, 0x6F3);
+    LoadSound(trivia, 28, 0x6F7);
+    LoadSound(trivia, 29, 0x6FF);
+    LoadSound(trivia, 30, 0x703);
+    LoadSound(trivia, 31, 0x70B);
+    LoadSound(trivia, 32, 0x70F);
+    LoadSound(trivia, 33, 0x6E5);
+    LoadSound(trivia, 34, 0x6E6);
+    LoadSound(trivia, 35, 0x719);
+    LoadSound(trivia, 36, 0x71A);
+    LoadSound(trivia, 37, 0x71B);
+    LoadSound(trivia, 38, 0x71C);
+    LoadSound(trivia, 39, 0x71D);
+    LoadSound(trivia, 40, 0x71F);
+    LoadSound(trivia, 41, 0x720);
+    LoadSound(trivia, 42, 0x721);
+    LoadSound(trivia, 43, 0x723);
+    LoadSound(trivia, 44, 0x724);
+    LoadSound(trivia, 45, 0x725);
+    LoadSound(trivia, 46, 0x726);
+    LoadSound(trivia, 47, 0x727);
+    LoadSound(trivia, 48, 0x728);
+    LoadSound(trivia, 49, 0x729);
+    LoadSound(trivia, 50, 0x72A);
+    LoadSound(trivia, 51, 0x72B);
+    LoadSound(trivia, 52, 0x72C);
+    LoadSound(trivia, 53, 0x72D);
+    LoadSound(trivia, 54, 0x72E);
+    LoadSound(trivia, 55, 0x72F);
+    LoadSound(trivia, 56, 0x732);
+    LoadSound(trivia, 57, 0x742);
+    LoadSound(trivia, 58, 0x751);
+    LoadSound(trivia, 59, 0x767);
+    LoadSound(trivia, 60, 0x769);
+    LoadSound(trivia, 61, 0x76B);
+    LoadSound(trivia, 62, 0x76E);
+    LoadSound(trivia, 63, 0x68E);
+    LoadSound(trivia, 64, 0x773);
+    LoadSound(trivia, 65, 0x611);
+    LoadSound(trivia, 66, 0x6BD);
+    LoadSound(trivia, 67, 0x6BF);
+    LoadSound(trivia, 68, 0x6C1);
+    PlayClip(trivia, 4, 3, 0);
+    for (player = 0; player < func_80045E4C(); player++)
+    {
+        PlayClip(trivia, player, 6, 1);
+    }
+    ShowNode(root, 0xF, 1);
+    ShowNode(root, 0x5C, 0);
+    func_8003412C(trivia, 0x65, 0);
+    trivia->music = -1;
+    for (player = 0; player < func_80045E4C(); player++)
+    {
+        if (func_80045E08(func_800342FC(player)) == 1)
+        {
+            switch (player)
+            {
+                case 0:
+                    trivia->unk14074 = 0x43;
+                    trivia->unk14078 = 0x3B;
+                    break;
+                case 1:
+                    trivia->unk14074 = 0x44;
+                    trivia->unk14078 = 0x3C;
+                    break;
+                case 2:
+                    trivia->unk14074 = 0x45;
+                    trivia->unk14078 = 0x3D;
+                    break;
+                case 3:
+                    trivia->unk14074 = 0x46;
+                    trivia->unk14078 = 0x3E;
+                    break;
+            }
+            break;
+        }
+    }
+    for (i = 0; i < 4; i++)
+    {
+        trivia->out[i] = 0;
+    }
+    if (func_80045E4C() >= 2)
+    {
+        trivia->unk140C8 = 1;
+    }
+    else
+    {
+        trivia->unk140C8 = 0;
+    }
+    trivia->unk14098 = 0;
+    if (func_80046118() == 0)
+    {
+        if (!func_80046134())
+        {
+            trivia->unk14090 = 0;
+            func_80045BC4(0);
+            trivia->state = 0x2C;
+            func_80046128(2);
+            func_80046160(4);
+            func_80046128(1);
+            func_800461A8(0);
+            func_800461C4(-1);
+            func_80046354(0, 0);
+            func_80046354(1, 0);
+            func_80046354(2, 0);
+            func_80046354(3, 0);
+            func_80046388(1);
+            func_800463FC(0, 1);
+            func_800463FC(1, 1);
+            func_800463FC(2, 1);
+            func_800463FC(3, 1);
+        }
+    }
+    else
+    {
+        switch (func_80046118())
+        {
+            case 4:
+                trivia->state = 0x1A1;
+                func_8004610C(0);
+                func_800461A8(0);
+                func_80046160(4);
+                break;
+            case 3:
+                func_800341E8(trivia);
+                trivia->state = 0x65;
+                trivia->unk14098 = 1;
+                func_8004610C(0);
+                trivia->unk140C8 = 0;
+                trivia->chosen = func_80046150();
+                break;
+            case 1:
+                func_800461A8(func_80046198() + 1);
+                trivia->state = 0x1AC;
+                trivia->chosen = func_80046150();
+                switch (func_800460C4())
+                {
+                    case 9:
+                        for (i = 0; i < 4; i++)
+                        {
+                            if (func_8004636C(i))
+                            {
+                                trivia->out[i] = 1;
+                                func_8003410C(trivia, i, 15, 0);
+                                func_80046354(i, 0);
+                                trivia->state = 0x19B;
+                            }
+                        }
+                        break;
+                    case 3:
+                        for (player = 0; player < func_80045E4C(); player++)
+                        {
+                            if (func_80045E08(func_800342FC(player)) == 1)
+                            {
+                                break;
+                            }
+                        }
+                        if (player == func_80045E4C())
+                        {
+                            func_80033900(trivia, 2);
+                        }
+                        else
+                        {
+                            trivia->state = 0x190;
+                        }
+                        break;
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 4:
+                    case 5:
+                    case 6:
+                    case 7:
+                    case 8:
+                    case 10:
+                    case 11:
+                        break;
+                }
+                if (func_800460C4() != 3)
+                {
+                    func_8004610C(0);
+                }
+                break;
+            case 2:
+                func_800461A8(func_80046198() + 1);
+                trivia->state = 0x1AB;
+                func_8004610C(0);
+                break;
+        }
+    }
+    trivia->chosen = func_80046150();
+    trivia->unk140B4 = 1;
+    trivia->unk140B0 = 0.0f;
+    trivia->unk140C0 = 0;
+    trivia->unk140C4 = 0;
+    trivia->unk140D8 = 0;
+    trivia->blinking = 0;
+    trivia->unk140F0 = -1;
+    trivia->speech = -1;
+    trivia->playerVoice = -1;
+    func_8005BD0C(trivia->round->text, "%d", func_80045BD0() + 1);
+    if (func_80046198() < 3)
+    {
+        func_8005BD0C(trivia->part->text, "%d", func_80046198() + 1);
+    }
+    else
+    {
+        func_8005BD0C(trivia->part->text, "3");
+    }
+    for (i = 0; i < 5; i++)
+    {
+        if (i < 4)
+        {
+            if (trivia->characters[i].loaded == 1)
+            {
+                trivia->characters[i].movie->x = trivia->characters[i].x;
+                trivia->characters[i].movie->y = trivia->characters[i].y;
+            }
+        }
+        else
+        {
+            trivia->characters[i].movie->x = trivia->characters[i].x;
+            trivia->characters[i].movie->y = trivia->characters[i].y;
+        }
+    }
+}
+#endif
+
 void func_80021F30(Trivia *trivia, f32 ticks)
 {
     f32 elapsed = ticks * 0.001f;
     s32 i;
     s32 left;
     s32 length;
-    s32 offset;
+    s32 y;
 
     if (elapsed > 0.25f)
     {
@@ -273,13 +2294,13 @@ void func_80021F30(Trivia *trivia, f32 ticks)
             {
                 trivia->lit = 0;
             }
-            func_80071584(trivia->unk13AF0[trivia->blinker], trivia->lit);
+            func_80071584((Node *)trivia->scores[trivia->blinker], trivia->lit);
         }
         if (trivia->blinkLeft <= 0.0f)
         {
             trivia->blinking = 0;
             trivia->lit = 1;
-            func_80071584(trivia->unk13AF0[trivia->blinker], 1);
+            func_80071584((Node *)trivia->scores[trivia->blinker], 1);
         }
     }
     if ((trivia->state == 1 || trivia->state == 2 || trivia->state == 5 || trivia->state == 4 ||
@@ -361,14 +2382,13 @@ void func_80021F30(Trivia *trivia, f32 ticks)
 done:
     trivia->time += ticks;
     func_80010250(&trivia->unk13AC0, elapsed * 0.5f);
-    offset = trivia->unk13C80 * D_800E08B0.height;
     for (i = 0; i < 4; i++)
     {
-        trivia->answers[i]->y = trivia->unk13C78[i] + offset;
+        trivia->answers[i]->y = trivia->answersY[i] + (s32)(trivia->unk13C80 * D_800E08B0.height);
     }
-    trivia->cursor->x = trivia->unk13C88;
-    trivia->cursor->y = trivia->unk13C8A + (s32)(trivia->unk13C80 * D_800E08B0.height) +
-                        (s32)((f32)trivia->answer * trivia->cursor->height * 1.2f);
+    trivia->cursor->x = trivia->cursorX;
+    y = trivia->cursorY + (s32)(trivia->unk13C80 * D_800E08B0.height);
+    trivia->cursor->y = (s32)((f32)trivia->answer * trivia->cursor->height * 1.2f) + y;
     for (i = 0; i < 5; i++)
     {
         if (i < 4)
@@ -392,7 +2412,6 @@ done:
         func_80042008();
     }
 }
-#endif
 
 void func_800226DC(Trivia *trivia, s32 player)
 {
@@ -687,6 +2706,7 @@ void func_800234C0(Trivia *trivia, f32 elapsed)
 
 #ifndef NON_MATCHING
 INCLUDE_ASM("asm/slus_009.97/nonmatchings/trivia", func_800234CC);
+const char D_8007DB00[] = "WARNING: Answer too long";
 #else
 /* The address of the letter is loaded an instruction earlier in the original */
 void func_800234CC(Trivia *trivia, s32 answer, char *text)
@@ -704,7 +2724,7 @@ void func_800234CC(Trivia *trivia, s32 answer, char *text)
     letter[1] = '\0';
     if ((s32)func_8005B3C0(text) > 64)
     {
-        trivia->answers[answer]->text = D_8007DB00;
+        trivia->answers[answer]->text = "WARNING: Answer too long";
         return;
     }
     in = text;
@@ -840,12 +2860,12 @@ void func_80023980(Trivia *trivia)
     for (i = 0; i < PROPS; i++)
     {
         trivia->props[i].id = 0;
-        trivia->props[i].unk4 = 0;
-        trivia->props[i].animCount = 0;
+        trivia->props[i].node = NULL;
+        trivia->props[i].boxCount = 0;
         for (j = 0; j < 16; j++)
         {
-            trivia->props[i].anims[j][0] = trivia->props[i].anims[j][1] = trivia->props[i].anims[j][2] =
-                trivia->props[i].anims[j][3] = 0.0f;
+            trivia->props[i].boxes[j].left = trivia->props[i].boxes[j].right = trivia->props[i].boxes[j].top =
+                trivia->props[i].boxes[j].bottom = 0.0f;
         }
         trivia->props[i].frames = NULL;
         trivia->props[i].frameCount = 0;
@@ -864,7 +2884,7 @@ void func_80023980(Trivia *trivia)
     }
     for (i = 0; i < 4; i++)
     {
-        trivia->unk13AF0[i] = NULL;
+        trivia->scores[i] = NULL;
     }
 }
 
@@ -913,9 +2933,9 @@ void func_80023AAC(Trivia *trivia)
             {
                 func_80059B40(trivia->props[i].images);
             }
-            if (trivia->props[i].unk1E4 != NULL)
+            if (trivia->props[i].anim.frames != NULL)
             {
-                func_80059B40(trivia->props[i].unk1E4);
+                func_80059B40(trivia->props[i].anim.frames);
             }
         }
         if (trivia->places != NULL)
@@ -928,6 +2948,9 @@ void func_80023AAC(Trivia *trivia)
 }
 
 INCLUDE_ASM("asm/slus_009.97/nonmatchings/trivia", func_80023D60);
+const s32 D_8007DB1C[5] = { 0, 0, 12, -42, -66 };
+const char D_8007DB30[] = "%i";
+const char D_8007DB34[] = "N";
 
 void func_8002D28C(u8 player, u32 button)
 {
@@ -1575,12 +3598,7 @@ void func_80034008(void)
 
 void func_80034040(Trivia *trivia, s32 character, s32 clip, s32 once)
 {
-    if (func_800187FC(trivia->characters[character].movie) != trivia->clips[character][clip].order)
-    {
-        func_80018778(trivia->characters[character].movie, trivia->clips[character][clip].shapes,
-                      trivia->clips[character][clip].period, trivia->clips[character][clip].order,
-                      trivia->clips[character][clip].count, once != 1, 1);
-    }
+    PlayClip(trivia, character, clip, once);
 }
 
 void func_8003410C(Trivia *trivia, s32 player, s32 pose, s32 once)

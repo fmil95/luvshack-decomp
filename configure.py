@@ -115,10 +115,11 @@ def main():
         mapfile = f"build/{name}.map"
         out.append(
             f"build build/{name}.elf | {mapfile}: ld {' '.join(objs)} | build/{name}.ld "
-            f"build/{name}.undefined_funcs.txt build/{name}.undefined_syms.txt config/overlay_imports.ld\n"
+            f"build/{name}.undefined_funcs.txt build/{name}.undefined_syms.txt "
+            f"config/overlay_imports.ld config/exe_texts.ld\n"
             f"  script = build/{name}.ld\n  funcs = build/{name}.undefined_funcs.txt\n"
             f"  syms = build/{name}.undefined_syms.txt\n  map = {mapfile}\n"
-            f"  extra = {'' if name == MAIN else '-T config/overlay_imports.ld'}\n"
+            f"  extra = -T config/{'exe_texts' if name == MAIN else 'overlay_imports'}.ld\n"
             f"build {image}: bin build/{name}.elf\n"
             f"build build/{name}.ok: check {image} | config/checksums.sha1 tools/check.py\n"
         )

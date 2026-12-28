@@ -15,17 +15,14 @@
 typedef struct
 {
     /* 0x000 */ s32 id;
-    /* 0x004 */ s32 unk4;
+    /* 0x004 */ Node *node;
     /* 0x008 */ Actor actor;
-    /* 0x0CC */ s32 animCount;
-    /* 0x0D0 */ f32 anims[16][4];
+    /* 0x0CC */ s32 boxCount;
+    /* 0x0D0 */ Box boxes[16];
     /* 0x1D0 */ AnimFrame *frames;
     /* 0x1D4 */ s32 frameCount;
     /* 0x1D8 */ s32 *images;
-    /* 0x1DC */ s32 unk1DC;
-    /* 0x1E0 */ s32 unk1E0;
-    /* 0x1E4 */ void *unk1E4;
-    /* 0x1E8 */ s32 unk1E8;
+    /* 0x1DC */ Anim anim;
     /* 0x1EC */ s32 shown;
 } Prop; /* size 0x1F0 */
 
@@ -54,35 +51,49 @@ typedef struct
     /* 0x13A80 */ s32 unk13A80;
     /* 0x13A84 */ s32 state;
     /* 0x13A88 */ f32 wait;
-    /* 0x13A8C */ char pad13A8C[0x34];
+    /* 0x13A8C */ char pad13A8C[0x18];
+    /* 0x13AA4 */ s32 unk13AA4;
+    /* 0x13AA8 */ char pad13AA8[0x18];
     /* 0x13AC0 */ Ramp unk13AC0;
     /* 0x13ACC */ TextNode *lines[5]; /* of the question */
     /* 0x13AE0 */ TextNode *answers[4];
-    /* 0x13AF0 */ Node *unk13AF0[4];
+    /* 0x13AF0 */ TextNode *scores[4];
     /* 0x13B00 */ char pad13B00[0x1C];
     /* 0x13B1C */ s32 turns[4];
     /* 0x13B2C */ f32 times[4];
-    /* 0x13B3C */ char pad13B3C[0x10];
+    /* 0x13B3C */ s32 unk13B3C[4];
     /* 0x13B4C */ s32 unk13B4C[4];
-    /* 0x13B5C */ char pad13B5C[0x24];
+    /* 0x13B5C */ s32 unk13B5C[4];
+    /* 0x13B6C */ f32 unk13B6C[4];
+    /* 0x13B7C */ s32 unk13B7C;
     /* 0x13B80 */ f32 unk13B80;
     /* 0x13B84 */ s32 unk13B84;
     /* 0x13B88 */ f32 unk13B88;
     /* 0x13B8C */ s32 unk13B8C;
     /* 0x13B90 */ s32 unk13B90;
-    /* 0x13B94 */ char pad13B94[0xE4];
-    /* 0x13C78 */ u16 unk13C78[4];
+    /* 0x13B94 */ f32 unk13B94;
+    /* 0x13B98 */ f32 heights[42]; /* of the props of the board */
+    /* 0x13C40 */ f32 unk13C40;
+    /* 0x13C44 */ s32 unk13C44;
+    /* 0x13C48 */ char pad13C48[0x14];
+    /* 0x13C5C */ u16 linesX[5];
+    /* 0x13C66 */ u16 linesY[5];
+    /* 0x13C70 */ u16 answersX[4];
+    /* 0x13C78 */ u16 answersY[4];
     /* 0x13C80 */ f32 unk13C80; /* place of the answers, by the height of the screen */
     /* 0x13C84 */ s32 unk13C84;
-    /* 0x13C88 */ u16 unk13C88;
-    /* 0x13C8A */ u16 unk13C8A;
-    /* 0x13C8C */ char pad13C8C[0x20];
+    /* 0x13C88 */ u16 cursorX;
+    /* 0x13C8A */ u16 cursorY;
+    /* 0x13C8C */ u16 scoresX[4];
+    /* 0x13C94 */ u16 scoresY[4];
+    /* 0x13C9C */ char pad13C9C[0x10];
     /* 0x13CAC */ s32 answer; /* where the cursor is */
     /* 0x13CB0 */ s32 other;  /* player who gets the question */
-    /* 0x13CB4 */ char pad13CB4[8];
+    /* 0x13CB4 */ f32 unk13CB4;
+    /* 0x13CB8 */ s32 unk13CB8;
     /* 0x13CBC */ s32 player;
     /* 0x13CC0 */ s32 unk13CC0;
-    /* 0x13CC4 */ s16 topic;
+    /* 0x13CC4 */ s32 topic;
     /* 0x13CC8 */ s32 before; /* state to go back to */
     /* 0x13CCC */ s32 unk13CCC;
     /* 0x13CD0 */ f32 unk13CD0;
@@ -93,22 +104,37 @@ typedef struct
     /* 0x13CEC */ s32 textShown; /* letters of the question */
     /* 0x13CF0 */ s32 textLength;
     /* 0x13CF4 */ char text[5][128];
-    /* 0x13F74 */ char pad13F74[0x14];
+    /* 0x13F74 */ s32 unk13F74;
+    /* 0x13F78 */ s32 unk13F78;
+    /* 0x13F7C */ s32 unk13F7C;
+    /* 0x13F80 */ s32 unk13F80;
+    /* 0x13F84 */ s32 unk13F84;
     /* 0x13F88 */ s32 unk13F88[4];
     /* 0x13F98 */ s32 unk13F98[4];
     /* 0x13FA8 */ s32 out[4];
     /* 0x13FB8 */ s32 unk13FB8;
     /* 0x13FBC */ s32 unk13FBC;
-    /* 0x13FC0 */ char pad13FC0[0xCC];
+    /* 0x13FC0 */ char pad13FC0[0xA8];
+    /* 0x14068 */ f32 unk14068;
+    /* 0x1406C */ char pad1406C[4];
+    /* 0x14070 */ s32 unk14070;
+    /* 0x14074 */ s32 unk14074;
+    /* 0x14078 */ s32 unk14078;
+    /* 0x1407C */ s32 unk1407C[4];
     /* 0x1408C */ s32 chosen;
     /* 0x14090 */ s32 unk14090;
     /* 0x14094 */ s32 voice;
     /* 0x14098 */ s32 unk14098;
     /* 0x1409C */ s16 music;
     /* 0x140A0 */ s32 unk140A0[4];
-    /* 0x140B0 */ char pad140B0[0x18];
+    /* 0x140B0 */ f32 unk140B0;
+    /* 0x140B4 */ s32 unk140B4;
+    /* 0x140B8 */ s32 unk140B8;
+    /* 0x140BC */ s32 unk140BC;
+    /* 0x140C0 */ s32 unk140C0;
+    /* 0x140C4 */ s32 unk140C4;
     /* 0x140C8 */ s32 unk140C8;
-    /* 0x140CC */ s32 unk140CC;
+    /* 0x140CC */ f32 unk140CC;
     /* 0x140D0 */ s32 unk140D0;
     /* 0x140D4 */ s32 unk140D4; /* sound */
     /* 0x140D8 */ s32 unk140D8;
@@ -120,15 +146,16 @@ typedef struct
     /* 0x140F0 */ s32 unk140F0;
     /* 0x140F4 */ s32 speech; /* sound */
     /* 0x140F8 */ f32 unk140F8;
-    /* 0x140FC */ char pad140FC[0x14];
+    /* 0x140FC */ TextNode *round;
+    /* 0x14100 */ TextNode *part;
+    /* 0x14104 */ char pad14104[4];
+    /* 0x14108 */ f32 unk14108;
+    /* 0x1410C */ s32 unk1410C;
     /* 0x14110 */ s32 unk14110[4];
     /* 0x14120 */ s32 playerVoice;
     /* 0x14124 */ s32 speaker;
 } Trivia; /* size 0x14128 or more */
 
-extern char D_8007DA18[]; /* "spare" */
-extern char D_8007DB00[]; /* "WARNING: Answer too long" */
-extern s32 D_8007DB1C[5];
 extern Mouth D_800A6ABC[];
 extern Mouth D_800A6B5C[];
 extern Mouth D_800A6BC4[];
@@ -147,6 +174,7 @@ extern Mouth D_800A6DEC[];
 extern Mouth D_800A6E24[];
 extern Mouth D_800A6E54[];
 extern Mouth D_800A6E74[];
+extern s32 D_800A6E84[42]; /* props of the board */
 extern s16 D_800A6F2C[][12]; /* voices of the topics */
 extern EventHandler D_800A744C[];
 extern s32 D_800A74DC[7][4]; /* what the characters say */

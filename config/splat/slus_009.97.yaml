@@ -250,15 +250,7 @@ segments:
       - [0x695B8, data]
       - { start: 0x6E1C0, type: .rodata, name: mixer, linker_section_order: .data }  # jump tables
       - [0x6E1E4, data]
-      - { start: 0x6E268, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x6E27C, data]
-      - { start: 0x6E280, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x6E294, data]
-      - { start: 0x6E298, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x6E2CC, data]
-      - { start: 0x6E2D0, type: rodata, linker_section_order: .data }  # jump tables
-      - [0x6E300, data]
-      - { start: 0x6E338, type: .rodata, name: trivia, linker_section_order: .data }  # jump tables
+      - { start: 0x6E218, type: .rodata, name: trivia, linker_section_order: .data }  # texts and jump tables
       - { start: 0x6E350, type: rodata, linker_section_order: .data }  # jump tables
       - [0x6E37C, data]
       - { start: 0x6E380, type: rodata, linker_section_order: .data }  # jump tables

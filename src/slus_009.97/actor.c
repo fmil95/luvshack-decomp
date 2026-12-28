@@ -579,12 +579,12 @@ Anim *func_80013288(Actor *actor)
     return actor->anim;
 }
 
-s32 func_80013294(Actor *actor)
+s16 func_80013294(Actor *actor)
 {
     return actor->frame;
 }
 
-void func_800132A0(Actor *actor, s32 frame)
+void func_800132A0(Actor *actor, s16 frame)
 {
     s16 index = frame;
 

@@ -1,5 +1,496 @@
 #include "slus_009.97/screens.h"
 
+/* Kinds of events */
+enum
+{
+    KIND_NODE,
+    KIND_ROOT,
+    KIND_ALL,
+    KIND_ROOT2
+};
+
+static inline s32 GetKind(u32 type)
+{
+    if (type < 0xE00)
+    {
+        return KIND_NODE;
+    }
+    if (type >= 0x1000 && type < 0x2000)
+    {
+        return KIND_ROOT;
+    }
+    if (type >= 0xE00 && type < 0x1000)
+    {
+        return KIND_ALL;
+    }
+    if (type >= 0x4000 && type < 0x8000)
+    {
+        return KIND_ROOT2;
+    }
+    return KIND_NODE;
+}
+
+/* What each kind of event does if nobody takes care of it */
+static inline s32 HandleNode(Node *node, s32 type, s32 arg2, s32 arg3, s32 arg4)
+{
+    switch (type)
+    {
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+            if (arg3 == 1)
+            {
+                func_8007479C(type);
+            }
+            break;
+        case 1:
+            if (node->flags & 0x10)
+            {
+                if (((Button *)node)->unk3C != 0)
+                {
+                    func_80076FB4();
+                    func_800760B4(((Button *)node)->unk3C);
+                }
+            }
+            break;
+        case 2:
+            if (D_80111718->current > 0)
+            {
+                func_80077144();
+            }
+            break;
+        case 15:
+            func_800715E4(node, 1);
+            break;
+        case 16:
+            func_800715E4(node, 0);
+            break;
+    }
+    return 0;
+}
+
+static inline s32 HandleRoot(Node *node, s32 type, s32 arg2, s32 arg3, s32 arg4)
+{
+    return 0;
+}
+
+static inline s32 HandleAll(Node *node, s32 type, s32 arg2, s32 arg3, s32 arg4)
+{
+    return 0;
+}
+
+static inline s32 HandleEvent(Node *node, s32 type, s32 arg2, s32 arg3, s32 arg4)
+{
+    s32 result = 0;
+
+    switch (GetKind(type))
+    {
+        case KIND_NODE:
+            result = HandleNode(node, type, arg2, arg3, arg4);
+            break;
+        case KIND_ROOT:
+            result = HandleRoot(node, type, arg2, arg3, arg4);
+            break;
+        case KIND_ALL:
+            result = HandleAll(node, type, arg2, arg3, arg4);
+            break;
+        case KIND_ROOT2:
+            result = 0;
+            break;
+    }
+    return result;
+}
+
+/* Handler of a node */
+static inline NodeFunc GetHandler(s32 id)
+{
+    Button *node = (Button *)func_80075D14(id);
+
+    if (node != NULL)
+    {
+        return node->handler;
+    }
+    return NULL;
+}
+
+/* Send an event to a node and to those that come from it */
+static inline void SendTree(Node *node, s32 type, s32 arg2, s32 arg3, s32 arg4)
+{
+    s32 *stop;
+    s32 old;
+
+    if (node == NULL)
+    {
+        return;
+    }
+    stop = &D_80111718->stop;
+    old = *stop;
+    *stop = 0;
+    if (node->next != NULL)
+    {
+        func_800776D0(node->next, type, arg2, arg3, arg4, 1);
+    }
+    if (*stop == 0)
+    {
+        if (node->child != NULL)
+        {
+            func_800776D0(node->child, type, arg2, arg3, arg4, 1);
+        }
+    }
+    *stop = old;
+}
+
+/* Send an event to a node of the screen, or to its root with -1 */
+s32 func_80074978(s32 id, s32 type, s32 arg2, s32 arg3, s32 arg4)
+{
+    s32 result = 0;
+    Node *node = NULL;
+    NodeFunc handler = NULL;
+    s32 toRoot = 0;
+    s32 *stop;
+    s32 old;
+    s32 kind;
+    Button *root;
+    NodeFunc own;
+
+    if (type != 0xE09)
+    {
+        D_8011171C++;
+    }
+    stop = &D_80111718->stop;
+    kind = GetKind(type);
+    root = (Button *)D_80111718->screens[D_80111718->current].root;
+    if (id == -1)
+    {
+        toRoot = 1;
+        node = (Node *)root;
+    }
+    if (!toRoot)
+    {
+        node = func_80075D14(id);
+        if (node == NULL)
+        {
+            return 0;
+        }
+        handler = func_80077074(node->layer);
+        if (handler == NULL)
+        {
+            return HandleEvent(node, type, arg2, arg3, arg4);
+        }
+    }
+    old = *stop;
+    *stop = 0;
+    if (root->handler != NULL)
+    {
+        result = root->handler(node, type, arg2, arg3, arg4);
+    }
+    if (*stop == 1)
+    {
+        *stop = old;
+        return result;
+    }
+    if (!toRoot)
+    {
+        if (kind != KIND_ALL)
+        {
+            if (root->handler != NULL)
+            {
+                result = root->handler((Node *)root, type, arg2, arg3, arg4);
+            }
+            if (*stop == 1)
+            {
+                *stop = old;
+                return result;
+            }
+        }
+        own = GetHandler(id);
+        if (own != NULL)
+        {
+            result = own(node, type, arg2, arg3, arg4);
+        }
+        if (*stop == 1)
+        {
+            *stop = old;
+            return result;
+        }
+        if (handler != NULL)
+        {
+            result = handler(node, type, arg2, arg3, arg4);
+        }
+        if (*stop == 1)
+        {
+            *stop = old;
+            return result;
+        }
+    }
+    result = HandleEvent(node, type, arg2, arg3, arg4);
+    *stop = old;
+    return result;
+}
+
+/* Send an event to the current screen, and to all its nodes too if asked to */
+s32 func_80074E90(s32 all, s32 type, s32 arg2, s32 arg3, s32 arg4)
+{
+    Screens *screens = D_80111718;
+    s32 result = 0;
+    s32 *stop = &D_80111718->stop;
+    Button *root = (Button *)D_80111718->screens[D_80111718->current].root;
+    s32 old;
+    NodeFunc own;
+
+    if (screens->handler != NULL)
+    {
+        old = *stop;
+        *stop = 0;
+        result = D_80111718->handler(type, arg2, arg3, arg4);
+        if (*stop == 1)
+        {
+            *stop = old;
+            return result;
+        }
+        *stop = old;
+    }
+    own = ((Button *)D_80111718->screens[D_80111718->current].root)->handler;
+    if (own != NULL)
+    {
+        old = *stop;
+        *stop = 0;
+        result = own((Node *)root, type, arg2, arg3,
+                  arg4);
+        if (*stop == 1)
+        {
+            *stop = old;
+            return result;
+        }
+        *stop = old;
+    }
+    if (all)
+    {
+        old = *stop;
+        *stop = 0;
+        SendTree((Node *)root, type, arg2, arg3, arg4);
+        if (*stop == 1)
+        {
+            *stop = old;
+            return result;
+        }
+        *stop = old;
+    }
+    return HandleEvent((Node *)root, type, arg2, arg3, arg4);
+}
+
+/* Send an event to all the screens that are open */
+s32 func_800751D4(s32 all, s32 type, s32 arg2, s32 arg3, s32 arg4)
+{
+    Screens *screens = D_80111718;
+    s32 result = 0;
+    s32 *stop = &screens->stop;
+    s32 old;
+    s32 i;
+    Button *root;
+    NodeFunc own;
+
+    if (screens->handler != NULL)
+    {
+        old = *stop;
+        *stop = 0;
+        result = D_80111718->handler(type, arg2, arg3, arg4);
+        if (*stop == 1)
+        {
+            *stop = old;
+            return result;
+        }
+        *stop = old;
+    }
+    for (i = D_80111718->first; i <= D_80111718->current; i++)
+    {
+        switch (type)
+        {
+            case 0xE01:
+            case 0xE02:
+                arg2 = (s32)&D_80111718->screens[i].state;
+                break;
+        }
+        root = (Button *)D_80111718->screens[i].root;
+        own = root->handler;
+        if (own != NULL)
+        {
+            old = *stop;
+            *stop = 0;
+            result = own((Node *)root, type, arg2, arg3, arg4);
+            if (*stop == 1)
+            {
+                *stop = old;
+                return result;
+            }
+            *stop = old;
+        }
+        if (all)
+        {
+            old = *stop;
+            *stop = 0;
+            SendTree((Node *)root, type, arg2, arg3, arg4);
+            if (*stop == 1)
+            {
+                *stop = old;
+                return result;
+            }
+            *stop = old;
+        }
+        result = HandleEvent((Node *)root, type, arg2, arg3, arg4);
+    }
+    return result;
+}
+
+/* Number of the node that has the focus */
+static inline s32 GetFocus(void)
+{
+    if (D_80111718->screens[D_80111718->current].focus != NULL)
+    {
+        return D_80111718->screens[D_80111718->current].focus->id;
+    }
+    return -1;
+}
+
+/* Send an event to those that should get it */
+s32 func_8007557C(s32 type, s32 arg2, s32 arg3, s32 arg4)
+{
+    s32 result = 0;
+    s32 *stop = &D_80111718->stop;
+    Button *root = (Button *)D_80111718->screens[D_80111718->current].root;
+    s32 old;
+    f64 now;
+    NodeFunc own;
+
+    func_800771FC();
+    switch (GetKind(type))
+    {
+        case KIND_NODE:
+            result = func_80074978(GetFocus(), type, arg2, arg3, arg4);
+            break;
+        case KIND_ALL:
+            if (type == 0xE08)
+            {
+                now = func_8005E000() * 1000.0;
+                if (func_800462F0())
+                {
+                    arg2 = 0;
+                }
+                else
+                {
+                    arg2 = (s32)now - D_80111718->time;
+                }
+                arg3 = (s32)now;
+                D_80111718->time = (s32)now;
+            }
+            old = *stop;
+            *stop = 0;
+            func_800751D4(1, type, arg2, arg3, arg4);
+            *stop = old;
+            break;
+        case KIND_ROOT:
+        case KIND_ROOT2:
+            old = *stop;
+            *stop = 0;
+            own = ((Button *)D_80111718->screens[D_80111718->current].root)->handler;
+            if (own != NULL)
+            {
+                result = own((Node *)root, type, arg2,
+                          arg3, arg4);
+            }
+            if (*stop == 0)
+            {
+                result = HandleEvent((Node *)root, type, arg2, arg3, arg4);
+            }
+            *stop = old;
+            break;
+    }
+    return result;
+}
+
+/* Prepare the screen that has just been opened */
+void func_80075940(void)
+{
+    s32 current = D_80111718->current;
+    s32 id = D_80111718->screens[current].id;
+
+    if (D_80111718->events != NULL)
+    {
+        ((Button *)D_80111718->screens[current].root)->handler = (NodeFunc)D_80111718->events(id);
+    }
+    func_80074E90(1, 0xE06, 0, 0, 0);
+    func_80074E90(1, 0xE07, 0, 0, 0);
+    D_80111718->screens[current].state.position = 0;
+    func_80074E90(1, 0xE02, (s32)&D_80111718->screens[current].state, 0, 0);
+    func_80077688(&D_80111718->screens[current].state);
+}
+
+/* Send an event to the current screen, unless the program itself deals with it */
+static inline s32 SendAll(s32 type, s32 arg1, s32 arg2, s32 arg3)
+{
+    s32 result = 0;
+    s32 old;
+
+    if (D_80111718->current != -1)
+    {
+        if (D_80111718->handler != NULL)
+        {
+            old = D_80111718->stop;
+            D_80111718->stop = 0;
+            result = D_80111718->handler(type, arg1, arg2, arg3);
+            if (D_80111718->stop == 1)
+            {
+                D_80111718->stop = old;
+                return result;
+            }
+            D_80111718->stop = old;
+        }
+        result = func_80074E90(1, type, arg1, arg2, arg3);
+    }
+    return result;
+}
+
+/* The same, but the event may go to one node only */
+static inline s32 SendOne(s32 type, s32 arg1, s32 arg2, s32 arg3)
+{
+    s32 result = 0;
+    s32 old;
+
+    if (D_80111718->current != -1)
+    {
+        if (D_80111718->handler != NULL)
+        {
+            old = D_80111718->stop;
+            D_80111718->stop = 0;
+            result = D_80111718->handler(type, arg1, arg2, arg3);
+            if (D_80111718->stop == 1)
+            {
+                D_80111718->stop = old;
+                return result;
+            }
+            D_80111718->stop = old;
+        }
+        result = func_8007557C(type, arg1, arg2, arg3);
+    }
+    return result;
+}
+
+/* Tell the screen that another one comes */
+s32 func_80075A30(s32 id)
+{
+    if (D_80111718->current >= 0 && D_80111718->unk530)
+    {
+        if (D_80111718->screens[D_80111718->current].focus != NULL)
+        {
+            func_80075E34(D_80111718->screens[D_80111718->current].focus->id, 16, 0, 0, 0);
+        }
+        SendAll(0xE03, id, 0, 0);
+        D_80111718->unk530 = 0;
+    }
+    return 1;
+}
+
 void func_80075B48(s32 count, EventFunc (*events)(s32))
 {
     Drawer *drawer;
@@ -137,4 +628,277 @@ void func_80075FB4(s32 layer, NodeFunc handler, DrawFunc func, s32 value)
         D_80111718->drawers[found].func = NULL;
         D_80111718->drawers[found].ownHandler = NULL;
     }
+}
+
+/* Is that screen open? */
+static inline s32 IsOpen(s32 id)
+{
+    Screen *screens = D_80111718->screens;
+    s32 i;
+
+    for (i = 0; i <= D_80111718->current; i++)
+    {
+        if (screens[i].id == id)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/* It is shown on top of the others */
+static inline s32 IsOnTop(Node *root)
+{
+    return (root->flags >> 12) & 1;
+}
+
+/* Tell the screen how much time has gone by */
+static inline s32 SendTime(void)
+{
+    s32 result;
+    s32 old;
+    s32 elapsed;
+    f64 now;
+
+    if (D_80111718->current == -1)
+    {
+        return 0;
+    }
+    if (D_80111718->handler != NULL)
+    {
+        old = D_80111718->stop;
+        D_80111718->stop = 0;
+        result = D_80111718->handler(0xE08, 0, 0, 0);
+        if (D_80111718->stop == 1)
+        {
+            D_80111718->stop = old;
+            return result;
+        }
+        D_80111718->stop = old;
+    }
+    now = func_8005E000() * 1000.0;
+    elapsed = (s32)now - D_80111718->time;
+    return func_80074E90(1, 0xE08, elapsed, (s32)now, 0);
+}
+
+/* Take the nodes of a screen that has been loaded */
+static inline Node *TakeSheet(s32 id)
+{
+    Node *sheet = func_800744A0(id);
+    Screen *screen = &D_80111718->screens[D_80111718->current];
+
+    screen->root = sheet;
+    screen->focus = ((Button *)sheet)->unk44;
+    D_80111728 = ((Button *)sheet)->unk44;
+    screen->id = id;
+    return sheet;
+}
+
+/* Take the nodes of a screen that has been loaded */
+static inline Node *TakeTop(s32 id)
+{
+    Node *sheet = func_800744A0(id);
+    Screen *screen = &D_80111718->screens[D_80111718->current];
+
+    screen->id = id;
+    screen->root = sheet;
+    screen->focus = ((Button *)sheet)->unk44;
+    D_80111728 = ((Button *)sheet)->unk44;
+    return sheet;
+}
+
+/* Go to a screen, either a new one or one that is under the current one */
+void func_800760B4(s32 id)
+{
+    s32 shown = 0;
+    s32 fresh = 1;
+    Screen *screens;
+    Drawer *drawer;
+    Node *root;
+    s32 last;
+    s32 old;
+    s32 i;
+    s32 j;
+    s32 k;
+
+    D_800C03D8 = 1;
+    if (D_80111718->current >= 0)
+    {
+        func_800771FC();
+    }
+    screens = D_80111718->screens;
+    if (IsOpen(id))
+    {
+        last = func_800771FC();
+        for (k = D_80111718->first; k <= D_80111718->current; k++)
+        {
+            if (D_80111718->screens[k].id == id)
+            {
+                shown = 1;
+            }
+        }
+        while (screens[D_80111718->current].id != id)
+        {
+            D_80111718->unk530 = 1;
+            func_80076B38();
+        }
+        D_80111718->unk528 = last;
+        D_80111A38 = 0;
+        if (!shown)
+        {
+            func_80073FC0(id);
+            root = TakeSheet(id);
+            func_80075940();
+            if (IsOnTop(root))
+            {
+                old = D_80111718->current;
+                while (IsOnTop(root) == 1)
+                {
+                    D_80111718->current--;
+                    D_80111718->first = D_80111718->current;
+                    func_80073FC0(D_80111718->screens[D_80111718->current].id);
+                    root = TakeSheet(D_80111718->screens[D_80111718->current].id);
+                    func_80075940();
+                }
+                D_80111718->current = old;
+            }
+        }
+        else
+        {
+            root = D_80111718->screens[D_80111718->current].root;
+            SendAll(0xE07, 0, 0, 0);
+            fresh = 0;
+        }
+        D_80111718->unk530 = 1;
+    }
+    else
+    {
+        func_80073FC0(id);
+        if (IsOnTop(func_800744A0(id)))
+        {
+            if (D_80111718->screens[D_80111718->current].focus != NULL)
+            {
+                func_80075E34(D_80111718->screens[D_80111718->current].focus->id, 16, 0, 0, 0);
+            }
+            D_80111718->unk528 = func_800771FC();
+            D_80111718->current++;
+            root = TakeTop(id);
+            func_80077688(&D_80111718->screens[D_80111718->current].state);
+            if (D_80111718->events != NULL)
+            {
+                ((Button *)D_80111718->screens[D_80111718->current].root)->handler = (NodeFunc)D_80111718->events(id);
+            }
+            SendAll(0xE06, 0, 0, 0);
+            SendAll(0xE07, 0, 0, 0);
+        }
+        else
+        {
+            SendOne(0xE01, 0, 0, 0);
+            SendOne(0xE03, id, 0, 0);
+            i = D_80111718->first;
+            if (D_80111718->current >= 0)
+            {
+                for (; i <= D_80111718->current; i++)
+                {
+                    func_8007405C(D_80111718->screens[i].id);
+                    D_80111718->screens[i].root = NULL;
+                    D_80111718->screens[i].focus = NULL;
+                }
+                drawer = D_80111718->drawers;
+                for (j = 0; j < 64; j++)
+                {
+                    drawer->ownHandler = NULL;
+                    drawer++;
+                }
+            }
+            D_80111718->first = D_80111718->current;
+            D_80111718->unk528 = func_800771FC();
+            D_80111718->current++;
+            root = TakeSheet(id);
+            D_80111718->first = D_80111718->current;
+            if (D_80111718->events != NULL)
+            {
+                ((Button *)D_80111718->screens[D_80111718->current].root)->handler = (NodeFunc)D_80111718->events(id);
+            }
+            SendAll(0xE06, 0, 0, 0);
+            SendAll(0xE07, 0, 0, 0);
+            if (func_800771FC() != id)
+            {
+                return;
+            }
+        }
+        D_80111718->unk530 = 1;
+    }
+    if (fresh && D_80111728 != ((Button *)root)->unk44)
+    {
+        D_80111718->screens[D_80111718->current].focus = ((Button *)root)->unk44;
+    }
+    if (D_80111718->screens[D_80111718->current].focus != NULL)
+    {
+        func_80075E34(D_80111718->screens[D_80111718->current].focus->id, 15, 0, 0, 0);
+    }
+    SendTime();
+    D_800C03D8 = 0;
+}
+
+/* Close the current screen */
+void func_80076B38(void)
+{
+    if (D_80111718->screens[D_80111718->current].root != NULL)
+    {
+        func_80075A30(D_80111718->screens[D_80111718->current - 1].id);
+        func_80077688(&D_80111718->screens[D_80111718->current].state);
+        func_8007405C(D_80111718->screens[D_80111718->current].root->id);
+    }
+    D_80111718->screens[D_80111718->current].root = NULL;
+    D_80111718->screens[D_80111718->current].id = 0;
+    D_80111718->screens[D_80111718->current].focus = NULL;
+    D_80111718->current--;
+    if (D_80111718->current < D_80111718->first)
+    {
+        D_80111718->first = D_80111718->current;
+    }
+}
+
+/* Draw all the screens that are shown */
+void func_80076C44(void)
+{
+    Draw draw;
+    char pad[STACK_PAD(draw)];
+    Area visible;
+    char pad2[STACK_PAD(visible)];
+    Area whole;
+    char pad3[STACK_PAD(whole)];
+    s32 now;
+    s32 elapsed;
+    s32 i;
+
+    D_8011171C = 0;
+    draw.x = D_80111718->x;
+    draw.y = D_80111718->y;
+    draw.flags = 0;
+    draw.scaleX = 1.0f;
+    draw.scaleY = 1.0f;
+    draw.brightness = 255;
+    draw.area.left = D_80111718->x;
+    draw.area.top = D_80111718->y;
+    draw.area.right = D_80111720 - 1;
+    draw.area.bottom = D_80111724 - 1;
+    now = (s32)(func_8005E000() * 1000.0);
+    if (D_800C03DC == 0)
+    {
+        D_800C03DC = now;
+    }
+    elapsed = now - D_800C03DC;
+    D_800C03DC = now;
+    func_800751D4(0, 0xE0A, 0, (s32)&draw, elapsed);
+    for (i = D_80111718->first; i <= D_80111718->current; i++)
+    {
+        func_8005E75C();
+        func_800713D4(D_80111718->screens[i].root, draw);
+        func_80071558();
+        func_8005E76C();
+        func_80071268(&visible, &whole, D_80111718->screens[i].root, &draw);
+    }
+    func_800751D4(0, 0xE0A, 1, 0, elapsed);
 }

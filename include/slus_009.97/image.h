@@ -74,12 +74,21 @@ typedef struct
 
 #define LINKS(node) ((Links *)&(node)->image)
 
+/* Bytes that grow as they are written */
+typedef struct
+{
+    /* 0x0 */ char *data;
+    /* 0x4 */ u32 size;
+    /* 0x8 */ u32 position; /* of the next read */
+    /* 0xC */ u32 length;
+} Buffer;
+
 typedef struct
 {
     /* 0x00 */ Node *root;
     /* 0x04 */ s32 id;
     /* 0x08 */ Node *focus;
-    /* 0x0C */ char padC[0x10];
+    /* 0x0C */ Buffer state; /* what it leaves for the next time */
 } Screen; /* size 0x1C */
 
 typedef void (*DrawFunc)(Node *, Draw);

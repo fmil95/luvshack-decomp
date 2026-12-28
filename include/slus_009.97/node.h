@@ -53,7 +53,8 @@ typedef struct
     /* 0x00 */ s32 x;
     /* 0x04 */ s32 y;
     /* 0x08 */ s32 flags;
-    /* 0x0C */ s32 unkC[2];
+    /* 0x0C */ f32 scaleX;
+    /* 0x10 */ f32 scaleY;
     /* 0x14 */ u8 brightness;
     /* 0x18 */ Area area; /* of the last node */
 } Draw; /* size 0x28 */

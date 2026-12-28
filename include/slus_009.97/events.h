@@ -6,15 +6,6 @@
 #include "slus_009.97/game.h"
 #include "slus_009.97/image.h"
 
-/* Bytes that grow as they are written */
-typedef struct
-{
-    /* 0x0 */ char *data;
-    /* 0x4 */ u32 size;
-    /* 0x8 */ u32 position; /* of the next read */
-    /* 0xC */ u32 length;
-} Buffer;
-
 void *func_80059D14(void *, s32, char *, s32); /* realloc */
 Node *func_80075D14(s32);
 s32 func_80075E34(s32, s32, s32, s32, s32);

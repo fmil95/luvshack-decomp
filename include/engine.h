@@ -352,7 +352,11 @@ typedef struct
 
 /* The original compiler put every local array and struct on a 64-byte boundary, which GCC 2.95.2
  * does not. `char pad[STACK_PAD(x)];` after x fills the gap. */
+#ifdef PLATFORM_PC
+#define STACK_PAD(x) 1 /* an array cannot be empty there */
+#else
 #define STACK_PAD(x) (-sizeof(x) & 56)
+#endif
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) < (b) ? (b) : (a))

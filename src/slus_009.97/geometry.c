@@ -155,6 +155,11 @@ s32 func_8006CFC0(s32 color)
 
 void func_8006D00C(void)
 {
+#ifdef PLATFORM_PC
+    u32 start = (u32)pc_heap;
+
+    D_800BFB80 = start + sizeof(pc_heap);
+#else
     u32 start = (u32)D_80111A57 & ~15;
     u32 *word;
     u32 *end = (u32 *)(D_80111A57 - 15);
@@ -163,6 +168,7 @@ void func_8006D00C(void)
     {
         *word = 0;
     }
+#endif
     SetVideoMode(0);
     ResetGraph(0);
     SetGraphDebug(0);
@@ -176,6 +182,7 @@ void func_8006D00C(void)
     func_80044644(0, 0);
 }
 
+#ifndef PLATFORM_PC
 /* Moves the stack, which C cannot do by itself */
 #define SET_STACK(top) \
     do \
@@ -207,6 +214,7 @@ s32 func_8006D0EC(void)
     func_8006D00C();
     return 0;
 }
+#endif
 
 void func_8006D154(void)
 {

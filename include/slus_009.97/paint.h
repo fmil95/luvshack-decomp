@@ -49,7 +49,11 @@ typedef struct
 } Scratch;
 
 /* Fast memory of the processor */
+#ifdef PLATFORM_PC
+#define SCRATCH ((Scratch *)pc_scratch)
+#else
 #define SCRATCH ((Scratch *)0x1F800000)
+#endif
 
 /* Functions of the PsyQ libraries, until there is a local SDK with its headers */
 void SetPolyFT4(void *);

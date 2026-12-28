@@ -10,9 +10,15 @@ typedef struct
     u32 length : 8;
 } Link; /* size 0x4 */
 
+#ifdef PLATFORM_PC
+#define ADDRESS(item) PC_LINK(item) /* where it is from the start of the program: an address has more than 24 bits */
+#else
+#define ADDRESS(item) (u32)(item)
+#endif
+
 #define ADD(list, item)          \
     (item)->next = (list)->next; \
-    (list)->next = (u32)(item)
+    (list)->next = ADDRESS(item)
 
 /* Item that chooses the page of the textures */
 typedef struct

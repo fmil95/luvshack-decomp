@@ -172,6 +172,9 @@ static inline void LoadOverlay(char *name)
     func_8005BFDC(file, 0, 0);
     func_8005BF3C(D_8004644C, size, 1, file);
     func_8005BF14(file);
+#ifdef PLATFORM_PC
+    pc_load_overlay(name);
+#endif
 }
 
 s32 func_800421D8(void)

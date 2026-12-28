@@ -232,8 +232,7 @@ segments:
       - [0x5E4DC, c, texture]
       - [0x5EBB4, c, vram]
       - [0x6058C, c, profile]
-      - [0x60A6C, asm]
-      - [0x61D58, c, node]
+      - [0x60A6C, c, node]
       - [0x62860, asm]
       - [0x646C0, c, image]
       - [0x65178, asm]
@@ -299,7 +298,7 @@ segments:
       - [0x6FE10, data, psyq/6FE10]
       - { start: 0x6FF10, type: .rodata, name: texture, linker_section_order: .data }  # jump tables
       - [0x6FF28, data]
-      - { start: 0x70030, type: rodata, linker_section_order: .data }  # jump tables
+      - { start: 0x70030, type: .rodata, name: node, linker_section_order: .data }  # jump tables
       - [0x70050, data]
       - { start: 0x70058, type: rodata, linker_section_order: .data }  # jump tables
       - [0x70198, data]

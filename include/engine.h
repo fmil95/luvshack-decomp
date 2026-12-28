@@ -29,13 +29,15 @@ typedef struct Node
     /* 0x08 */ struct Node *child;
     /* 0x0C */ s16 id;
     /* 0x0E */ u16 layer;
-    /* 0x10 */ char pad10[2];
+    /* 0x10 */ u8 brightness;
+    /* 0x11 */ char pad11;
     /* 0x12 */ u16 flags;
     /* 0x14 */ s16 x;
     /* 0x16 */ s16 y;
     /* 0x18 */ s16 width;
     /* 0x1A */ s16 height;
-    /* 0x1C */ char pad1C[4];
+    /* 0x1C */ s16 shiftX;
+    /* 0x1E */ s16 shiftY;
     /* 0x20 */ f32 unk20;
     /* 0x24 */ f32 unk24;
     /* 0x28 */ void *owner;
@@ -62,7 +64,10 @@ typedef struct
     /* 0x2D */ u8 font;
     /* 0x2E */ u8 dimmed2; /* the same while it is selected */
     /* 0x2F */ u8 font2;
-    /* 0x30 */ char pad30[8];
+    /* 0x30 */ u8 dimmed3; /* the same while it is pressed */
+    /* 0x31 */ u8 font3;
+    /* 0x32 */ u16 align;
+    /* 0x34 */ s32 string; /* number of the text when there is no pointer */
     /* 0x38 */ char *text;
 } TextNode;
 

@@ -3,6 +3,8 @@
 
 #include "engine.h"
 
+#include "slus_009.97/items.h"
+
 /* The part that all the nodes have */
 typedef struct NodeBase
 {
@@ -51,39 +53,75 @@ typedef struct
     /* 0x00 */ s32 x;
     /* 0x04 */ s32 y;
     /* 0x08 */ s32 flags;
-    /* 0x0C */ s32 unkC[7];
+    /* 0x0C */ s32 unkC[2];
+    /* 0x14 */ u8 brightness;
+    /* 0x18 */ Area area; /* of the last node */
 } Draw; /* size 0x28 */
+
+/* Arguments of a function that draws a node */
+typedef struct
+{
+    /* 0x00 */ Node *node;
+    /* 0x04 */ Draw draw;
+} DrawArguments; /* size 0x2C */
 
 typedef struct
 {
-    /* 0x0 */ s32 unk0;
+    /* 0x0 */ u16 u; /* place in the page */
+    /* 0x2 */ u16 v;
     /* 0x4 */ u8 width;
     /* 0x5 */ u8 height;
-    /* 0x6 */ char pad6[2];
+    /* 0x6 */ char pad6;
+    /* 0x7 */ s8 top;
 } Glyph; /* size 0x8 */
 
 typedef struct
 {
     /* 0x00 */ char pad0[4];
-    /* 0x04 */ s16 unk4;
-    /* 0x06 */ s16 unk6;
+    /* 0x04 */ s16 top; /* empty rows above a letter */
+    /* 0x06 */ s16 height;
     /* 0x08 */ s16 spacing;
     /* 0x0A */ s16 pageCount;
-    /* 0x0C */ char padC[4];
+    /* 0x0C */ char padC[2];
+    /* 0x0E */ u16 texture;
     /* 0x10 */ s32 firstPage;
     /* 0x14 */ Glyph *glyphs; /* from the space on */
 } Font; /* size 0x18 */
 
-void func_80070C34(Node *, Draw);
-s32 func_80071268(void *, void *, Node *, Draw *);
-void func_800714B8(Node *, Draw);
+/* Node with a color in each corner */
+typedef struct
+{
+    /* 0x00 */ char pad0[0x2C];
+    /* 0x2C */ u32 colors[4];
+} ShadeNode;
+
+/* Functions of the PsyQ libraries, until there is a local SDK with its headers */
+void SetPolyFT4(void *);
+void SetPolyG4(void *);
+u16 GetTPage(s32, s32, s32, s32);
+
+void func_8005E75C(void);
+void func_8005E76C(void);
+void *func_8006CEE8(u16);
+void func_8006CF78(Link *);
+void func_80066F68(s32);
+void func_800684E8(void *);
 
 extern s32 D_800C03B4;
 extern s32 D_800C03B8;
-extern s32 D_800C03BC;
+extern s32 D_800C03BC; /* the drawing mode is set */
+extern s32 D_800C03C0; /* drawing mode */
 extern Font *D_800C03C4;
 extern Area D_80111458; /* screen */
 
+void func_8007026C(Node *, Draw);
+void func_80070688(ShadeNode *, Draw);
+void func_8007085C(TextNode *, Draw);
+void func_80070C34(Node *, Draw);
+void func_80071094(Node **, Node *, Draw, s32, s32);
+s32 func_80071268(void *, void *, Node *, Draw *);
+void func_800713D4(Node *, Draw);
+void func_800714B8(Node *, Draw);
 void func_80071558(void);
 void func_800715B4(Node *, s32);
 void func_80071644(Node *, s16, s16);

@@ -13,7 +13,6 @@ void func_8005E76C(void);
 void func_80066F68(s32);
 void func_80067E08(f32, f32, f32, f32, f32, s32);
 void func_80068200(f32, f32, f32, f32, f32, s32, s32, s32, s32);
-void func_800684E8(Texture *);
 
 extern char D_80078DD0[]; /* "data\\paused01.pcx" */
 extern char D_80078DE4[]; /* "data\\paused02.pcx" */

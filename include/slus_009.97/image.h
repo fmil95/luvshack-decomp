@@ -13,7 +13,7 @@ typedef struct
 
 typedef struct
 {
-    /* 0x0 */ s32 unk0;
+    /* 0x0 */ u16 palette;
     /* 0x4 */ s32 unk4;
 } Page; /* size 0x8 */
 

@@ -4,6 +4,7 @@
 #include "engine.h"
 
 #include "slus_009.97/display.h"
+#include "slus_009.97/items.h"
 #include "slus_009.97/press.h"
 
 #define BUTTON_HOLD 0x16E
@@ -11,41 +12,6 @@
 #define BUTTON_RIGHT 0x170
 #define BUTTON_DOWN 0x171
 #define BUTTON_LEFT 0x172
-
-/* Item that chooses the page of the textures */
-typedef struct
-{
-    /* 0x0 */ u8 next[3];
-    /* 0x3 */ u8 length;
-    /* 0x4 */ u32 code;
-} PageItem; /* size 0x8 */
-
-/* Item that draws a square of 8 x 8 */
-typedef struct
-{
-    /* 0x0 */ u8 next[3];
-    /* 0x3 */ u8 length;
-    /* 0x4 */ u8 red;
-    /* 0x5 */ u8 green;
-    /* 0x6 */ u8 blue;
-    /* 0x7 */ u8 code;
-    /* 0x8 */ s16 x;
-    /* 0xA */ s16 y;
-    /* 0xC */ u8 u;
-    /* 0xD */ u8 v;
-    /* 0xE */ u16 palette;
-} LetterItem; /* size 0x10 */
-
-/* Start of every item: address of the next one */
-typedef struct
-{
-    u32 next : 24;
-    u32 length : 8;
-} Link; /* size 0x4 */
-
-#define ADD(list, item)          \
-    (item)->next = (list)->next; \
-    (list)->next = (u32)(item)
 
 typedef struct
 {

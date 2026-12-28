@@ -451,8 +451,8 @@ Large movie shape tables listed in `config/shapes.txt` are extracted from the di
 | `files` | Reading of files from the disc through a queue of requests, with interrupts |
 | `maths` | Logarithm, sines, angles, vectors, and 4x4 matrices with the position in the last row |
 
-Open functions, with C after their `INCLUDE_ASM`: `func_8001B838` (sound), `func_80071BFC` (node, swaps two list
-entries), `func_800421D8` (run, main loop: two registers), `func_8005BA18` (text, checksum), `func_80062890` (camera),
+Open functions, with C after their `INCLUDE_ASM`: `func_8001B838` (sound), `func_8007026C` (node, draws a picture:
+registers), `func_80071BFC` (node, swaps two list entries), `func_800421D8` (run, main loop: two registers), `func_8005BA18` (text, checksum), `func_80062890` (camera),
 `func_8006487C` (files), `func_80068E38` (pads), `func_8006C894` (queue), `func_8006E924` (vram: registers),
 `func_80058910`, `func_80058D08`, `func_80059730` and `func_800599C4` (memory), `func_80050564` and `func_8005066C`
 (pixels), `func_8005190C`, `func_80051B10`, `func_800521AC` and `func_80055DAC` (maths).

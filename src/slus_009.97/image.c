@@ -128,12 +128,12 @@ s16 func_80074314(s32 font)
 
 s16 func_80074338(s32 font)
 {
-    return D_800C03C4[font].unk4;
+    return D_800C03C4[font].top;
 }
 
 s16 func_8007435C(s32 font)
 {
-    return D_800C03C4[font].unk6;
+    return D_800C03C4[font].height;
 }
 
 s32 func_80074380(void)

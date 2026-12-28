@@ -27,7 +27,7 @@ static inline void Init(Block *block, s32 size, u32 start)
     block->owner = 0;
 }
 
-static inline void InitList(Link *list, Link *end)
+static inline void InitList(MemoryLink *list, MemoryLink *end)
 {
     list->next = end;
     end->next = NULL;
@@ -35,7 +35,7 @@ static inline void InitList(Link *list, Link *end)
     list->previous = NULL;
 }
 
-static inline void Insert(Link *list, Link *link)
+static inline void Insert(MemoryLink *list, MemoryLink *link)
 {
     link->previous = list;
     link->next = list->next;
@@ -43,7 +43,7 @@ static inline void Insert(Link *list, Link *link)
     link->next->previous = link;
 }
 
-static inline void Remove(Link *link)
+static inline void Remove(MemoryLink *link)
 {
     link->previous->next = link->next;
     link->next->previous = link->previous;
@@ -60,7 +60,7 @@ static inline void InsertUnused(Block *block)
 inline void func_8005A01C(Block **found, u32 *address, s32 size, s32 shift)
 {
     s32 mask = (1 << shift) - 1;
-    s32 i = SizeClass(ALIGN(size) + sizeof(Block));
+    s32 i = SizeClass(ALIGN_BLOCK(size) + sizeof(Block));
     Block *best;
     u32 place;
     s32 smallest;
@@ -68,7 +68,7 @@ inline void func_8005A01C(Block **found, u32 *address, s32 size, s32 shift)
     Block *block;
     u32 at;
 
-    size = ALIGN(size);
+    size = ALIGN_BLOCK(size);
     best = NULL;
     place = 0;
     smallest = 0;
@@ -152,7 +152,7 @@ void func_800586E0(void)
 
 void func_800587B0(u32 start, s32 size)
 {
-    Block *block = (Block *)ALIGN(start);
+    Block *block = (Block *)ALIGN_BLOCK(start);
     Block *new;
     Block *at;
 
@@ -275,7 +275,7 @@ void func_80058910(char *name)
             {
                 func_8005B460(line, func_8005BBCC(D_8007EEB4));
             }
-            if (block->start + block->size != (u32)block + sizeof(Block) + ALIGN(block->used))
+            if (block->start + block->size != (u32)block + sizeof(Block) + ALIGN_BLOCK(block->used))
             {
                 func_8005B460(line, func_8005BBCC(D_8007EEC4));
             }
@@ -336,7 +336,7 @@ Block *func_80058D08(Block *block, u32 address, s32 size, s32 owner, char *name,
     start = block->start;
     old = block->size;
     new = BLOCK(address);
-    rest = (Block *)(address + ALIGN(size));
+    rest = (Block *)(address + ALIGN_BLOCK(size));
     before = (u32)new - start;
     after = start + old - (u32)rest;
     Init(new, saved.size, saved.start);
@@ -518,7 +518,7 @@ void *func_80059584(Block *block, s32 size, char *name, s32 flag)
     D_801091D0[block->owner] -= block->used;
     D_801091D0[block->owner] += size;
     block->used = size;
-    rest = (Block *)ALIGN((u32)data + size);
+    rest = (Block *)ALIGN_BLOCK((u32)data + size);
     left = end - (u32)rest;
     if (left < D_801091F8)
     {
@@ -555,7 +555,7 @@ void *func_80059730(Block *block, s32 size, char *name, s32 flag)
     if (next != NULL && next->unused && next->start == block->start + block->size)
     {
         end = next->start + next->size;
-        rest = (Block *)ALIGN(top);
+        rest = (Block *)ALIGN_BLOCK(top);
         if ((u32)rest < end)
         {
             Remove(&next->link);
@@ -792,12 +792,12 @@ void *func_80059DB4(u32 address, s32 size, s32 owner, char *name, s32 flag)
     {
         return func_800591E0(owner, size, name, flag);
     }
-    for (i = SizeClass(ALIGN(size) + sizeof(Block)); i < 21; i++)
+    for (i = SizeClass(ALIGN_BLOCK(size) + sizeof(Block)); i < 21; i++)
     {
         for (block = (Block *)D_80108FD0[i].next; block != (Block *)&D_80109080[i]; block = (Block *)block->link.next)
         {
             end = block->start + block->size;
-            if (address >= (u32)(block + 1) && end >= address + ALIGN(size))
+            if (address >= (u32)(block + 1) && end >= address + ALIGN_BLOCK(size))
             {
                 block = func_80058D08(block, address, size, owner, name, flag);
                 if (block == NULL)
@@ -830,12 +830,12 @@ void func_80059F1C(Block *block, s32 size, u32 start)
     block->owner = 0;
 }
 
-void func_80059F48(Link *list, Link *link)
+void func_80059F48(MemoryLink *list, MemoryLink *link)
 {
     Insert(list, link);
 }
 
-void func_80059F68(Link *link)
+void func_80059F68(MemoryLink *link)
 {
     Remove(link);
 }

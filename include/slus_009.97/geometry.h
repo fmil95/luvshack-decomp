@@ -41,7 +41,7 @@ GteMatrix *MulMatrix(GteMatrix *, GteMatrix *);
 
 void func_800563D8(void);
 void func_800586E0(void);
-void func_800587B0(u32, u32);
+void func_800587B0(u32, s32);
 s32 func_8005BC20(char *, ...);
 void func_8005BE58(void);
 s32 func_80044644(s32, s32);

@@ -81,13 +81,13 @@ void func_8001B8FC(s32 sound)
     Pause(&D_800E15A0, sound);
 }
 
-void func_8001B934(s16 sound, s32 unk)
+void func_8001B934(s16 sound, f32 pan)
 {
     SoundSystem *system = &D_800E15A0;
 
     if (sound != -1)
     {
-        func_8001AB4C(system, sound, unk);
+        func_8001AB4C(system, sound, pan);
     }
 }
 

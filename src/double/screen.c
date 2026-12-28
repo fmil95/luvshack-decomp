@@ -471,9 +471,9 @@ void func_800C2118(DoubleScreen *screen)
             }
         }
         func_800C27EC(screen, 0, 1);
-        func_800107D0(&left, &screen->who.paths[0]);
+        left = func_800107D0(&screen->who.paths[0]);
         func_80013370(&screen->who.hands[0], left);
-        func_800107D0(&right, &screen->who.paths[1]);
+        right = func_800107D0(&screen->who.paths[1]);
         func_80013370(&screen->who.hands[1], right);
         break;
     case 3:

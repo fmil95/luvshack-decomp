@@ -1843,7 +1843,7 @@ void func_800C6310(FrogtossScreen *screen, f32 ticks)
                             }
                         }
                     }
-                    func_800107D0(&position, &screen->frogs[i].path);
+                    position = func_800107D0(&screen->frogs[i].path);
                     size = SINE(screen->frogs[i].path.time * 3.1415927f) * 0.5f + 0.85f;
                     func_80014B20(body, size);
                     func_80014B50(body, size);

@@ -1030,7 +1030,7 @@ void func_800C2684(WheelScreen *screen)
                     Point position;
                     char pad[STACK_PAD(position)];
                 
-                    func_800107D0(&position, &screen->rightPath);
+                    position = func_800107D0(&screen->rightPath);
                     func_80013370(&screen->right, position);
                 }
             }
@@ -1056,7 +1056,7 @@ void func_800C2684(WheelScreen *screen)
                     Point position;
                     char pad[STACK_PAD(position)];
                 
-                    func_800107D0(&position, &screen->leftPath);
+                    position = func_800107D0(&screen->leftPath);
                     func_80013370(&screen->left, position);
                 }
             }
@@ -1109,7 +1109,7 @@ void func_800C2684(WheelScreen *screen)
                 Point position;
                 char pad[STACK_PAD(position)];
             
-                func_800107D0(&position, &screen->rightPath);
+                position = func_800107D0(&screen->rightPath);
                 func_80013370(&screen->right, position);
             }
             func_80013220(&screen->right, &D_800CBC2C, 0);
@@ -1123,7 +1123,7 @@ void func_800C2684(WheelScreen *screen)
                 Point position;
                 char pad[STACK_PAD(position)];
             
-                func_800107D0(&position, &screen->leftPath);
+                position = func_800107D0(&screen->leftPath);
                 func_80013370(&screen->left, position);
             }
             func_80013220(&screen->left, &D_800CBC2C, 0);
@@ -1229,7 +1229,7 @@ void func_800C30E4(WheelScreen *screen)
                         Point position;
                         char pad[STACK_PAD(position)];
                     
-                        func_800107D0(&position, &screen->walkerPath);
+                        position = func_800107D0(&screen->walkerPath);
                         func_80013370(&screen->walker, position);
                     }
                     func_80013364(&screen->walker, screen->walker.position.x,
@@ -1273,7 +1273,7 @@ void func_800C30E4(WheelScreen *screen)
                     Point position;
                     char pad[STACK_PAD(position)];
                 
-                    func_800107D0(&position, &screen->followerPath);
+                    position = func_800107D0(&screen->followerPath);
                     func_80013370(&screen->follower, position);
                 }
             }
@@ -1283,7 +1283,7 @@ void func_800C30E4(WheelScreen *screen)
                     Point position;
                     char pad[STACK_PAD(position)];
                 
-                    func_800107D0(&position, &screen->lastPath);
+                    position = func_800107D0(&screen->lastPath);
                     func_80013370(&screen->last, position);
                 }
             }
@@ -1335,7 +1335,7 @@ void func_800C34FC(WheelScreen *screen)
                         Point position;
                         char pad[STACK_PAD(position)];
                     
-                        func_800107D0(&position, &screen->runnerPath);
+                        position = func_800107D0(&screen->runnerPath);
                         func_80013370(&screen->runner, position);
                     }
                     func_80013364(&screen->rider, screen->runner.position.x - 0.026f, screen->runner.position.y

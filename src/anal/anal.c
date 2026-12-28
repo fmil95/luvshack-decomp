@@ -1273,7 +1273,7 @@ void func_800C2EB4(f32 ticks)
         {
             scale = D_800C77E0->state != 10 ? 1.0f : 2.0f;
             func_80010764(&D_800C77E0->probePath, ticks * D_800C77E0->probeSpeed * scale);
-            func_800107D0(&point, &D_800C77E0->probePath);
+            point = func_800107D0(&D_800C77E0->probePath);
             func_80013370(&D_800C77E0->probe, point);
         }
         if (D_800C77E0->state == 8)
@@ -1307,7 +1307,7 @@ void func_800C302C(f32 ticks)
     if (!D_800C77E0->firstUpdate && (D_800C77E0->state == 0 || D_800C77E0->state == 11))
     {
         ended = func_80010764(&D_800C77E0->signPath, ticks * 0.001f);
-        func_800107D0(&point, &D_800C77E0->signPath);
+        point = func_800107D0(&D_800C77E0->signPath);
         xA = func_8001339C(&D_800C77E0->signA);
         xC = func_8001339C(&D_800C77E0->signC);
         if (D_800C77E0->state == 0)

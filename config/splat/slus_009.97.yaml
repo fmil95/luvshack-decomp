@@ -34,7 +34,24 @@ segments:
     start: 0x800
     vram: 0x80010000
     subsegments:
-      - [0x800, asm]
+      - [0x800, c, frame]
+      - [0xA14, c, path]
+      - [0x1CF0, c, box]
+      - [0x2048, c, timer]
+      - [0x20B4, c, actor]
+      - [0x4460, asm]
+      - [0x4BBC, c, body]
+      - [0x5624, c, pause]
+      - [0x5B2C, c, world]
+      - [0x6040, asm]
+      - [0x632C, c, view]
+      - [0x64C0, asm]
+      - [0x76C4, c, point]
+      - [0x7994, asm]
+      - [0x8C74, c, movie]
+      - [0x9380, asm]
+      - [0xBF8C, c, sound]
+      - [0xC390, asm]
       - { start: 0x36C4C, type: data, linker_section_order: .text }  # overlay load address
       - [0x36C50, asm, psyq/libc/c43]
       - [0x36C60, asm, psyq/libc/sprintf]

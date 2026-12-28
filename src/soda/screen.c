@@ -1213,8 +1213,8 @@ inline s32 func_800C3C8C(SodaScreen *soda)
     s32 doneB = func_80011478(&soda->curveB, soda->realElapsed * soda->speed);
     s32 done;
 
-    func_80010FF4(&a, &soda->curveA);
-    func_80010FF4(&b, &soda->curveB);
+    a = func_80010FF4(&soda->curveA);
+    b = func_80010FF4(&soda->curveB);
     soda->canA->position = a;
     soda->canB->position = b;
     done = 0;
@@ -1271,7 +1271,7 @@ inline s32 func_800C3ED8(SodaScreen *soda)
     char pad[STACK_PAD(Point)];
     s32 done = func_80010764(&soda->path, soda->realElapsed * soda->speed);
 
-    func_800108CC(&position, &soda->path);
+    position = func_800108CC(&soda->path);
     soda->can->position = position;
     return done;
 }

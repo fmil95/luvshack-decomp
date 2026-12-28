@@ -654,7 +654,7 @@ s32 func_800C04B4(Bee *bee, f32 ticks, Point *position)
             char pad[STACK_PAD(line)];
 
             done = func_80010764(&bee->path, ticks * bee->step->speed);
-            func_800107D0(&line, &bee->path);
+            line = func_800107D0(&bee->path);
             *position = line;
             break;
         }
@@ -664,7 +664,7 @@ s32 func_800C04B4(Bee *bee, f32 ticks, Point *position)
             char pad[STACK_PAD(curve)];
 
             done = func_800112B8(&bee->arc, ticks * bee->step->speed);
-            func_80011388(&curve, &bee->arc);
+            curve = func_80011388(&bee->arc);
             *position = curve;
             break;
         }

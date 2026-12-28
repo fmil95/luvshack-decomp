@@ -947,7 +947,7 @@ void func_800C316C(f32 ticks)
 
     ended = func_80012FD4(&D_800C7B04->thrower, 1, ticks);
     arrived = func_80010764(&D_800C7B04->throwerPath, ticks * D_800C78D4[D_800C7B04->difficulty].throwerSpeed);
-    func_80010508(&position, &D_800C7B04->throwerPath);
+    position = func_80010508(&D_800C7B04->throwerPath);
     if (D_800C7B04->state >= 3)
     {
         switch (D_800C7B04->throwerState)

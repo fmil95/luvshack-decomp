@@ -115,6 +115,14 @@ typedef struct
     /* 0xC0 */ s16 boxCount;
 } Actor; /* size 0xC4 */
 
+/* Value that goes from one number to another as time goes from 0 to 1 */
+typedef struct
+{
+    /* 0x0 */ f32 time;
+    /* 0x4 */ f32 from;
+    /* 0x8 */ f32 to;
+} Ramp; /* size 0xC */
+
 /* Solid object of the engine that goes with an actor */
 typedef struct Body
 {
@@ -127,45 +135,50 @@ typedef struct Body
     /* 0x1C */ f32 unk1C;
     /* 0x20 */ f32 unk20;
     /* 0x24 */ f32 unk24;
-    /* 0x28 */ char pad28[0x1C];
+    /* 0x28 */ f32 widenSpeed;
+    /* 0x2C */ Ramp scaleX;
+    /* 0x38 */ Ramp scaleY;
     /* 0x44 */ f32 unk44;
     /* 0x48 */ f32 unk48;
-    /* 0x4C */ char pad4C[0x20];
-    /* 0x6C */ s32 unk6C;
+    /* 0x4C */ f32 unk4C;
+    /* 0x50 */ f32 growSpeed;
+    /* 0x54 */ s32 unk54;
+    /* 0x58 */ f32 angle;
+    /* 0x5C */ f32 spin; /* change of the angle */
+    /* 0x60 */ f32 unk60;
+    /* 0x64 */ f32 unk64;
+    /* 0x68 */ f32 life; /* time left */
+    /* 0x6C */ s32 unk6C; /* 1 if it stays when its time is over */
     /* 0x70 */ s32 unk70;
     /* 0x74 */ struct Body *next;
-} Body;
+    /* 0x78 */ struct Body *previous;
+    /* 0x7C */ s32 unk7C;
+} Body; /* size 0x80 */
 
 /* All the bodies */
 typedef struct
 {
-    /* 0x0000 */ char pad0[0x3394];
+    /* 0x0000 */ Body bodies[100];
+    /* 0x3200 */ Body *sorted[100]; /* those in use, by unk1C of their actor */
+    /* 0x3390 */ s16 sortedCount;
     /* 0x3394 */ Body *spare;
     /* 0x3398 */ Body *used;
 } World;
 
-typedef struct
+/* List of images that a movie needs */
+typedef struct ShapeSet
 {
-    /* 0x00 */ char pad0[0xC];
+    /* 0x0 */ s32 image; /* once loaded */
+    /* 0x4 */ s32 id;
+    /* 0x8 */ struct ShapeSet *next;
 } ShapeSet; /* size 0xC */
 
+/* Image of a mouth and how long to show it; 0 at the end of a list */
 typedef struct
 {
-    /* 0x00 */ char pad0[0x40];
-    /* 0x40 */ s32 flags; /* bit 0: finished */
-} MovieState;
-
-/* Plays a list of flat shapes, frame by frame. */
-typedef struct
-{
-    /* 0x00 */ char pad0[0x14];
-    /* 0x14 */ s16 x;
-    /* 0x16 */ s16 y;
-    /* 0x18 */ s16 width;
-    /* 0x1A */ s16 height;
-    /* 0x1C */ char pad1C[0xC];
-    /* 0x28 */ MovieState *state;
-} Movie;
+    /* 0x0 */ s32 image;
+    /* 0x4 */ s32 time;
+} Mouth; /* size 0x8 */
 
 /* One colored or textured quad of a movie frame. */
 typedef struct
@@ -174,12 +187,59 @@ typedef struct
     /* 0x04 */ s16 points[4][2];
 } Shape; /* size 0x14 */
 
-/* Image of a mouth and how long to show it; 0 at the end of a list */
+/* Something that happens at some point of a movie; type 0 ends a list */
 typedef struct
 {
-    /* 0x0 */ s32 image;
-    /* 0x4 */ s32 time;
-} Mouth; /* size 0x8 */
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ s32 type; /* 1 for a sound */
+    /* 0x08 */ s32 id;
+    /* 0x0C */ char padC[0xC];
+} Cue; /* size 0x18 */
+
+typedef struct
+{
+    /* 0x0 */ s16 sound; /* once loaded */
+    /* 0x4 */ s32 id;
+} CueSound; /* size 0x8 */
+
+typedef struct
+{
+    /* 0x00 */ ShapeSet *shapes;
+    /* 0x04 */ Shape *frames;
+    /* 0x08 */ s16 *unk8;
+    /* 0x0C */ char padC[4];
+    /* 0x10 */ s32 mouthX;
+    /* 0x14 */ s32 mouthY;
+    /* 0x18 */ Mouth *mouths;
+    /* 0x1C */ u32 mouthCount;
+    /* 0x20 */ f64 mouthTime;
+    /* 0x28 */ s32 unk28;
+    /* 0x30 */ f64 mouthStart;
+    /* 0x38 */ Cue *cues;
+    /* 0x3C */ CueSound *sounds;
+    /* 0x40 */ s32 flags; /* bit 0: finished */
+    /* 0x44 */ s32 unk44;
+    /* 0x48 */ u16 frame;
+    /* 0x4A */ u16 frameCount;
+    /* 0x4C */ f32 frameTime;
+    /* 0x50 */ f64 start;
+    /* 0x58 */ f64 time;
+    /* 0x60 */ u16 unk60;
+} MovieState; /* size 0x68 */
+
+/* Plays a list of flat shapes, frame by frame. */
+typedef struct
+{
+    /* 0x00 */ char pad0[0xE];
+    /* 0x0E */ u16 layer;
+    /* 0x10 */ char pad10[4];
+    /* 0x14 */ s16 x;
+    /* 0x16 */ s16 y;
+    /* 0x18 */ s16 width;
+    /* 0x1A */ s16 height;
+    /* 0x1C */ char pad1C[0xC];
+    /* 0x28 */ MovieState *state;
+} Movie;
 
 /* Straight path, travelled as time goes from 0 to 1 */
 typedef struct
@@ -194,9 +254,11 @@ typedef struct
 {
     /* 0x00 */ Point from;
     /* 0x08 */ Point to;
-    /* 0x10 */ char pad10[8];
+    /* 0x10 */ f32 angle;
+    /* 0x14 */ f32 length;
     /* 0x18 */ f32 time;
-    /* 0x1C */ char pad1C[8];
+    /* 0x1C */ f32 radiusX;
+    /* 0x20 */ f32 radiusY;
 } Curve; /* size 0x24 */
 
 /* Part of an ellipse; the angles are in degrees */
@@ -209,14 +271,6 @@ typedef struct
     /* 0x14 */ f32 radiusX;
     /* 0x18 */ f32 radiusY;
 } Arc; /* size 0x1C */
-
-/* Value that goes from one number to another as time goes from 0 to 1 */
-typedef struct
-{
-    /* 0x0 */ f32 time;
-    /* 0x4 */ f32 from;
-    /* 0x8 */ f32 to;
-} Ramp; /* size 0xC */
 
 /* Value that grows and settles as time goes from 0 to 1 */
 typedef struct
@@ -266,7 +320,7 @@ extern s32 D_80105228[4];
 extern s32 D_80105268[4]; /* 1 for a player who is in the game */
 extern s16 D_80106FC0[]; /* sine: 4096 steps, 32000 for 1.0 */
 
-void func_80010000(AnimFrame *, s32);
+void func_80010000(AnimFrame *, s16);
 void func_80010098(AnimFrame *, s16, s32, s32);
 void func_8001015C(AnimFrame *);         /* release */
 void func_8001019C(AnimFrame *, s16);
@@ -277,11 +331,11 @@ f32 func_800102BC(Ramp *);               /* current value */
 f32 func_8001030C(Ramp *);               /* current value, slower at the ends */
 f32 func_800103C0(Ramp *);               /* current value, there and back */
 f32 func_80010474(Ramp *);               /* current value, slower at the ends */
-void func_80010508(Point *, Path *);     /* current position, slower at the end */
+Point func_80010508(Path *);     /* current position, slower at the end */
 void func_80010710(Path *, Point, Point); /* set the ends */
 s32 func_80010764(Path *, f32);          /* advance; 1 at either end */
-void func_800107D0(Point *, Path *);     /* current position */
-void func_800108CC(Point *, Path *);     /* current position, slower at the ends */
+Point func_800107D0(Path *);     /* current position */
+Point func_800108CC(Path *);     /* current position, slower at the ends */
 void func_800109B8(Swell *, f32, f32, f32); /* set */
 void func_800109E4(Swell *, f32);        /* set the time */
 f32 func_800109EC(Swell *);              /* time */
@@ -289,14 +343,14 @@ f32 func_80010A64(Swell *);              /* current value */
 s32 func_800109F8(Swell *, f32);         /* advance; 1 at either end */
 f32 func_80010A88(Swell *);              /* current value */
 void func_80010E88(Curve *, Point, Point, f32);
-void func_80010FF4(Point *, Curve *);    /* current position */
+Point func_80010FF4(Curve *);    /* current position */
 s32 func_80011478(Curve *, f32);         /* advance; 1 at either end */
 f32 func_80010C84(Point, Point);        /* angle of the second point around the first, in degrees */
 void func_80011268(Arc *, Point, f32, f32); /* set the center and the size */
 void func_800112A4(Arc *, f32, f32);    /* set the ends */
 void func_800112B0(Arc *, f32);         /* set the angle */
 s32 func_800112B8(Arc *, f32);          /* advance; 1 at either end */
-void func_80011388(Point *, Arc *);     /* current position */
+Point func_80011388(Arc *);     /* current position */
 void func_800114F0(Box *, Node *, Node *); /* box of the second node, as seen from the first */
 s32 func_800116D0(Box *, Box *);         /* 1 if they touch */
 void func_80011624(Box *, f32, f32, f32, f32); /* set */
@@ -402,7 +456,7 @@ void func_80014D34(Body *, f32);         /* angle */
 void func_80014D48(Body *, f32);
 f32 func_80014D3C(Body *);               /* angle */
 void func_80014D5C(Body *, f32, f32);
-void func_80015404(World *, s32);
+void func_80015404(World *, f32);
 Body *func_80015554(World *, Actor *);   /* new body for an actor */
 Body *func_800155BC(World *, Actor *, s32); /* body that touches an actor */
 Body *func_800156EC(World *, Actor *);   /* body of an actor */
@@ -512,6 +566,7 @@ void func_80053680(f32, f32 *, f32 *);  /* sine and cosine */
 f32 func_80053C24(f32, f32);             /* angle of a point: y, x */
 f32 func_800569F4(f32);                  /* cosine */
 void func_80059B40(void *);
+f64 func_8005C180(void);                /* time */
 void *func_80059CE0(s32, char *, s32);
 s32 func_8005B230(void);                 /* rand */
 s32 func_8005B27C(s32, s32);             /* random number in a range */

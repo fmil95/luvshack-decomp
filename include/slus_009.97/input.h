@@ -1,6 +1,7 @@
 #ifndef INPUT_H
 #define INPUT_H
 
+#include "slus_009.97/press.h"
 #include "engine.h"
 
 #include "slus_009.97/events.h"
@@ -11,17 +12,6 @@ typedef struct
     /* 0x0 */ s32 key;
     /* 0x4 */ s32 event;
 } KeyEvent; /* size 0x8 */
-
-/* Something that happened on a controller */
-typedef struct
-{
-    /* 0x0 */ u16 device;
-    /* 0x2 */ u16 port;
-    /* 0x4 */ s16 kind; /* 0: a character, 1: a button, 2 to 4: a stick */
-    /* 0x6 */ s16 key;
-    /* 0x8 */ s32 unk8;
-    /* 0xC */ s16 value;
-} Press;
 
 typedef struct
 {

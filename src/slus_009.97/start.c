@@ -61,18 +61,19 @@ s32 func_80044598(s16 index)
 
 s32 func_800445B8(void)
 {
-    Press press[4];
+    Press press;
+    char pad[STACK_PAD(press)];
 
-    while (func_80068A38(press))
+    while (func_80068A38(&press))
     {
-        func_80077F1C(press);
-        if (press->key == 0x169)
+        func_80077F1C(&press);
+        if (press.key == 0x169)
         {
-            func_80043DF0((u8)press->port, 1);
+            func_80043DF0((u8)press.port, 1);
         }
-        if (press->key == 0x168)
+        if (press.key == 0x168)
         {
-            func_80043DF0((u8)press->port, 0);
+            func_80043DF0((u8)press.port, 0);
         }
     }
     func_80069484();

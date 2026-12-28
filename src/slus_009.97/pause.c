@@ -31,7 +31,8 @@ void func_80014E24(void)
 
 void func_80014F70(char *name, s16 width, s16 height, Texture *texture)
 {
-    Raster raster[2];
+    Bitmap bitmap;
+    char pad[STACK_PAD(bitmap)];
     u8 *pixels = func_80059CE0(width * height, &D_80078DF8, 0);
     u8 *colors = func_80059CE0(256 * 3, &D_80078DF8, 0);
     u16 *palette = func_80059CE0(256 * 3, &D_80078DF8, 0);
@@ -59,9 +60,9 @@ void func_80014F70(char *name, s16 width, s16 height, Texture *texture)
         palette[i] = high | (middle | (opaque | red));
     }
     func_8006E200(texture);
-    func_800510B4(raster);
-    func_80051298(raster, 0x26, width, height, width, height, 1, width * height, pixels, 1, 0x300, palette, 256);
-    func_8006DCDC(texture, raster);
+    func_800510B4(&bitmap);
+    func_80051298(&bitmap, 0x26, width, height, width, height, 1, width * height, pixels, 1, 0x300, palette, 256);
+    func_8006DCDC(texture, &bitmap);
     func_80059B40(pixels);
     func_80059B40(colors);
     func_80059B40(palette);

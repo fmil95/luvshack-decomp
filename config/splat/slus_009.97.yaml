@@ -229,9 +229,8 @@ segments:
       - [0x5DC6C, c, clock]
       - [0x5DEAC, asm, psyq/libsn/_udivdi3]
       - [0x5DECC, asm, psyq/libsn/_udivmod]
-      - [0x5E4DC, asm]
-      - [0x5EA00, c, texture]
-      - [0x5EBB4, asm]
+      - [0x5E4DC, c, texture]
+      - [0x5EBB4, c, vram]
       - [0x6058C, c, profile]
       - [0x60A6C, asm]
       - [0x61D58, c, node]
@@ -298,7 +297,7 @@ segments:
       - { start: 0x6FDC0, type: rodata, linker_section_order: .data }  # jump tables
       - [0x6FDD8, data]
       - [0x6FE10, data, psyq/6FE10]
-      - { start: 0x6FF10, type: rodata, linker_section_order: .data }  # jump tables
+      - { start: 0x6FF10, type: .rodata, name: texture, linker_section_order: .data }  # jump tables
       - [0x6FF28, data]
       - { start: 0x70030, type: rodata, linker_section_order: .data }  # jump tables
       - [0x70050, data]

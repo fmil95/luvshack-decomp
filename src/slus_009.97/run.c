@@ -228,8 +228,14 @@ s32 func_800421D8(void)
     func_8001BB44();
     func_800143A4();
     func_800445B8();
+#ifdef PLATFORM_PC
+    pc_screen_starts(screen);
+#endif
     while (func_800445B8() && !func_8004202C() && !D_8010518C)
     {
+#ifdef PLATFORM_PC
+        pc_screen_picture();
+#endif
         func_8005E788(0, 0xFF000000);
         if (!func_800462F0())
         {

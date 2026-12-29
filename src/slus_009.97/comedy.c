@@ -120,6 +120,13 @@ void func_8003F670(f32 elapsed)
         D_80104FD0 = 0;
     }
     state = D_80104FD4->movie->state;
+#ifdef PLATFORM_PC
+    if (pc_logo_skipped())
+    {
+        D_80104FD4->phase = 2;
+        D_80104FD4->time = 0.0f;
+    }
+#endif
     if (D_80104FD4->phase == 0)
     {
         if (func_80018754(D_80104FD4->movie))

@@ -33,6 +33,12 @@ void func_8003E644(f32 elapsed)
     }
     D_80104F78->updates++;
     D_80104F78->time -= elapsed;
+#ifdef PLATFORM_PC
+    if (pc_logo_skipped())
+    {
+        D_80104F78->time = 0.0f;
+    }
+#endif
     if (D_80104F78->time <= 0.0f)
     {
         func_80046080(2);

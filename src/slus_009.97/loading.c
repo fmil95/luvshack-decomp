@@ -76,6 +76,12 @@ void func_80014160(void)
     s16 done;
     s16 i;
 
+#ifdef PLATFORM_PC
+    if (pc_hide_loading)
+    {
+        return;
+    }
+#endif
     if (D_8007F9F0 && func_80046328())
     {
         func_8005E75C();

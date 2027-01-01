@@ -459,6 +459,9 @@ inline void func_800C3878(SodaScreen *soda, Node *sheet)
 {
     char *names[4] = { "ERIC", "STAN", "KYLE", "KENNY" };
     char pad[STACK_PAD(names)];
+#ifdef PLATFORM_PC
+    Node *shade;
+#endif
 
     soda->nameNode = func_80071748(sheet, 28);
     func_8005BD0C(soda->nameNode->text, "%s", names[func_80045E08(func_80045F64(0)) - 1]);
@@ -467,6 +470,17 @@ inline void func_800C3878(SodaScreen *soda, Node *sheet)
     soda->resultTitle = func_80071748(sheet, 26);
     soda->resultPicture = func_80071748(sheet, 30);
     soda->results = func_80071748(sheet, 25);
+#ifdef PLATFORM_PC
+    /* A bug of the original game: what darkens the screen behind the results is 236 lines high, but
+     * the picture is 238, so its last two lines stay bright. The edge of a TV would hide them. */
+    for (shade = soda->results->child; shade != NULL; shade = shade->next)
+    {
+        if (shade->layer == 6 && shade->height == 236) /* it has no number */
+        {
+            shade->height = 238;
+        }
+    }
+#endif
     func_80071584(soda->results, 0);
 }
 

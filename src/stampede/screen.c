@@ -469,6 +469,11 @@ void func_800C1844(Node *root, Node *sheet)
     func_80071584(func_80071748(root, 78), 0);
     func_80071584(func_80071748(root, 85), 0);
     func_80071584(func_80071748(root, 62), 0);
+#ifdef PLATFORM_PC
+    /* A bug of the original game: what darkens the screen behind the results is 236 lines high, but
+     * the snow is 237, so its last line stays bright. The edge of a TV would hide it. */
+    func_80071748(root, 62)->height = 237;
+#endif
     func_800C6EC0(sheet, 92, 0);
     func_800C6EC0(sheet, 93, 1);
     func_800C6EC0(sheet, 94, 2);

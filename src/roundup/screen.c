@@ -3493,6 +3493,11 @@ void func_800C62EC(Screen *screen, Node *sheet)
     func_8001317C(&screen->actors3138[3]);
     func_800134BC(&screen->actors3138[3], 0);
     node = func_80071748(sheet, 124);
+#ifdef PLATFORM_PC
+    /* A bug of the original game: what darkens the screen behind the results is 236 lines high, but
+     * the picture is 237, so its last line stays bright. The edge of a TV would hide it. */
+    node->height = 237;
+#endif
     func_800118B4(&screen->actors3138[4], NULL, NULL, -1);
     func_80013044(&screen->actors3138[4], node);
     func_800134BC(&screen->actors3138[4], 0);
